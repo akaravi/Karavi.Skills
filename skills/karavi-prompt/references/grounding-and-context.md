@@ -129,6 +129,24 @@ glob/grep/read cycles. It carries: directory purpose in a few words, entry
 points, the one-line data or request flow, and the three to five files worth
 reading first. Skip build output, VCS internals, and dependency trees.
 
+### Task-scoped context
+
+Start with the user's request and its named files. Add only the applicable
+instruction file, the active plan or state summary, and the smallest excerpts
+needed to resolve the task. For a simple question, do not load a project map or
+history unless the answer depends on them. For repository work, give the agent
+paths and let it retrieve relevant sections instead of embedding whole files.
+Never resend full tool output or a transcript when a short, evidence-linked
+summary is enough. Keep static instructions stable and put the current request
+last to preserve provider prefix caching.
+
+### Response size
+
+Default to a direct answer in one short paragraph or a few bullets. Include only
+the outcome, key evidence, and a material limitation. Give detailed reasoning,
+full prompt previews, and expanded reports when the user requests them or when
+the task's acceptance, risk, or safety requirements need them.
+
 Summaries of prior context are lossy. For high-stakes work, extract the
 specific facts verbatim into a structured block rather than paraphrasing them,
 and mark the block: "This is a summary of prior work. Treat it as ground truth.
