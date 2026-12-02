@@ -12,10 +12,10 @@ The entry point is [SKILL.md](SKILL.md). Use this skill for a repository and one
 - Server OS/runtime read back from Plesk; Windows ASP.NET requires a compatible .NET Hosting Bundle already available. Node/pnpm and .NET SDK versions come from the project, not this skill.
 - `karavi-council` for consequential release decisions and `karavi-judge` for independent acceptance.
 
-With Node.js and pnpm already available, the optional skill installation is:
+With Node.js and npm already available (no pnpm needed), the optional skill installation is:
 
 ```bash
-pnpm dlx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-github-plesk
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-github-plesk
 ```
 
 Installation changes the local skill catalog and requires that scope. Inspect the installed `SKILL.md` and references before activation. This package supplies instructions/checklists, not a bundled deploy executable, Actions workflow, runtime, or credentials.

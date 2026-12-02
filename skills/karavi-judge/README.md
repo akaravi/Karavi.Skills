@@ -25,7 +25,7 @@
 ## نصب
 
 ```bash
-pnpm dlx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-judge
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-judge
 ```
 
 ## استفاده

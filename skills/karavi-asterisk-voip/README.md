@@ -107,10 +107,10 @@ asterisk -rx "pjsip show channelstats"
 ## ۵. نصب مهارت
 
 ```bash
-pnpm dlx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-asterisk-voip
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-asterisk-voip
 ```
 
-این نمونه نیازمند Node.js و `pnpm` موجود و اجازهٔ تغییر کاتالوگ محلی است. نصب skill، Asterisk، FreePBX، runtime، trunk یا ابزارهای تست را نصب/پیکربندی نمی‌کند. مسیر نصب، [SKILL.md](SKILL.md) و references را پس از نصب بررسی کنید؛ سپس نام مهارت و سناریوی موردنظر را در درخواست agent بیاورید.
+این نمونه نیازمند Node.js و `npm` موجود و اجازهٔ تغییر کاتالوگ محلی است. نصب skill، Asterisk، FreePBX، runtime، trunk یا ابزارهای تست را نصب/پیکربندی نمی‌کند. مسیر نصب، [SKILL.md](SKILL.md) و references را پس از نصب بررسی کنید؛ سپس نام مهارت و سناریوی موردنظر را در درخواست agent بیاورید.
 
 ## ۶. خروجی، شواهد و ارزیابی
 

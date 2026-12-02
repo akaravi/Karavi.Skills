@@ -112,7 +112,7 @@ $pty = & "$scripts/karavi-terminal.pty-launch.ps1" -RepoRoot $repo `
 ## ۴. نصب و راه‌اندازی (Installation)
 
 ```bash
-pnpm dlx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-terminal
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-terminal
 ```
 
 فراخوانی در چت با ایجنت:
@@ -120,7 +120,7 @@ pnpm dlx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-term
 /karavi-terminal
 ```
 
-نصب به Node.js و `pnpm` موجود نیاز دارد و کاتالوگ محلی را تغییر می‌دهد؛ فقط در scope مجاز اجرا شود. این دستور SSH، WSL یا runtime سیستم را نصب نمی‌کند. پس از نصب، مسیر واقعی، frontmatter و لینک‌ها را بررسی کنید؛ [راهنمای نصب و کشف](references/discovery-and-install.md) را ببینید.
+نصب به Node.js و `npm` موجود نیاز دارد و کاتالوگ محلی را تغییر می‌دهد؛ فقط در scope مجاز اجرا شود. این دستور SSH، WSL یا runtime سیستم را نصب نمی‌کند. پس از نصب، مسیر واقعی، frontmatter و لینک‌ها را بررسی کنید؛ [راهنمای نصب و کشف](references/discovery-and-install.md) را ببینید.
 
 ## خروجی و ارزیابی
 

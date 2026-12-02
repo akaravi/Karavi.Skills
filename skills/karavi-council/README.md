@@ -22,7 +22,7 @@
 ## نصب
 
 ```bash
-pnpm dlx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-council
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-council
 ```
 
 پیش‌نیاز اجرا، agent میزبان با دسترسی خواندن repository و امکان نوشتن artifactهای

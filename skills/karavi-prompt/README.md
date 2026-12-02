@@ -80,7 +80,7 @@ helper فقط state را ذخیره/نمایش می‌دهد؛ نصب hook عم�
 ## نصب
 
 ```bash
-pnpm dlx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-prompt
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-prompt
 ```
 
 ## استفاده

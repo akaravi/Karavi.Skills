@@ -7,14 +7,23 @@ or a ready-to-run deployment for an arbitrary project.
 
 ## Install and activate
 
-For CLI installation, provide Node.js, `pnpm`, and access to GitHub. Choose a
-skill name from the table below:
+For CLI installation, provide Node.js with `npm` and access to GitHub; `pnpm` is
+not required. This block installs every skill in this repository — copy it as a
+whole and run the lines in order:
 
 ```bash
-pnpm dlx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-prompt
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-prompt
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-terminal
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-folder
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-asterisk-voip
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-council
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-judge
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-rule
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-github-plesk
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-gitlab-plesk
 ```
 
-The same `--skill` option selects any listed skill. Confirm the installer
+For a single skill, take only its line. Confirm the installer
 result, that the active assistant discovers the installed directory, and that
 its `SKILL.md` has the expected `name`. Installation paths and slash-command
 support depend on the host. With manual loading, provide the selected

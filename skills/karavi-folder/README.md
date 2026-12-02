@@ -83,7 +83,7 @@ is intended to be idempotent; verify migration, collision handling, and rule loa
 ## Installation
 
 ```bash
-pnpm dlx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-folder
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-folder
 ```
 ---
 

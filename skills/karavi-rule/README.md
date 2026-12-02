@@ -32,7 +32,7 @@ i18n و accessibility در Global Rule باقی می‌مانند. رویه‌ه
 ابتدا خود Skill اصلی را نصب کنید:
 
 ```powershell
-pnpm dlx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-rule
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-rule
 ```
 
 پس از نصب، وجود و خوانایی فایل `SKILL.md` را در runtime Agent بررسی کنید.
@@ -54,10 +54,9 @@ npx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-judge
 ```
 
 فرمان‌های dependency بالا عین قرارداد canonical در
-[`installation.md`](references/installation.md) هستند؛ در پروژه‌هایی که اجرای
-Node با pnpm الزامی است، معادل هر خط `pnpm dlx skills add ... --skill <name>`
-است. هر dependency جداگانه نصب و بررسی می‌شود؛ نصب گروهی نباید خطای یک مورد را
-پنهان کند.
+[`installation.md`](references/installation.md) هستند و با `npm` موجود اجرا
+می‌شوند؛ نصب `pnpm` لازم نیست. هر dependency جداگانه نصب و بررسی می‌شود؛ نصب
+گروهی نباید خطای یک مورد را پنهان کند.
 
 هر سه دستور باید جداگانه اجرا و سپس از نظر وجود و خوانایی `SKILL.md` بررسی
 شوند. نصب این skill مجوز commit، push، Deploy، FTP، تغییر production یا scope

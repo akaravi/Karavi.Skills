@@ -11,18 +11,27 @@ Antigravity، OpenCode، Codex و Cline.
 ## پیش‌نیاز و نصب
 
 - یک دستیار با قابلیت بارگذاری skill؛ روش کشف و فعال‌سازی به میزبان بستگی دارد.
-- برای نصب با CLI، محیط Node.js و `pnpm` و دسترسی به GitHub لازم است.
+- برای نصب با CLI، فقط Node.js همراه با `npm` و دسترسی به GitHub لازم است؛ نصب `pnpm` نیازی نیست.
 - اجرای اسکریپت‌ها پیش‌نیازهای جداگانه دارد؛ راهنمای همان مهارت را بخوانید. نصب یک skill به‌تنهایی PowerShell، Pester، سرویس VoIP یا زیرساخت CI را نصب نمی‌کند.
 
-نمونهٔ نصب انتخابی با CLI بستهٔ `skills`:
+نصب **همهٔ** مهارت‌های این مخزن با CLI بستهٔ `skills`؛ کل این کادر را یک‌جا کپی
+و خط‌ها را به‌ترتیب اجرا کنید:
 
 ```bash
-pnpm dlx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-folder
-pnpm dlx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-rule
-pnpm dlx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-prompt
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-prompt
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-terminal
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-folder
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-asterisk-voip
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-council
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-judge
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-rule
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-github-plesk
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-gitlab-plesk
 ```
 
-برای مهارت دیگر، مقدار `--skill` را از جدول زیر انتخاب کنید. نصب و به‌روزرسانی فایل‌های محلی نیازمند مجوز مربوط به میزبان است؛ فرمان‌های بالا هنگام خواندن README خودکار اجرا نمی‌شوند.
+برای نصب انتخابی، همان خط مربوط به مهارت موردنظر را از کادر بالا بردارید.
+نصب و به‌روزرسانی فایل‌های محلی نیازمند مجوز مربوط به میزبان است؛ فرمان‌های
+بالا هنگام خواندن README خودکار اجرا نمی‌شوند.
 
 هنگام فعال‌سازی `karavi-rule`، نصب و کشف هر سه وابستگی `karavi-council`، `karavi-folder` و `karavi-judge` باید جداگانه تأیید شود؛ [قرارداد نصب canonical](./skills/karavi-rule/references/installation.md) مرجع فرمان‌ها و شرایط تأیید است.
 

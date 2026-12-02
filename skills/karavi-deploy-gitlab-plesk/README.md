@@ -13,10 +13,10 @@ Start with [SKILL.md](SKILL.md). This skill covers GitLab CI/CD, Docker runners,
 - For every API, configured Health, Swagger UI and specification URLs, the canonical healthy-body contract, and any existing authorized authentication.
 - `karavi-council` for consequential decisions and `karavi-judge` for independent acceptance.
 
-Optional skill installation, with Node.js and pnpm already present:
+Optional skill installation, with Node.js and npm already present (no pnpm needed):
 
 ```bash
-pnpm dlx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-gitlab-plesk
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-gitlab-plesk
 ```
 
 This changes the local skill catalog, not GitLab Runner, Docker, Plesk, or application runtimes. Inspect the installed entry point and references. The skill contains procedure/reference files, not a ready-to-run project pipeline or bundled deploy script.
