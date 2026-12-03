@@ -13,7 +13,7 @@ metadata:
 
 # karavi-deploy-gitlab-plesk
 
-Use this skill to build an automated, repeatable, and fast GitLab CI/CD to Plesk deployment for single-page apps (Angular/React/Vue), .NET backends, and static sites. It covers GitLab Runner configuration in Docker mode, repository branch automation, Plesk Git integration, credential management, Plesk Webhook execution with HTTP 204 validation, and end-to-end smoke verification.
+Use this skill to build an automated, repeatable, and fast GitLab CI/CD to Plesk deployment for single-page apps (Angular/React/Vue), .NET backends, and static sites. It runs as a role inside the working agent and does not spawn a subagent. It covers GitLab Runner configuration in Docker mode, repository branch automation, Plesk Git integration, credential management, Plesk Webhook execution with HTTP 204 validation, and end-to-end smoke verification.
 
 ## When to Use
 

@@ -14,7 +14,7 @@ metadata:
 # karavi-deploy-github-plesk
 
 Use this skill to build a repeatable GitHub Actions to Plesk deployment for a
-repository and one Plesk domain. It covers repository inspection, workflow
+repository and one Plesk domain. It runs as a role inside the working agent and does not spawn a subagent. It covers repository inspection, workflow
 creation, Plesk Git configuration, automatic deployment, webhook verification,
 and an end-to-end publish check. It does not authorize secrets, commits,
 pushes, FTP, production changes, or destructive cleanup by itself.

@@ -1,75 +1,76 @@
 # karavi-asterisk-voip
 
-مرجع جامع، مهندسی‌شده و **نسخه‌آگاه (Version-Aware)** برای توسعه، راه‌اندازی، اتصال برنامه‌های سازمانی، تست و عیب‌یابی سامانه‌های تلفنی مبتنی بر **Asterisk و VoIP**.
+Version-aware reference for building, connecting, testing, and troubleshooting
+Asterisk and VoIP systems.
 
-- **نسخه کانونیکال مرجع:** `Asterisk 22 LTS`
-- **سازگاری و ارتقا:** راهنماهای جداگانه برای Asterisk 16، 20، 23 و 24؛ وجود راهنما تضمین سازگاری هر ماژول یا کتابخانه با همهٔ نسخه‌ها نیست.
+- Canonical reference version: `Asterisk 22 LTS`
+- Compatibility and upgrade: separate guides for Asterisk 16, 20, 23, and 24. A guide does not prove that every module or library works on every version.
 
-این مهارت راهنمای دامنه برای برنامه‌نویسان و مهندسان مخابرات است، نه PBX نصب‌شونده یا کتابخانهٔ کلاینت. قراردادهای برنامه، authorization و persistence جای خود را به تنظیمات Asterisk نمی‌دهند. مرجع تصمیم‌گیری و مسیریابی کامل در [SKILL.md](SKILL.md) است.
+This skill is a domain guide for developers and telephony engineers. It is not
+an installable PBX and not a client library. Application contracts,
+authorization, and persistence stay in the application. Asterisk settings do
+not replace them. The full routing rules are in [SKILL.md](SKILL.md).
 
----
-
-## ۱. ساختار مهارت و دسته‌بندی موضوعی
+## 1. Layout
 
 ```text
 skills/karavi-asterisk-voip/
-├── SKILL.md              نقطه ورود، چک‌لیست‌ها و قواعد تصمیم‌گیری
-├── README.md             مستندات اصلی، دستورات و مثال‌های کاربردی
-└── references/           مرجع‌های تخصصی بر اساس تفکیک دامنه‌ها:
-    ├── pjsip-sip.md                      پیکربندی مدرن PJSIP، ترانک و Endpoint
-    ├── ari.md / ari-dotnet-*.md          رابط REST و WebSocket برای کنترل کامل تماس
-    ├── ami.md / ami-dotnet-*.md          رویدادها و مانیتورینگ بلادرنگ تماس‌ها با AMI
-    ├── agi-fastagi.md                    پردازش اسکریپتی و FastAGI سرور در دات‌نت
-    ├── dialplan-ivr.md                   سناریوهای صف، تلفن‌گویا و مسیریابی تماس
-    ├── sip-wss-webrtc-webphone.md        تلفن‌های تحت وب و اتصال مرورگر با WebRTC/WSS
-    ├── media-webrtc-advanced.md          کدک‌ها، SRTP و بهینه‌سازی رسانه
-    ├── security-hardening.md             امن‌سازی پورت‌ها، Fail2ban و فایروال
-    ├── testing-sipp-load-faults.md       تست فشار با SIPp و شبیه‌سازی خطا
-    └── troubleshooting-runbooks.md       راهنماهای رفع اشکال گام‌به‌گام و اشکال‌یابی
+├── SKILL.md              entry, checklists, and decision rules
+├── README.md             commands and worked examples
+└── references/           domain references:
+    ├── pjsip-sip.md                      PJSIP, trunks, and endpoints
+    ├── ari.md / ari-dotnet-*.md          REST and WebSocket call control
+    ├── ami.md / ami-dotnet-*.md          AMI events and live call monitoring
+    ├── agi-fastagi.md                    script processing and a .NET FastAGI server
+    ├── dialplan-ivr.md                   queues, IVR, and call routing
+    ├── sip-wss-webrtc-webphone.md        browser phones over WebRTC/WSS
+    ├── media-webrtc-advanced.md          codecs, SRTP, and media tuning
+    ├── security-hardening.md             ports, Fail2ban, and firewall
+    ├── testing-sipp-load-faults.md       SIPp load and fault simulation
+    └── troubleshooting-runbooks.md       step-by-step diagnosis
 ```
 
----
+## 2. Before live work
 
-## ۲. پیش‌نیاز و استفادهٔ عملی
+Reading the skill needs an agent that can read files. Before implementation or
+a live connection, take these from the real project and environment:
 
-برای مطالعه فقط یک agent با قابلیت خواندن skill لازم است. پیش از پیاده‌سازی یا اتصال زنده، این اطلاعات را از پروژه و محیط واقعی تعیین کنید:
+- Exact Asterisk or FreePBX version, operating system, topology, channel driver (`PJSIP` or `chan_sip`), and loaded modules.
+- Transport, codec policy, SIP/RTP and NAT path, a lab endpoint or trunk, and a least-privilege account.
+- Language, runtime version, and the project's adapter library. .NET, Python, Node.js, SIPp, or the Test Suite are required only for the scenario that uses them.
+- Environment scope, permission for the operation, the application's error and data contract, recording and PII policy, and rollback.
 
-- نسخهٔ دقیق Asterisk/FreePBX، سیستم‌عامل، topology، channel driver (`PJSIP` یا `chan_sip`) و ماژول‌های فعال.
-- transport، سیاست codec، مسیر SIP/RTP و NAT، endpoint یا trunk آزمایشی و حساب کم‌اختیار مجاز.
-- زبان، نسخهٔ runtime و کتابخانهٔ adapter پروژه؛ .NET، Python، Node.js، SIPp یا Test Suite فقط برای سناریوی مربوط لازم‌اند، نه همهٔ مصرف‌کنندگان.
-- scope محیط، مجوز عملیات، قرارداد خطا و دادهٔ برنامه، سیاست recording/PII و rollback.
+Use the skill to design, implement, review, or diagnose AMI, ARI, AGI, dialplan, queues, and media. Do not use it as a general OS installer, a password manager, or an automatic production change.
 
-مهارت را برای طراحی، پیاده‌سازی، review یا عیب‌یابی AMI/ARI/AGI، dialplan، صف و media به‌کار ببرید. برای نصب عمومی سیستم‌عامل، مدیریت رمزها یا اعمال خودکار تغییر production به آن تکیه نکنید.
-
-### سناریو ۱: طراحی ترانک PJSIP
+### Scenario 1: design a PJSIP trunk
 
 ```text
-با karavi-asterisk-voip تنظیمات PJSIP این پروژه را بررسی کن.
-ابتدا نسخه، transport، NAT و codec policy را از شواهد موجود مشخص کن.
-فقط طرح endpoint/AOR/auth/registration و تست‌های لازم را پیشنهاد بده؛
-هیچ فایل سرور، reload، registration یا تماس واقعی را اجرا نکن.
+Using karavi-asterisk-voip, review this project's PJSIP settings.
+First identify version, transport, NAT, and codec policy from the available evidence.
+Propose only the endpoint, AOR, auth, and registration design and the tests it needs.
+Do not edit a server file, reload, register, or place a real call.
 ```
 
-از [PJSIP پایه](references/pjsip-sip.md)، [ترانک و failover](references/pjsip-advanced.md) و [مدل configuration](references/configuration-model.md) شروع کنید. مقادیر provider و secret باید از تنظیمات مجاز بیایند؛ نوشتن `password=ENV_TELCO_SECRET` به‌خودی‌خود environment expansion ایجاد نمی‌کند. فایل‌های تولیدشدهٔ FreePBX را دستی بازنویسی نکنید.
+Start with [base PJSIP](references/pjsip-sip.md), [trunk and failover](references/pjsip-advanced.md), and [the configuration model](references/configuration-model.md). Provider values and secrets come from the authorized configuration. Writing `password=ENV_TELCO_SECRET` does not by itself enable environment expansion. Do not hand-edit generated FreePBX files.
 
-### سناریو ۲: FastAGI در .NET
+### Scenario 2: FastAGI in .NET
 
-برای hosting، framing و shutdown از [FastAGI hosted service](references/fastagi-dotnet-hosted-service.md) و [قرارداد AGI](references/agi-fastagi.md) استفاده کنید. نمونهٔ [حلقهٔ فرمان](references/code-examples.md) الگوی adapter است، نه برنامهٔ آمادهٔ production: خواندن environment تا خط خالی، تفسیر نتیجهٔ هر فرمان، cancellation/hangup، deadline و disposal باید مطابق پروژه آزموده شود. Caller ID را در لاگ خام ننویسید و listener را بدون ACL عمومی نکنید.
+Use [the FastAGI hosted service](references/fastagi-dotnet-hosted-service.md) and [the AGI contract](references/agi-fastagi.md) for hosting, framing, and shutdown. The [command loop](references/code-examples.md) is an adapter pattern, not a production application. Reading the environment until a blank line, interpreting each command result, cancellation and hangup, deadline, and disposal must be tested in the project. Do not write Caller ID to a raw log, and do not expose the listener without an ACL.
 
-### سناریو ۳: ARI، WebSocket و Stasis
+### Scenario 3: ARI, WebSocket, and Stasis
 
 ```text
-برای adapter فعلی پروژه، جریان StasisStart تا playback و Hangup را طراحی کن.
-قرارداد REST و WebSocket، correlation، reconnect و cleanup را جدا ثبت کن؛
-احراز هویت از secret store پروژه باشد و URL حاوی credential وارد لاگ نشود.
-فقط تغییرات محلی و تست‌های قرارداد؛ تماس زنده یا تغییر PBX مجاز نیست.
+For the current project adapter, design the flow from StasisStart through playback to Hangup.
+Record the REST and WebSocket contract, correlation, reconnect, and cleanup separately.
+Authentication comes from the project secret store. A URL that contains a credential must not enter a log.
+Local changes and contract tests only. A live call or a PBX change is not allowed.
 ```
 
-راهنماهای [ARI](references/ari.md)، [ARI در .NET](references/ari-dotnet-websocket-stasis.md) و [نمونه‌های پیاده‌سازی](references/code-examples.md) را با نسخه و کتابخانهٔ واقعی تطبیق دهید. موفقیت درخواست playback یا AMI Originate فقط پذیرش عملیات است؛ رویدادها و media باید نتیجهٔ واقعی را ثابت کنند.
+Match [ARI](references/ari.md), [ARI in .NET](references/ari-dotnet-websocket-stasis.md), and [the implementation samples](references/code-examples.md) to the real version and library. A successful playback request or AMI Originate only means the operation was accepted. Events and media must prove the actual result.
 
-### سناریو ۴: عیب‌یابی Read-Only در Linux
+### Scenario 4: read-only troubleshooting on Linux
 
-این فرمان‌ها فقط در شل محیط مجاز دارای Asterisk و دسترسی CLI اجرا می‌شوند؛ خروجی ممکن است شناسهٔ تماس یا endpoint داشته باشد و باید قبل از اشتراک ماسک شود:
+Run these only in an authorized shell that has Asterisk and CLI access. The output can contain a call or endpoint identifier and must be masked before it is shared:
 
 ```bash
 asterisk -rx "core show version"
@@ -78,68 +79,60 @@ asterisk -rx "core show channels"
 asterisk -rx "pjsip show channelstats"
 ```
 
-خروجی به نسخه و ماژول‌ها وابسته است. آمار channel فقط یک شاهد است، نه اثبات صدای دوطرفه. packet capture با `sngrep`/`tcpdump` فایل و دادهٔ حساس تولید می‌کند؛ مقصد، مدت، فیلتر، retention و مجوز آن را پیش از اجرا تعیین کنید. دستورات دقیق تشخیص در [مرجع Linux](references/linux-asterisk-command-reference.md) و [runbookها](references/troubleshooting-runbooks.md) آمده‌اند.
+Output depends on the version and the loaded modules. Channel statistics are one piece of evidence, not proof of two-way audio. A packet capture with `sngrep` or `tcpdump` creates a file and sensitive data. Decide the destination, duration, filter, retention, and permission before running it. Exact diagnostic commands are in [the Linux reference](references/linux-asterisk-command-reference.md) and [the runbooks](references/troubleshooting-runbooks.md).
 
----
+## 3. Common Asterisk CLI commands
 
-## ۳. دستورات پرکاربرد استریسک در CLI
-
-| دستور | کاربرد | نمونه خروجی مورد انتظار |
+| Command | Use | Expected output |
 |---|---|---|
-| `pjsip show endpoints` | وضعیت تمام شماره‌های داخلی و خطوط | نام، وضعیت (Avail/Unavailable) و AOR |
-| `core show channels` | تعداد تماس‌های فعال در لحظه | لیست لاین‌ها و کانال‌های فعال در حال مکالمه |
-| `queue show <queue_name>` | وضعیت صف، اپراتورها و تماس‌گیرندگان در صف | لیست کاربران لاگین‌شده و تماس‌های منتظر |
-| `module reload res_pjsip.so` | درخواست reload ماژول؛ تغییر وضعیت و نیازمند مجوز صریح | خروجی و اثر وابسته به نسخه/تنظیم؛ تضمین بی‌قطعی نیست |
-| `logger reload` | اعمال دوبارهٔ تنظیمات logger؛ نیازمند مجوز | نتیجهٔ reload؛ معادل تضمین چرخش لاگ نیست |
+| `pjsip show endpoints` | Status of extensions and trunks | Name, Avail or Unavailable, and AOR |
+| `core show channels` | Active calls at this moment | Active lines and channels |
+| `queue show <queue_name>` | Queue, agents, and callers waiting | Logged-in users and waiting calls |
+| `module reload res_pjsip.so` | Reload request; changes state and needs explicit permission | Output and effect depend on version and configuration; it does not guarantee zero interruption |
+| `logger reload` | Apply logger settings again; needs permission | Reload result; it does not guarantee log rotation |
 
----
+## 4. Safety boundaries
 
-## ۴. مرزهای ایمنی و امنیت مخابراتی (Security Safeguards)
+1. Toll fraud: international or outbound trunks must not be open in default contexts such as `default` or `from-sip`.
+2. Separate media and signaling: discover the RTP range from the real `rtp.conf` and limit it to allowed peers. `10000-20000` is only a common example.
+3. Secrets: credentials, full numbers, recordings, and PII do not go into Git, chat, fixtures, or logs. The secure injection method must actually be supported by the project deployment.
+4. Live PBX changes: reload, restart, Originate, transfer, credential change, or firewall change needs explicit permission for that environment and that operation. Installing the skill is not that permission.
+5. Call control: bounded retry only for safe operations, idempotency and correlation, cancellable I/O, UTC, and cleanup at the adapter boundary.
 
-1. **جلوگیری از Toll Fraud:** دسترسی تماس‌های بین‌المللی یا ترانک‌های خروجی نباید در کانتکست‌های پیش‌فرض مثل `default` یا `from-sip` باز باشد.
-2. **جداسازی شبکه مدیا و سیگنالینگ:** محدودهٔ RTP را از `rtp.conf` واقعی کشف و به peers مجاز محدود کنید؛ `10000-20000` صرفاً یک نمونهٔ رایج است.
-3. **عدم افشای سکرت‌ها:** credential، شمارهٔ کامل، recording و PII در Git، chat، fixture و لاگ قرار نگیرد؛ روش تزریق امن باید واقعاً توسط deployment پروژه پشتیبانی شود.
-4. **تغییرات Live PBX:** هر reload، restart، Originate، transfer، تغییر credential یا فایروال مجوز صریح همان محیط و عملیات را می‌خواهد؛ نصب مهارت مجوز اجرا نیست.
-5. **کنترل تماس:** retry محدود و فقط برای عملیات امن، idempotency و correlation، I/O قابل لغو، UTC و cleanup را در مرز adapter رعایت کنید.
-
----
-
-## ۵. نصب مهارت
+## 5. Install
 
 ```bash
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-asterisk-voip
 ```
 
-این نمونه نیازمند Node.js و `npm` موجود و اجازهٔ تغییر کاتالوگ محلی است. نصب skill، Asterisk، FreePBX، runtime، trunk یا ابزارهای تست را نصب/پیکربندی نمی‌کند. مسیر نصب، [SKILL.md](SKILL.md) و references را پس از نصب بررسی کنید؛ سپس نام مهارت و سناریوی موردنظر را در درخواست agent بیاورید.
+This needs Node.js with `npm` and permission to change the local skill catalog. Installing the skill does not install or configure Asterisk, FreePBX, a runtime, a trunk, or test tools. After installation, check the path, [SKILL.md](SKILL.md), and the references, then name the skill and the scenario in the agent request.
 
-## ۶. خروجی، شواهد و ارزیابی
+## 6. Output and evidence
 
-خروجی کار باید نسخه و فرض‌ها، adapter و consumerهای متاثر، تغییرات code/config، کلیدهای configuration بدون مقدار محرمانه، ریسک/rollback و وضعیت واقعی تست‌ها را مشخص کند. این skill فایل خروجی ثابت یا PBX آماده تولید نمی‌کند؛ نمونه‌های مرجع الگو هستند.
+The result must state the version and assumptions, the affected adapters and consumers, code or config changes, configuration keys without secret values, risk and rollback, and the real test status. This skill does not produce a fixed output file or a ready PBX. The samples are patterns.
 
-بررسی‌های ساختاری زیر با Python 3 دارای پشتیبانی type annotationهای به‌کاررفته در اسکریپت‌ها، از ریشهٔ مخزن قابل اجرا هستند:
+These structural checks run from the repository root with Python 3 that supports the type annotations used by the scripts:
 
 ```bash
 python skills/karavi-asterisk-voip/scripts/verify-doc-coverage.py --skill skills/karavi-asterisk-voip --matrix skills/karavi-asterisk-voip/references/coverage-matrix.md
 python skills/karavi-asterisk-voip/scripts/verify-examples.py --skill skills/karavi-asterisk-voip
 ```
 
-اسکریپت اول domainهای ماتریس، فایل‌ها، metadata و لینک‌های router را بررسی می‌کند. دومی headingها، fenceهای نمونه و واژه‌های الزامی مرجع Linux را می‌سنجد؛ کد C# را compile یا تماس/RTP را آزمایش نمی‌کند. هر دو برای موفقیت `0` و برای شکست `1` برمی‌گردانند. [build-doc-index.py](scripts/build-doc-index.py) ابزار جداگانهٔ تولید JSON با `--source` و `--output` است و فایل می‌نویسد؛ برای استفادهٔ عادی لازم نیست.
+The first script checks matrix domains, files, metadata, and router links. The second checks headings, sample fences, and required words in the Linux reference. Neither compiles C# nor tests a call or RTP. Both return `0` on success and `1` on failure. [build-doc-index.py](scripts/build-doc-index.py) is a separate JSON generator with `--source` and `--output`. It writes a file and is not required for ordinary use.
 
-ارزیابی محصول شامل تست parsing/mapping، auth و timeout، duplicate action، disconnect/reconnect، hangup cleanup، registration، routing و media دوطرفه است. [Test Suite](references/testing-asterisk-test-suite.md) و [SIPp/load/fault](references/testing-sipp-load-faults.md) راهنما هستند، نه ادعای اجرای تست. نبود PBX، trunk، حساب یا مسیر شبکه را با resume condition گزارش کنید؛ از static check نتیجهٔ سلامت تماس نگیرید.
+Product evaluation covers parsing and mapping, auth and timeout, duplicate action, disconnect and reconnect, hangup cleanup, registration, routing, and two-way media. [The Test Suite](references/testing-asterisk-test-suite.md) and [SIPp, load, and fault](references/testing-sipp-load-faults.md) are guides, not a claim that those tests ran. Report a missing PBX, trunk, account, or network path with a resume condition. Do not treat a static check as proof that a call is healthy.
 
-## ۷. نقشهٔ منابع
+## 7. Reference map
 
-- [ماتریس پوشش و منابع رسمی](references/coverage-matrix.md)، [سازگاری نسخه](references/version-compatibility.md)، [Asterisk 16](references/asterisk-16-legacy-compatibility.md)، [Asterisk 24](references/asterisk-24-version-matrix.md)
-- [مبانی](references/fundamentals.md)، [build/backup/rollback](references/build-deployment-operation.md)، [امن‌سازی](references/security-hardening.md)
-- [AMI](references/ami.md)، [قرارداد AMI در .NET](references/ami-dotnet-client-contract.md)، [معماری .NET](references/dotnet-asterisk-implementation.md)
-- [Dialplan/IVR](references/dialplan-ivr.md)، [FreePBX/Call File/recording](references/dialplan-freepbx-callfile-recording.md)، [صف و monitoring](references/queue-chanspy-recording-monitoring.md)
-- [RTP/media](references/rtp-media-codecs.md)، [WebRTC/WSS](references/sip-wss-webrtc-webphone.md)، [CDR/CEL](references/cdr-cel-realtime.md)، [observability](references/troubleshooting-observability.md)
-- [ماتریس یکپارچه‌سازی پروژه](references/karavi-project-integration-matrix.md)، [نمونهٔ پروژه](references/example-projects.md)، [router کامل موضوع‌ها](SKILL.md)
+- [Coverage matrix and official sources](references/coverage-matrix.md), [version compatibility](references/version-compatibility.md), [Asterisk 16](references/asterisk-16-legacy-compatibility.md), [Asterisk 24](references/asterisk-24-version-matrix.md)
+- [Fundamentals](references/fundamentals.md), [build, backup, and rollback](references/build-deployment-operation.md), [hardening](references/security-hardening.md)
+- [AMI](references/ami.md), [AMI contract in .NET](references/ami-dotnet-client-contract.md), [.NET architecture](references/dotnet-asterisk-implementation.md)
+- [Dialplan and IVR](references/dialplan-ivr.md), [FreePBX, call files, and recording](references/dialplan-freepbx-callfile-recording.md), [queues and monitoring](references/queue-chanspy-recording-monitoring.md)
+- [RTP and media](references/rtp-media-codecs.md), [WebRTC and WSS](references/sip-wss-webrtc-webphone.md), [CDR and CEL](references/cdr-cel-realtime.md), [observability](references/troubleshooting-observability.md)
+- [Project integration matrix](references/karavi-project-integration-matrix.md), [example project](references/example-projects.md), [full topic router](SKILL.md)
 
-مستندات رسمی [Asterisk](https://docs.asterisk.org/) مرجع پروتکل‌اند؛ کتابخانهٔ ثالث فقط dependency پیاده‌سازی است و رفتار wire آن باید روی نسخهٔ مقصد آزموده شود.
+Official [Asterisk](https://docs.asterisk.org/) documentation is the protocol reference. A third-party library is only an implementation dependency, and its wire behavior must be tested on the target version.
 
----
-
-## ۸. License
+## 8. License
 
 [Apache-2.0](LICENSE)

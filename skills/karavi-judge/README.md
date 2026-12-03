@@ -1,64 +1,60 @@
 # karavi-judge
 
-مهارت **quality / acceptance gate** برای بررسی مستقل نتیجهٔ implementation، plan
-یا integrated delivery بر اساس evidence، معیارهای 7Expert و verdict نهایی Judge.
-این skill برای جلوگیری از پذیرش ناقص و همچنین تبدیل blockerهای فنی به تصمیم‌های
-مهم و قابل‌اجرا طراحی شده است؛ اختلاف advisory و findingهای low/medium به‌تنهایی
-مانع ادامهٔ کار نیستند.
+Independent quality and acceptance gate for an implementation, plan, or
+integrated delivery. Judge and the seven domains are roles inside the working agent; do not spawn a subagent for them. It judges evidence against the seven-domain criteria and
+issues the Judge verdict. A technical blocker becomes an actionable decision.
+An advisory disagreement, or a low or medium finding, does not stop the work by itself.
 
-## پوشش
+## Coverage
 
-- Karavi به‌عنوان ورودی کاربر و orchestrator اصلی
-- زنجیرهٔ `Karavi → judge-verdict → هفت expert`
-- بررسی scope و acceptance criteria
-- هفت expert مستقل، هرکدام برای یک حوزهٔ مشخص، زیر نظر Judge
-- relevance mask واحد از fan-in هفت expert مستقل
-- ارزیابی evidence، security، parity، contract، tests و budget
-- بررسی failure scenario برای profileهای standard و critical
-- طبقه‌بندی findingها با severity، confidence، impact و verify method
-- تفکیک warning، degraded، block و fail
-- ثبت اختلاف Agent Main، هفت expert، Customer و subagent بدون حل بی‌صدا
-- Completion Envelope شامل Check 1، Check 2، Check 3 و JudgeVerdict
-- verdict نهایی `accept|block|fail`
-- route کردن improvement و new-scope بدون اجرای خودکار آن‌ها
+- Karavi as the user entry and orchestrator
+- Chain `7expert table → judge-verdict`; both are roles in the working agent
+- Scope and acceptance criteria
+- Seven independent experts, one domain each, under Judge
+- One relevance mask from that fan-in
+- Evidence, security, parity, contract, tests, and budget
+- A failure scenario for `standard` and `critical`
+- Findings with severity, confidence, impact, and verify method
+- Separation of warning, degraded, block, and fail
+- Recorded disagreement without a silent resolution
+- Completion Envelope: Check 1, Check 2, Check 3, and JudgeVerdict
+- Final verdict `accept|block|fail`
+- Improvements and new scope are routed, not executed
 
-## نصب
+## Install
 
 ```bash
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-judge
 ```
 
-## استفاده
+## Use
 
-در چت agent، زمانی از `/karavi-judge` استفاده کنید که یک plan، تغییر کد،
-migration، release candidate یا خروجی چند agent باید قبل از تحویل مستقل بررسی شود.
-
-نمونهٔ درخواست:
+Use `/karavi-judge` in the agent chat when a plan, code change, migration,
+release candidate, or multi-agent result needs an independent review before delivery.
 
 ```text
-/karavi-judge نتیجهٔ پیاده‌سازی و evidence تست‌های این scope را بررسی کن
+/karavi-judge Review the implementation result and the test evidence for this scope
 ```
 
-این دستور در چت agent اجرا می‌شود، نه shell. پیش‌نیاز بررسی، packet مشخص از
-scope، out-of-scope، profile و acceptance، نتیجهٔ Agent Main، فایل‌های تغییرکرده،
-diff و evidence تازهٔ verification است. خروجی هفت expert مستقل و Customer در صورت
-فعال‌شدن نیز باید در fan-in ثبت شود؛ evidence امنیت، parity، contract و budget
-فقط در صورت ارتباط و وجود مقدار واقعی لازم است. نصب skill به‌خودی‌خود Botهای
-میزبان یا دسترسی لازم را فراهم نمی‌کند؛ seat غایب باید صریحاً missing/degraded باشد.
+This is a chat command, not a shell command. The packet needs scope,
+out-of-scope, profile, acceptance, the Agent Main result, changed files, the
+diff, and fresh verification evidence. Include the seven expert outputs and
+Customer when activated. Security, parity, contract, and budget evidence are
+required only when they apply and a real value exists. Installing the skill
+does not create host bots. A missing seat is `missing` or `degraded`.
 
-برای نمونه، همراه درخواست بالا مسیر artifactهای نتیجه و تست، معیار پذیرش،
-profile=`standard` و findingهای باز را ارائه کنید. نام یک command یا برنامهٔ
-اجرای تست، نتیجهٔ واقعی محسوب نمی‌شود.
+A command name is not a test result. Provide the artifact paths, acceptance
+criteria, `profile=standard`, and open findings.
 
-## حالت‌های بررسی
+## Profiles
 
-| Profile | روش بررسی |
+| Profile | Review |
 |---|---|
-| `quick` | relevance mask داخلی و خلاصهٔ یک‌خطی؛ failure scenario فقط در صورت ریسک |
-| `standard` | جدول فشرده برای حوزه‌های relevant و حداقل یک failure scenario |
-| `critical` | بررسی کامل هفت حوزه، failure scenario و تمام gateهای مرتبط |
+| `quick` | Internal relevance mask and a one-line summary; a failure scenario only when risk warrants it |
+| `standard` | Compact table for relevant domains and at least one failure scenario |
+| `critical` | Full seven-domain review, a failure scenario, and every applicable gate |
 
-هفت حوزه همیشه در mask حضور دارند:
+The seven domains are always in the mask:
 
 1. Management & Business
 2. UX/UI
@@ -68,15 +64,14 @@ profile=`standard` و findingهای باز را ارائه کنید. نام یک
 6. Quality & Testing
 7. Content & SEO
 
-فقط حوزه‌های `relevant` تحلیل عمیق و `verifyMethod` تولید می‌کنند؛ حوزه‌های
-`not-relevant` با دلیل کوتاه ثبت می‌شوند.
+Only `relevant` domains do deep analysis and supply `verifyMethod`. A
+`not-relevant` domain gets one short reason.
 
-### roster اجباری expertها
+### Required roster
 
-هر حوزه یک Bot مستقل دارد و همه زیر نظر `judge-verdict` کار می‌کنند؛ خود
-`judge-verdict` نیز زیرمجموعهٔ `Karavi` است:
+Each domain is an independent bot under `judge-verdict`. `judge-verdict` is under `Karavi`.
 
-| Bot | حوزه |
+| Bot | Domain |
 |---|---|
 | `judge-management-business` | Management & Business |
 | `judge-ux-ui` | UX/UI |
@@ -86,35 +81,24 @@ profile=`standard` و findingهای باز را ارائه کنید. نام یک
 | `judge-quality-testing` | Quality & Testing |
 | `judge-content-seo` | Content & SEO |
 
-`judge-verdict` تنها Bot مجاز به صدور `accept|block|fail` است. Bot تجمیعی
-`judge-7expert` معتبر نیست و نباید به‌جای هفت expert استفاده شود.
+Only `judge-verdict` may emit `accept|block|fail`. A combined `judge-7expert` bot is not valid.
 
-ورودی کاربر باید به Bot `Karavi` داده شود. Karavi یک packet واحد به
-`judge-verdict` می‌دهد؛ Judge آن را بین هفت Expert توزیع می‌کند، موضع هرکدام را
-(`approve|reject|abstain|degraded`) جمع می‌کند، رأی‌ها را مقایسه می‌کند و فقط
-سپس verdict نهایی را به Karavi برمی‌گرداند.
+The user input goes to `Karavi`. Karavi sends one packet to `judge-verdict`.
+Judge distributes it, collects `approve|reject|abstain|degraded`, compares the
+votes, and returns one verdict to Karavi. A missing or degraded seat is recorded
+explicitly.
 
-Judge باید scope و evidence یکسان را مستقل برای هر هفت Bot ارسال کند، خروجی‌ها
-را fan-in کند، missing/degraded را صریح ثبت کند و سپس verdict واحد صادر کند.
+## Block criteria
 
-## معیار Block
-
-- findingهای `info|low|medium` ثبت و route می‌شوند و به‌تنهایی Block نیستند.
-- اختلاف Customer یا 7Expert به‌تنهایی Block نیست؛ فقط اختلاف حل‌نشده‌ای که
-  acceptance، امنیت، contract، parity یا یکپارچگی داده را واقعاً ناممکن کند، Block است.
-- defect `high|critical` با evidence معتبر و مرتبط با scope یک تصمیم مهم ایجاد
-  می‌کند تا Agent Main بهترین remediation، fallback، rollback یا گزینهٔ حفظ scope
-  را انتخاب کند؛ فقط hard safety/authorization stop می‌تواند اجرای پروژه را متوقف کند.
-- missing evidence فقط وقتی Block است که یک gate ضروری باشد یا پذیرش نتیجه بدون
-  آن از نظر ایمنی ممکن نباشد.
-- new-scope گزارش می‌شود و به scope فعلی وارد نمی‌شود.
-- نبودن seat یا tool اختیاری به‌عنوان `degraded` ثبت می‌شود، نه product failure.
-- هر blocker فنی باید به decision packet شامل evidence، گزینه‌ها، trade-off،
-  owner، action، verify method و residual risk تبدیل شود.
+- `info|low|medium` findings are recorded and routed. They are not a Block by themselves.
+- A Customer or 7Expert disagreement is not a Block unless it makes acceptance, security, contract, parity, or data integrity impossible.
+- A demonstrated `high|critical` defect opens a decision so Agent Main can choose remediation, fallback, rollback, or a scope-preserving option. Only a hard safety or authorization stop halts the project.
+- Missing evidence blocks only when a required gate cannot be evaluated safely.
+- New scope is reported and is not added to the current scope.
+- A missing optional seat or tool is `degraded`, not a product failure.
+- A technical blocker becomes a decision packet with evidence, options, trade-offs, owner, action, verify method, and residual risk.
 
 ## Completion Envelope
-
-خروجی نهایی باید یک envelope واحد با بخش‌های زیر باشد:
 
 ```text
 Check 1 — scopeComplete
@@ -123,49 +107,43 @@ Check 3 — 7ExpertSummary
 JudgeVerdict
 ```
 
-هر بخش باید status، evidence جدید و action داشته باشد. `accept` فقط زمانی مجاز
-است که scope و cross-section کامل باشند، gateهای ضروری پاس شده باشند و finding
-blocking باز وجود نداشته باشد. پس از accept حداکثر پنج next action معتبر و خارج
-از scope نمایش داده می‌شود.
+Each section has status, new evidence, and an action. `accept` requires complete
+scope and cross-section, passed required gates, and no open blocking finding.
+After accept, show at most five valid out-of-scope next actions.
 
-گزارش به‌صورت JSON یا جدول evidence-first ارائه می‌شود و حداقل `verdict`،
-`lifecycle`، `profile`، `scope`، `relevanceMask`، `rubricStatus`، `findings`،
-`failureScenario`، `newEvidence`، `openFindings`، `completionEnvelope`،
-`resumeCondition` و `nextAction` را دارد. lifecycle با verdict یکی نیست.
-نام هر هفت handle، relevance، position و evidence آن‌ها و owner بالادستی
-Karavi باید دیده شود. در profileهای standard/critical حداقل یک مسیر منفی
-واقعاً اجرا یا evidence آن بازرسی می‌شود؛ محیط ناموجود PASS نیست.
+The report is JSON or an evidence-first table with `verdict`, `lifecycle`,
+`profile`, `scope`, `relevanceMask`, `rubricStatus`, `findings`,
+`failureScenario`, `newEvidence`, `openFindings`, `completionEnvelope`,
+`resumeCondition`, and `nextAction`. Lifecycle is not the verdict. Name all
+seven handles, their relevance, position, and evidence, and name Karavi as the
+upstream owner. For `standard` and `critical`, inspect at least one real
+negative path. A missing environment is not a PASS.
 
-برای بررسی گزارش، [قرارداد evidence](references/evidence-contract.md) و
-[envelope](references/completion-envelope.md) را با ورودی تطبیق دهید؛ فقط delta
-نسبت به verdict قبلی دوباره بررسی می‌شود. در `judge-plan-loop` سقف cycleها
-`quick=2`، `standard=4` و `critical=6` است و هر finding حداکثر دو تلاش اصلاح
-توسط Agent Main دارد؛ Judge اصلاح‌کننده نیست.
+Compare the report with [the evidence contract](references/evidence-contract.md)
+and [the envelope](references/completion-envelope.md). Recheck only the delta
+from the previous verdict. In `judge-plan-loop` the cycle limits are `quick=2`,
+`standard=4`, and `critical=6`. Each finding gets at most two fix attempts by
+Agent Main. Judge does not fix it.
 
-ابهام منبع: بخش Verdict algorithm در `SKILL.md` خروجی دقیقاً یکی از
-`accept|block|fail` می‌خواهد، اما برای finding فنی معمولاً `decision-required`
-توصیه می‌کند؛ بخش circuit breaker نیز `block|fail` را بدون شرط صریح hard stop
-می‌آورد. `decision-required` را وضعیت/action همراه decision packet ثبت کنید،
-نه verdict چهارم، و این تعارض را در گزارش نگه دارید؛ از آن مجوز توقف یا accept
-بدون evidence نسازید.
+Source tension: the verdict algorithm in `SKILL.md` requires exactly
+`accept|block|fail`, while a technical finding is usually `decision-required`.
+Record `decision-required` as a status or action with the decision packet, not
+as a fourth verdict. Do not use that tension as permission to stop or to accept without evidence.
 
+## Safety boundary
 
-## مرز ایمنی
+This skill does not authorize implementation, an automatic fix, commit, push,
+merge, Deploy, FTP, secret disclosure, or scope expansion. Judge evaluates the
+fan-in. It does not execute the work and does not repeat unchanged tests.
 
-این skill مجوز implementation، اصلاح خودکار، commit، push، merge، Deploy، FTP،
-افشای secret یا گسترش scope را ایجاد نمی‌کند. Judge فقط fan-in را ارزیابی می‌کند؛
-کار را اجرا نمی‌کند و تست‌های بدون تغییر را تکرار نمی‌کند.
+## References
 
-## منابع
-
-جزئیات بررسی حوزه‌ها و rubric در مسیرهای زیر به‌صورت on-demand بارگذاری می‌شوند:
-
-- [`references/relevance-mask.md`](references/relevance-mask.md) — معیار انتخاب حوزه‌های 7Expert
-- [`references/verdict-rubric.md`](references/verdict-rubric.md) — severity، disagreement و failure scenario
-- [`references/evidence-contract.md`](references/evidence-contract.md) — قرارداد ورودی، finding و evidence
-- [`references/completion-envelope.md`](references/completion-envelope.md) — قرارداد Completion Envelope و gate نهایی
-- [`references/resilience.md`](references/resilience.md) — lifecycle، cycle limit، degraded و resume
-- [`SKILL.md`](SKILL.md) — entry point و قرارداد Judge
+- [`references/relevance-mask.md`](references/relevance-mask.md) — how a domain is selected
+- [`references/verdict-rubric.md`](references/verdict-rubric.md) — severity, disagreement, and failure scenario
+- [`references/evidence-contract.md`](references/evidence-contract.md) — input, finding, and evidence
+- [`references/completion-envelope.md`](references/completion-envelope.md) — Completion Envelope and the final gate
+- [`references/resilience.md`](references/resilience.md) — lifecycle, cycle limit, degraded, and resume
+- [`SKILL.md`](SKILL.md) — entry point and the Judge contract
 
 ## License
 

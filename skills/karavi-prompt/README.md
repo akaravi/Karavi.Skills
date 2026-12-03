@@ -1,211 +1,172 @@
 # karavi-prompt
 
-مهارت **prompt arming pipeline** برای agentهای کدنویسی. هر پرامپتی که کاربر
-می‌خواهد به یک agent بدهد، اول **مهندسی و بهینه‌سازی** می‌شود، سپس در یک **کادر
-«در حال اجرا»** به کاربر نمایش داده می‌شود، و تنها پس از آن **مسلح‌شده** به agent
-تحویل داده می‌شود.
+Prompt-arming pipeline for coding agents. A prompt that a user wants to send
+to an agent is engineered first, shown in one in-execution panel, and only then
+dispatched in its armed form.
 
-```text
-RAW → INTAKE → ENGINEER → GUARD → PANEL → DISPATCH → LEDGER
-```
+## Why this skill exists
 
-## چرا این skill وجود دارد
+Sending raw text to an agent drops three controls: the output shape, the trust
+boundary, and the completion criterion. `karavi-prompt` turns those into one
+inspectable contract and shows a panel before every run.
 
-ارسال مستقیم متن خام به agent یعنی از دست دادن کنترل. سه چیز در این مسیر
-گم می‌شود: **قالب خروجی** (agent خودش حدس می‌زند)، **مرز اعتماد** (محتوای فایل یا
-URL می‌تواند خودش را دستور جا بزند)، و **معیار پایان** (کار تمام شده یا نه؟).
-`karavi-prompt` هر سه را به یک قرارداد قابل بازرسی تبدیل می‌کند و پیش از هر
-اجرا یک کادر نشان می‌دهد.
+## Pipeline
 
-## چرخهٔ کار
-
-| مرحله | کار |
+| Stage | Work |
 |---|---|
-| `INTAKE` | قرارداد نیت: goal، scope، outOfScope، constraints، acceptance، verifyMethod، target، untrusted |
-| `ENGINEER` | ساخت پرامپت مسلح‌شده: ترتیب لایه‌ها، tag، تعریف عملیاتی، grounding، قالب خروجی، بودجهٔ توکن |
-| `GUARD` | اسکن secret، injection، taint، قرارداد، placeholder، arm-delta، بودجه، portability، mode |
-| `PANEL` | نمایش یک کادر شامل run، target، verdict، اندازه، digest و خودِ پرامپت مسلح‌شده |
-| `DISPATCH` | ارسال عیناً همان متن مسلح‌شده، فقط به یک target |
-| `LEDGER` | ثبت digest، verdict و outcome در `karavi-prompt.jsonl` |
+| `INTAKE` | Intent contract: goal, scope, outOfScope, constraints, acceptance, verifyMethod, target, untrusted |
+| `ENGINEER` | Armed prompt: layer order, tags, operational definitions, grounding, output shape, token budget |
+| `GUARD` | Scan for secrets, injection, taint, contract gaps, placeholders, arm-delta, budget, portability, and mode |
+| `PANEL` | One panel with run, target, verdict, size, digest, and the armed prompt |
+| `DISPATCH` | Send that same armed text to exactly one target |
+| `LEDGER` | Record digest, verdict, and outcome in `karavi-prompt.jsonl` |
 
-## کادر «در حال اجرا»
+## In-execution panel
 
-```text
-╔══════════════════════════════════════════════════════════════════════╗
-║  KARAVI · PROMPT ARMED · IN EXECUTION                              ║
-╠══════════════════════════════════════════════════════════════════════╣
-║  RUN     : kp-20261001T081455Z-4f9ac2                             ║
-║  STAGE   : DISPATCH   (RAW → ENGINEER → GUARD → PANEL)             ║
-║  TARGET  : host=omp agent=task model=frontier mode=read-only       ║
-║  GUARD   : PASS  secret=0 injection=0 taint=0 contract=ok          ║
-║  SIZE    : raw=118 tok -> armed=402 tok (+241%)                   ║
-║  DIGEST  : sha256:4f9ac2…                                         ║
-╠══════════════════════════════════════════════════════════════════════╣
-║  ARMED PROMPT                                                      ║
-║  ─────────────                                                     ║
-║  …                                                                 ║
-╚══════════════════════════════════════════════════════════════════════╝
-```
+On a host without a shell, the same information is rendered as markdown or JSON.
+The panel is the contract. The script is a convenience, not the only guard implementation.
 
-در hostهایی که shell ندارند، همان اطلاعات به شکل **markdown** (یا JSON) تولید
-می‌شود. کادر، قرارداد است؛ اسکریپت فقط راحتی است، نه تنها پیاده‌سازی guard.
+## Hard rules
 
-## قواعد سخت‌گیرانه
+1. A raw prompt is never dispatched.
+2. The panel is mandatory before dispatch.
+3. The guard is fail-closed: any `block` finding stops the run.
+4. A secret never enters the panel, the ledger, or the dispatch. It becomes `[REDACTED]`.
+5. Untrusted data stays inside a labeled data-only tag.
+6. Dispatch is exactly the armed text, not a summary and not a rewrite.
+7. The panel states the mode. The panel does not replace explicit user approval for a mutation.
+8. Every run writes one ledger line. An unclosed run does not help the eval set.
 
-1. پرامپت خام هرگز dispatch نمی‌شود.
-2. کادر پیش از dispatch اجباری است.
-3. guard **fail-closed** است: هر یافتهٔ `block` اجرا را متوقف می‌کند.
-4. secret هرگز وارد کادر، ledger یا dispatch نمی‌شود؛ به `[REDACTED]` تبدیل می‌شود.
-5. دادهٔ untrusted همیشه داخل tag برچسب‌خورده و فقط-داده تعریف می‌شود.
-6. dispatch دقیقاً همان متن مسلح‌شده است — نه خلاصه، نه بازآرایی.
-7. mode در کادر اعلام می‌شود؛ کادر مجوز mutation جایگزین `karavi-terminal` نمی‌شود.
-8. هر اجرا یک خط در ledger ثبت می‌کند؛ run بسته‌نشده به eval set کمک نمی‌کند.
+## Auto mode
 
-## حالت خودکار (auto on / auto off)
-
-`karavi-prompt` علاوه بر اجرای دستی، از مکانیزم **هدایت خودکار (Auto Mode)** پشتیبانی می‌کند تا قبل از dispatch هر پرامپتی به subagentها، خودکار مسلح و مهار شود:
-
-| دستور چت | اثر | معادل اسکریپتی |
+| Chat command | Effect | Script |
 |---|---|---|
-| `/karavi-prompt auto on` | فعال‌سازی سیاست تسلیح برای subagentها | `karavi-prompt.auto.ps1 -On` |
-| `/karavi-prompt auto off` | بازگشت به حالت دستی | `karavi-prompt.auto.ps1 -Off` |
-| `/karavi-prompt auto status` | مشاهدهٔ state و targetها | `karavi-prompt.auto.ps1 -Status` |
+| `/karavi-prompt auto on` | Arm prompts bound for subagents | `karavi-prompt.auto.ps1 -On` |
+| `/karavi-prompt auto off` | Return to manual arming | `karavi-prompt.auto.ps1 -Off` |
+| `/karavi-prompt auto status` | Show state and targets | `karavi-prompt.auto.ps1 -Status` |
 
-هنگامی که `auto on` است، ایجنت اصلی بدون نیاز به دستور مجدد کاربر، پرامپت ارسالی به subagent را ابتدا مهندسی، اسکن سکرت/تزریق و کادر‌بندی کرده و سپس ارسال می‌کند.
+While auto mode is on, the main agent runs `INTAKE → ENGINEER → GUARD → PANEL`
+before a subagent dispatch. The helper only stores and shows state. It does not
+install a host-wide hook. Auto mode does not authorize mutation, network access, or a guard bypass.
 
-helper فقط state را ذخیره/نمایش می‌دهد؛ نصب hook عمومی در همهٔ hostها انجام
-نمی‌دهد. رعایت این state و عبور dispatch از pipeline مسئولیت agent/adapter میزبان
-است. Auto Mode مجوز mutation، network یا دورزدن guard نیست.
-
-## نصب
+## Install
 
 ```bash
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-prompt
 ```
 
-## استفاده
+## Use
 
-برای helperها PowerShell و دسترسی به فایل‌های skill لازم است. نمونه‌ها از root
-repository و با فرض نصب در `.agents/skills/karavi-prompt/` هستند؛ مسیر واقعی نصب
-را جایگزین کنید. بدون shell، agent باید guard را اعمال و panel markdown را طبق
-[قرارداد panel](references/panel-and-dispatch.md) تولید کند. این skill جایگزین
-ویرایش معمول کد یا verdict پذیرش `karavi-judge` نیست.
+The helpers need PowerShell and read access to the skill files. Samples assume
+the skill is installed at `.agents/skills/karavi-prompt/` from the repository
+root. Replace that with the real path. Without a shell, the agent applies the
+guard and renders the markdown panel from
+[the panel contract](references/panel-and-dispatch.md). This skill does not
+replace ordinary code editing or the `karavi-judge` acceptance verdict.
 
-قبل از `arm`، spec را مطابق [schema واقعی](references/arming-pipeline.md#spec-schema)
-بسازید: `rawPrompt` و `armedPrompt`، `intent` شامل goal، scope، outOfScope،
-constraints، acceptance، verifyMethod و untrusted و نیز `target` در سطح بالای
-JSON با host، agent، model و mode. helper متن خام را خودش مهندسی نمی‌کند؛
-agent باید `armedPrompt` کامل را پیش از اجرای آن آماده کند. spec نیز نباید secret
-داشته باشد؛ guard مجوز ذخیرهٔ credential در فایل ورودی نیست.
+Before `arm`, build the spec from [the real schema](references/arming-pipeline.md#spec-schema):
+`rawPrompt`, `armedPrompt`, `intent` with goal, scope, outOfScope, constraints,
+acceptance, verifyMethod, and untrusted, plus a top-level `target` with host,
+agent, model, and mode. The helper does not engineer the raw text. The agent
+must supply the full `armedPrompt`. The spec must not contain a secret.
 
 ```powershell
-# ۱) spec بنویس (الگو در references/templates.md)
-# ۲) arm کن: guard + panel + ledger + متن dispatch
-& .agents/skills/karavi-prompt/scripts/karavi-prompt.arm.ps1 -Spec .\spec.json -RepoRoot (Get-Location)
+# 1. Write the spec. The pattern is in references/templates.md
+# 2. Arm it: guard, panel, ledger, and dispatch text
+& .\.agents\skills\karavi-prompt\scripts\karavi-prompt.arm.ps1 -Spec .\spec.json
 
-# مقدارهای نمونه را با مسیر ENVELOPE و شناسهٔ RUN خروجی بالا جایگزین کنید
-$envelopePath = '.\path-to-returned-envelope.json'
-$runId = 'returned-run-id'
+# Replace kp-run-id with the RUN id printed above
 
-# guard را مستقل روی یک run ذخیره‌شده دوباره اجرا کن
-& .agents/skills/karavi-prompt/scripts/karavi-prompt.guard.ps1 -Run $envelopePath
+# Run the guard again on a saved run
+& .\.agents\skills\karavi-prompt\scripts\karavi-prompt.guard.ps1 -Run kp-run-id
 
-# فقط کادر را دوباره رسم کن
-& .agents/skills/karavi-prompt/scripts/karavi-prompt.panel.ps1 -Run $envelopePath -Format Markdown
+# Redraw only the panel
+& .\.agents\skills\karavi-prompt\scripts\karavi-prompt.panel.ps1 -Run kp-run-id
 
-# ledger
-& .agents/skills/karavi-prompt/scripts/karavi-prompt.ledger.ps1 -Id $runId -Event closed -Outcome accept -Score 4.2
+# Preview removal of old runs. karavi-folder clean does not see runs/
+& .\.agents\skills\karavi-prompt\scripts\karavi-prompt.ledger.ps1 -Purge -WhatIf
 
-# پاک‌سازی runهای قدیمی (karavi-folder clean زیرپوشهٔ runs/ را نمی‌بیند)
-& .agents/skills/karavi-prompt/scripts/karavi-prompt.ledger.ps1 -Purge -OlderThanDays 14 -WhatIf
+# ASCII panel for a host that cannot render UTF-8 box drawing
+& .\.agents\skills\karavi-prompt\scripts\karavi-prompt.panel.ps1 -Run kp-run-id -Ascii
 
-# کادر ASCII برای ترمینالی که UTF-8 را نمی‌کشد
-& .agents/skills/karavi-prompt/scripts/karavi-prompt.panel.ps1 -Run $envelopePath -Ascii
-
-# فعال و غیرفعال‌سازی خودکار تسلیح پرامپت‌ها به ساب‌ایجنت‌ها
-& .agents/skills/karavi-prompt/scripts/karavi-prompt.auto.ps1 -On -Targets task,pm-builder
-& .agents/skills/karavi-prompt/scripts/karavi-prompt.auto.ps1 -Off
-& .agents/skills/karavi-prompt/scripts/karavi-prompt.auto.ps1 -Status
+# Turn automatic arming on or off
+& .\.agents\skills\karavi-prompt\scripts\karavi-prompt.auto.ps1 -On
+& .\.agents\skills\karavi-prompt\scripts\karavi-prompt.auto.ps1 -Off
 ```
 
-خروجی `arm.ps1`: کادر، سپس `RUN`، `VERDICT`، `ENVELOPE`، `PROMPT`، و پس از
-`---DISPATCH---` خودِ متن مسلح‌شده. روی `block` هیچ کادری رسم نمی‌شود و فقط
-یافته‌ها گزارش می‌شوند.
+`arm.ps1` prints the panel, then `RUN`, `VERDICT`, `ENVELOPE`, `PROMPT`, and
+after `---DISPATCH---` the armed text. On `block` it prints findings and does
+not draw a panel.
 
-helper فقط متن dispatch را **خروجی می‌دهد**؛ فراخوانی agent هدف بر عهدهٔ میزبان
-است. مثال panel بالا نمایشی است و نتیجهٔ تست یا اجرای واقعی نیست. روی `pass|warn`
-ابتدا panel را نمایش دهید و سپس همان متن را به یک target بدهید؛ تغییر متن یا
-target نیاز به re-arm، digest و panel تازه دارد.
+The helper prints the dispatch text. The host calls the target agent. The panel
+example is illustrative, not a test result. On `pass` or `warn`, show the panel
+first and then send that same text to one target. A changed text or target
+needs a new arm, digest, and panel.
 
-artifactها شامل envelope، متن خام، armed text و panel در
-`karavi.temp.status/karavi-prompt/runs/` و ledger در
-`karavi.temp.status/karavi-prompt/karavi-prompt.jsonl` هستند. پس از پاسخ target،
-run را با outcome واقعی ببندید؛ score نمونه فقط در صورت ارزیابی واقعی استفاده شود.
-`-Purge -WhatIf` صرفاً preview است؛ حذف واقعی نیازمند مجوز است و ledger را پاک نمی‌کند.
+Artifacts, the raw text, the armed text, and the panel go under
+`karavi/karavi.temp.status/karavi-prompt/runs/`. The ledger is
+`karavi/karavi.temp.status/karavi-prompt/karavi-prompt.jsonl`. After the target
+replies, close the run with the real outcome. Use a score only after a real
+evaluation. `-Purge -WhatIf` is a preview. A real delete needs permission and
+does not clear the ledger.
 
-## کدهای خروجی
+## Exit codes
 
-| کد | معنی |
+| Code | Meaning |
 |---|---|
-| `0` | `pass` — کادر رسم شد، dispatch آزاد است |
-| `1` | `block` — secret، injection یا mode؛ چیزی dispatch نشد |
-| `2` | `warn` — کادر با یافته‌ها رسم شد؛ dispatch مجاز است |
-| `3` | خطای ورودی — spec ناقص، فایل ناخوانا، JSON نامعتبر |
+| `0` | `pass` — panel drawn; dispatch is allowed |
+| `1` | `block` — secret, injection, or mode; nothing was dispatched |
+| `2` | `warn` — panel drawn with findings; dispatch is allowed |
+| `3` | Input error — incomplete spec, unreadable file, or invalid JSON |
 
-## دانش تجمیع‌شده
+## References
 
-محتوای `references/` از مجموعهٔ مهارت‌های prompt-engineering استخراج و بازساخت
-شده است: معماری هفت‌لایه، ساختاردهی XML، playbook بهینه‌سازی، کاتالوگ
-anti-pattern، طراحی constraint و guardrail، مدل اعتماد و injection، grounding و
-RAG، پرامپت ابزار و agent، CoT و chaining، و rubric ارزیابی هشت‌بُعدی.
+The `references/` set covers seven-layer architecture, XML structure, the
+optimization playbook, anti-patterns, constraints, the trust and injection
+model, grounding, tool and agent prompts, chain of thought, and the
+eight-dimension evaluation rubric.
 
-| فایل | موضوع |
+| File | Topic |
 |---|---|
-| [arming-pipeline.md](references/arming-pipeline.md) | قرارداد مرحله‌ها، schema spec و envelope، state machine |
-| [panel-and-dispatch.md](references/panel-and-dispatch.md) | مشخصات کادر، فرم markdown، host adapterها، dispatch |
-| [prompt-architecture.md](references/prompt-architecture.md) | هفت لایه، XML در برابر markdown، ترتیب |
-| [optimization-playbook.md](references/optimization-playbook.md) | کلاس مدل، کاتالوگ تکنیک، بودجهٔ توکن، فشرده‌سازی |
-| [anti-patterns.md](references/anti-patterns.md) | کاتالوگ نقص‌ها با اصلاح |
-| [constraints-and-guardrails.md](references/constraints-and-guardrails.md) | طیف constraint، meta-rule، guardrail، تست |
-| [security-and-injection.md](references/security-and-injection.md) | مدل taint، لایه‌های دفاع، red-team |
-| [grounding-and-context.md](references/grounding-and-context.md) | quote-then-answer، context بلند، project map |
-| [agent-and-tool-prompts.md](references/agent-and-tool-prompts.md) | ابزار، دوام multi-turn، handoff |
-| [reasoning-and-chaining.md](references/reasoning-and-chaining.md) | سطح CoT، chaining، اعتبارسنجی بین‌مرحله‌ای |
-| [evaluation-and-scoring.md](references/evaluation-and-scoring.md) | rubric هشت‌بُعدی، eval set، A/B، regression |
-| [templates.md](references/templates.md) | اسکلت پرامپت مسلح‌شده برای هر کلاس |
+| [arming-pipeline.md](references/arming-pipeline.md) | Stage contract, spec and envelope schema, state machine |
+| [panel-and-dispatch.md](references/panel-and-dispatch.md) | Panel specification, markdown form, host adapters, dispatch |
+| [prompt-architecture.md](references/prompt-architecture.md) | Seven layers, XML versus markdown, order |
+| [optimization-playbook.md](references/optimization-playbook.md) | Model class, technique catalog, token budget, compression |
+| [anti-patterns.md](references/anti-patterns.md) | Defect catalog and the correction |
+| [constraints-and-guardrails.md](references/constraints-and-guardrails.md) | Constraint range, meta-rule, guardrail, test |
+| [security-and-injection.md](references/security-and-injection.md) | Taint model, defense layers, red team |
+| [grounding-and-context.md](references/grounding-and-context.md) | Quote-then-answer, long context, project map |
+| [agent-and-tool-prompts.md](references/agent-and-tool-prompts.md) | Tools, multi-turn durability, handoff |
+| [reasoning-and-chaining.md](references/reasoning-and-chaining.md) | Chain-of-thought level, chaining, cross-step validation |
+| [evaluation-and-scoring.md](references/evaluation-and-scoring.md) | Eight-dimension rubric, eval set, A/B, regression |
+| [templates.md](references/templates.md) | Armed-prompt skeleton for each class |
 
-## ساختار فایل
+## Layout
 
 ```text
-skills/karavi-prompt/
-├── SKILL.md      نقطهٔ ورود، تصمیم‌گیری و قرارداد
-├── README.md     مستندات کاربر
-├── LICENSE       Apache-2.0
-├── references/   بارگذاری on-demand، یک فایل برای هر موضوع
-├── scripts/      guard · panel · arm · ledger · auto · verify
-└── tests/        Pester
+karavi-prompt/
+├── SKILL.md       entry, decisions, and contract
+├── README.md      user documentation
+├── references/    on-demand, one file per topic
+├── scripts/       PowerShell helpers
+└── tests/         Pester tests
 ```
 
-## تأیید
+## Verification
 
-```powershell
-& .agents/skills/karavi-prompt/scripts/verify-karavi-prompt-skill.ps1
-Invoke-Pester .agents/skills/karavi-prompt/tests
-```
+These checks are for a local install. They are not a claim that a run succeeded.
+A run is acceptable only with a complete intent, labeled untrusted data, a guard
+without `block`, a panel before dispatch, identical dispatch text, and a
+recorded outcome. The guard is pattern detection, not a guarantee that every
+secret or injection is found.
 
-این‌ها روش‌های verification برای نصب محلی‌اند، نه ادعای موفقیت اجرا. علاوه بر
-ساختار، acceptance هر run نیازمند intent کامل، untrusted برچسب‌خورده، guard بدون
-block، panel پیش از dispatch، متن یکسان و outcome ثبت‌شده است. guard تشخیص
-الگویی است، نه تضمین کشف همهٔ secretها یا injectionها؛ قضاوت مهندسی همچنان لازم است.
+## Related
 
-
-## مرتبط
-
-- [`karavi-rule`](../karavi-rule/) — لایهٔ قوانین و routing
-- [`karavi-council`](../karavi-council/) — تصمیم معماری و specification
-- [`karavi-judge`](../karavi-judge/) — داوری نهایی بر اساس evidence
-- [`karavi-terminal`](../karavi-terminal/) — مجوز mutation؛ کادر آن را جایگزین نمی‌کند
-- [`karavi-folder`](../karavi-folder/) — ساختار `karavi/`؛ `clean` زیرپوشهٔ `karavi-prompt/runs/` را نمی‌بیند، برای آن `-Purge` همین skill را اجرا کن
+- [`karavi-rule`](../karavi-rule/) — rule layer and routing
+- [`karavi-council`](../karavi-council/) — architecture decision and specification
+- [`karavi-judge`](../karavi-judge/) — final evidence verdict
+- [`karavi-7expert`](../karavi-7expert/) — completes a changing command before Judge
+- [`karavi-folder`](../karavi-folder/) — `karavi/` structure; `clean` does not see `karavi-prompt/runs/`, so use `-Purge` in this skill
 
 ## License
 

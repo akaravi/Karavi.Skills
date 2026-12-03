@@ -66,7 +66,7 @@ function Invoke-Arm {
 
 function Get-RunEnvelope {
     param([string]$Root)
-    $runs = Join-Path $Root 'karavi.temp.status/karavi-prompt/runs'
+    $runs = Join-Path $Root 'karavi/karavi.temp.status/karavi-prompt/runs'
     return (Get-ChildItem -LiteralPath $runs -Filter '*.json' | Select-Object -First 1).FullName
 }
 
@@ -109,7 +109,7 @@ Describe 'karavi-prompt arming pipeline' {
             $envelope.id | Should Match '^kp-\d{8}T\d{6}Z-[0-9a-f]{6}$'
             $envelope.rawDigest | Should Not Be $envelope.digest
 
-            $ledgerPath = Join-Path $w.Root 'karavi.temp.status/karavi-prompt/karavi-prompt.jsonl'
+            $ledgerPath = Join-Path $w.Root 'karavi/karavi.temp.status/karavi-prompt/karavi-prompt.jsonl'
             Test-Path -LiteralPath $ledgerPath -PathType Leaf | Should Be $true
             $entry = (Get-Content -LiteralPath $ledgerPath -Encoding UTF8 | Select-Object -First 1) | ConvertFrom-Json
             $entry.event | Should Be 'armed'
@@ -130,7 +130,7 @@ Describe 'karavi-prompt arming pipeline' {
             $r.Text | Should Not Match 'IN EXECUTION'
             $r.Text | Should Not Match 'AKIAIOSFODNN7EXAMPLE'
 
-            $runsRoot = Join-Path $w.Root 'karavi.temp.status/karavi-prompt/runs'
+            $runsRoot = Join-Path $w.Root 'karavi/karavi.temp.status/karavi-prompt/runs'
             foreach ($f in (Get-ChildItem -LiteralPath $runsRoot -File)) {
                 (Get-Content -LiteralPath $f.FullName -Raw -Encoding UTF8) | Should Not Match 'AKIAIOSFODNN7EXAMPLE'
             }
@@ -164,7 +164,7 @@ Describe 'karavi-prompt arming pipeline' {
     It 'falls back to the markdown panel for RTL content' {
         $w = New-Workspace
         try {
-            $rtl = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'fixtures/rtl-armed-prompt.txt') -Raw -Encoding UTF8
+            $rtl = (Get-Content -LiteralPath (Join-Path $PSScriptRoot 'fixtures/rtl-armed-prompt.txt') -Raw -Encoding UTF8) + [char]0x05D0
             Set-ArmedPrompt -Root $w.Root -SpecPath $w.Spec -Armed $rtl
             $r = Invoke-Arm -Root $w.Root -SpecPath $w.Spec
 

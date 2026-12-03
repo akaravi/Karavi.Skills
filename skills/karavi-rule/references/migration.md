@@ -1,65 +1,53 @@
-# Canonical Rule Maintenance & Migration Guide
+# Rule maintenance and migration
 
-این سند راهنمای نگهداری، مهاجرت و همگام‌سازی قوانین جهانی پروژه با منبع کانونیکال در مهارت `karavi-rule` است.
+This document is the maintenance, migration, and sync guide for the global rules in `karavi-rule`.
 
----
+## 1. Canonical source
 
-## ۱. منبع رسمی قوانین (Canonical Source)
+The only official rule source is:
 
-تنها منبع رسمی و تغییرناپذیر قوانین پروژه فایل زیر است:
 ```text
 D:\SourceKaravi\Agents.Project\Agent.Global.Rule\assembledPrompt.v4.0.1.txt
 ```
 
-هنگامی که این فایل به‌روزرسانی می‌شود، باید ماتریس پوشش (`references/coverage-matrix.md`) و متن کامل قوانین (`references/global-rules-complete.md`) با آن هماهنگ شده و اسکریپت رسمی Sync اجرا شود.
+When that file changes, align `references/coverage-matrix.md` and `references/global-rules-complete.md` with it, then run the official sync script.
 
----
+## 2. Official sync script
 
-## ۲. اسکریپت رسمی همگام‌سازی (Official Sync Script)
-
-هیچ اسکریپت واسط یا سفارشی نباید برای سنک کردن فایل‌های قوانین ساخته شود. همگام‌سازی صرفاً از طریق دستور رسمی زیر انجام می‌پذیرد:
+Do not create a custom sync script. Sync only through:
 
 ```powershell
 & "D:\SourceKaravi\Agents.Project\Agent.Global.Rule\Global.Rule\Main\sync-global-rules.ps1"
 ```
 
-این اسکریپت اقدامات زیر را به صورت خودکار و امن انجام می‌دهد:
-1. پشتیبان‌گیری خودکار از مقصدهای جاری با پسوند `.bak`
-2. محاسبه هش SHA256 متن قوانین و مقایسه با وضعیت فعلی
-3. اطمینان از انکودینگ UTF-8 بدون BOM برای فایل‌های متنی
-4. جلوگیری از تغییر دستی و اعمال یکپارچه تغییرات در ابزارهای پشتیبانی‌شده
+The official script:
 
----
+1. Backs up current destinations with a `.bak` suffix.
+2. Computes the SHA256 of the rule text and compares it with the current state.
+3. Writes text files as UTF-8 without BOM.
+4. Applies one consistent update and does not edit generated files by hand.
 
-## ۳. اصل ماندگاری قوانین و عدم حذف ناخواسته (Never Silently Delete)
+## 3. Do not delete a rule silently
 
-- اگر یک rule ID در نسخه جدید منبع فعال وجود نداشت، آن قانون حذف‌شده تلقی **نمی‌شود**.
-- متن کامل قانون باید در `references/global-rules-complete.md` حفظ شود.
-- در `references/coverage-matrix.md` وضعیت مالکیت، تریگر اجرایی، روش بررسی (verifyMethod) و شواهد لازم ثبت گردد.
-- فرایندهای مربوط به برنامه‌ریزی به `karavi-council`، نگهداری دایرکتوری به `karavi-folder` و داوری به `karavi-judge` واگذار می‌شوند.
+- An identifier removed by an explicit merge is gone, and the surviving identifier owns that invariant.
+- Stored rule text in `references/global-rules-complete.md` is English.
+- Record ownership, trigger, verify method, and required evidence in `references/coverage-matrix.md`.
+- Planning goes to `karavi-council`, the workspace tree to `karavi-folder`, the seven-domain completion to `karavi-7expert`, acceptance to `karavi-judge`, and stage-zero correction to `karavi-prompt`, only when that skill's `SKILL.md` is readable.
 
----
-
-## ۴. مثال عملیاتی مهاجرت و بررسی وضعیت قوانین
+## 4. Operational check
 
 ```powershell
-# گام ۱: بررسی خوانایی منبع کانونیکال و محاسبه هش
+# 1. Confirm the canonical source is readable and hash it
 $src = "D:\SourceKaravi\Agents.Project\Agent.Global.Rule\assembledPrompt.v4.0.1.txt"
 if (Test-Path $src) {
     $hash = (Get-FileHash -Path $src -Algorithm SHA256).Hash
-    Write-Output "Canonical Source Verified. SHA256: $hash"
+    Write-Output "Canonical source verified. SHA256: $hash"
 } else {
     Write-Error "Canonical source file not found at: $src"
 }
 
-# گام ۲: اجرای اسکریپت رسمی برای همگام‌سازی در محیط توسعه
+# 2. Run the official sync in the development environment
 & "D:\SourceKaravi\Agents.Project\Agent.Global.Rule\Global.Rule\Main\sync-global-rules.ps1"
 
-# گام ۳: بازرسی عدم وجود BOM و صحت انکودینگ UTF-8 در خروجی‌های جنریت‌شده
-Get-ChildItem -Path "skills" -Filter "*.md" -Recurse | ForEach-Object {
-    $bytes = [System.IO.File]::ReadAllBytes($_.FullName)
-    if ($bytes.Length -ge 3 -and $bytes[0] -eq 0xEF -and $bytes[1] -eq 0xBB -and $bytes[2] -eq 0xBF) {
-        Write-Warning "File has UTF-8 BOM: $($_.FullName)"
-    }
-}
+# 3. Confirm generated text files are UTF-8 without BOM
 ```

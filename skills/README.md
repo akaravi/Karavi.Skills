@@ -13,11 +13,11 @@ whole and run the lines in order:
 
 ```bash
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-prompt
-npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-terminal
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-folder
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-asterisk-voip
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-council
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-judge
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-7expert
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-rule
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-github-plesk
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-gitlab-plesk
@@ -30,7 +30,8 @@ support depend on the host. With manual loading, provide the selected
 `SKILL.md` and its linked references; do not claim automatic activation.
 
 Activating `karavi-rule` additionally requires installing and verifying
-`karavi-council`, `karavi-folder`, and `karavi-judge` separately. Follow the
+`karavi-council`, `karavi-folder`, and `karavi-judge` separately, and following
+`karavi-7expert` when its `SKILL.md` is readable. Follow the
 [canonical dependency installation contract](./karavi-rule/references/installation.md).
 Installing a skill does not install PowerShell, Pester, Asterisk, Docker, or
 provider credentials.
@@ -40,11 +41,11 @@ provider credentials.
 | Skill | Category | Does |
 |---|---|---|
 | [`karavi-prompt`](./karavi-prompt/) | Prompt pipeline | Arms every agent prompt before it runs: engineers it, guards it for secrets/injection, shows the user an "in execution" panel, then dispatches it verbatim. |
-| [`karavi-terminal`](./karavi-terminal/) | Operator session | Supervised Windows terminal: PowerShell, Windows Terminal, SSH, WSL, read-only auto-run, mutation approval, and monitoring. |
 | [`karavi-folder`](./karavi-folder/) | Pipeline / caretaker | Initializes & scaffolds the standard `karavi/` workspace tree, migrates and renames legacy folder trees, and safely removes temporary data and caches. |
 | [`karavi-asterisk-voip`](./karavi-asterisk-voip/) | VoIP / telephony reference | Guides development and troubleshooting for Asterisk, FreePBX, SIP/PJSIP, RTP, AMI, ARI, AGI, dialplan, IVR, queues, and CDR/CEL with security, reliability, observability, and testing boundaries. |
 | [`karavi-council`](./karavi-council/) | Planning / architecture | Technical council for context sweep, options, red-team, ADR, specification, plan, and readiness before execution. |
 | [`karavi-judge`](./karavi-judge/) | Quality / acceptance | Independent evidence-based acceptance gate: seven-domain relevance mask, failure scenario, Completion Envelope, and the final verdict. |
+| [`karavi-7expert`](./karavi-7expert/) | Instruction review | Completes a changing command with the relevant domains, then returns one result table with approve or suggest. |
 | [`karavi-rule`](./karavi-rule/) | Global rule router | Activates the canonical rule source, installs the mandatory workflow skills, and routes work to the skill that owns each procedure. |
 | [`karavi-deploy-github-plesk`](./karavi-deploy-github-plesk/) | Deployment / CI-CD | Automates exact-tag GitHub Actions releases into a Plesk domain with branch, path, webhook, and smoke verification. |
 | [`karavi-deploy-gitlab-plesk`](./karavi-deploy-gitlab-plesk/) | Deployment / CI-CD | Zero-zip GitLab-to-Plesk releases from an exact `publish` tag push, with `test -> build -> health`, direct branch publishing, and Health plus Swagger UI/document checks. |
@@ -52,10 +53,10 @@ provider credentials.
 ## Choosing a Skill
 
 - **Writing or sending a prompt to an agent?** → `/karavi-prompt arm "<request>"`
-- **Supervised Windows terminal / SSH then agent commands?** → `/karavi-terminal`
 - **Need the `karavi/` skeleton initialized, migrated, or created?** → `/karavi-folder init` (or `/karavi-folder create`)
 - **Need to clear temp logs / caches / build artifacts?** → `/karavi-folder clean`
 - **Architecture, ADR, or consequential planning?** → `/karavi-council`
+- **Complete a changing command before implementation?** → `/karavi-7expert`
 - **Final acceptance of a delivery?** → `/karavi-judge`
 - **Activate global rules and required dependencies?** → `/karavi-rule`
 - **Asterisk / FreePBX / SIP or RTP troubleshooting?** → `/karavi-asterisk-voip`
@@ -63,8 +64,8 @@ provider credentials.
 - **GitLab CI/CD to Plesk deployment (no zip, webhook)?** → `/karavi-deploy-gitlab-plesk`
 
 Ordering when several apply: arm the prompt first (`karavi-prompt`), then plan
-(`karavi-council`), then execute under the terminal permission model
-(`karavi-terminal`), then accept (`karavi-judge`).
+(`karavi-council`), then accept (`karavi-judge`). A workspace mutation still
+needs explicit user approval.
 
 These are requests to the assistant, not shell executables. When a host has no
 slash commands, name the skill in the request and provide scope and acceptance.

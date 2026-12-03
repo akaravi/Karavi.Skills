@@ -5,9 +5,11 @@ the personal skills below. Delegation is a required route, not duplicated text.
 
 | v3 capability | v4 owner | Route condition |
 |---|---|---|
-| folder initialization, migration, cleanup, and temporary-file boundaries | `karavi-folder` | the request changes workspace structure or removes temporary data |
-| council phases, seats, option analysis, ADR, specification, and readiness | `karavi-council` | the request has consequential architecture, multiple parts, or an unclear implementation path |
-| independent acceptance, evidence review, failure scenario, and final verdict | `karavi-judge` | implementation or a delivery claim needs an acceptance gate |
+| folder initialization, migration, cleanup, and temporary-file boundaries | `karavi-folder` | the request changes workspace structure or removes temporary data, and `SKILL.md` is readable |
+| domain completion before judge, and the single result table | `karavi-7expert` | the request changes something, and `SKILL.md` is readable |
+| plan-writing cycle: council seats as subagents, readiness, and return on a recorded gap | `karavi-council` | the request needs a written plan, and `SKILL.md` is readable; a missing skill does not invent the cycle or a seat |
+| pre-implementation gate plus evidence acceptance of the result | `karavi-judge` | a changing command or a delivery claim, and `SKILL.md` is readable |
+| stage zero: correct the incoming instruction, show the text and guard verdict, then enter the flow | `karavi-prompt` | every instruction except a greeting, approval, rejection, deletion decision, or one selected suggestion, and `SKILL.md` is readable; a missing skill sends the raw text on |
 | language, scope, secrets, authorization, Git, Deploy/FTP, encoding, API, security, i18n, accessibility, and observability invariants | `karavi-rule` plus v4 source | always active when the rule applies |
 
 The coordinator reads only the selected skill's entrypoint and the references
@@ -16,6 +18,10 @@ evidence once. Missing optional tooling is degraded, not fabricated. Technical
 disagreement becomes a decision packet with evidence, options, trade-offs,
 selected option, owner, action, verification, and residual risk.
 
-The three mandatory skills are installed together, but not every workflow runs
-every skill. This preserves cost control and prevents a planning-only request
-from being treated as an implementation acceptance.
+System order: stage zero, then a direct answer, a council plan cycle, or a changing command. A changing command is 7expert, then the pre-implementation verdict, then implementation, then the 7expert table, then evidence acceptance. Folder, telephony, and deploy skills are not global steps.
+
+`karavi-council`, `karavi-folder`, and `karavi-judge` are mandatory installs.
+`karavi-7expert` is installed with them and used when readable. `karavi-prompt`
+is used when readable. Not every workflow runs every skill. This preserves
+cost control and prevents a planning-only request from being treated as an
+implementation acceptance.

@@ -53,7 +53,7 @@ armed text, verbatim.
 ║  …                                                                 ║
 ╠══════════════════════════════════════════════════════════════════════╣
 ║  MODE     : read-only — no workspace mutation is authorized by this    ║
-║  run. A mutating run still requires karavi-terminal approval.         ║
+║  run. A mutating run still requires explicit user approval.          ║
 ╚══════════════════════════════════════════════════════════════════════╝
 ```
 
@@ -157,11 +157,11 @@ dispatch bytes are identical everywhere.
 | `target.mode` | Extra band | Behavior |
 |---|---|---|
 | `read-only` | "no workspace mutation authorized" | dispatch directly after the panel |
-| `mutating` | "requires karavi-terminal mutation approval" | panel first, then the karavi-terminal approval block, then dispatch |
+| `mutating` | "requires explicit user approval" | panel first, then explicit user approval, then dispatch |
 | `network` | "outbound calls permitted to the listed hosts" | dispatch; record the host list in the envelope |
 | `secret` | "credential boundary" | the guard blocks; no panel is rendered |
 
-A `mutating` run never bypasses `karavi-terminal` approval because the panel
+A `mutating` run never bypasses explicit user approval because the panel
 looked clean. The panel states the obligation; it does not satisfy it.
 
 ---
@@ -175,6 +175,6 @@ a guard pass.
 
 ```powershell
 & .agents/skills/karavi-prompt/scripts/karavi-prompt.panel.ps1 `
-  -Run karavi.temp.status/karavi-prompt/runs/kp-20261001T081455Z-4f9ac2.json `
+  -Run karavi/karavi.temp.status/karavi-prompt/runs/kp-20261001T081455Z-4f9ac2.json `
   -Format Box -Width 100 -Ansi
 ```

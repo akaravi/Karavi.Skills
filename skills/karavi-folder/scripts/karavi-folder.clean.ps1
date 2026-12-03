@@ -126,6 +126,8 @@ if ($Deep) {
         (Join-Path $repo 'publish'),
         (Join-Path $repo 'artifacts'),
         (Join-Path $repo '.run-logs'),
+        (Join-Path $repo 'temp'),
+        (Join-Path $repo 'tmp'),
         (Join-Path $repo 'LastRunInfo.html'),
         (Join-Path $repo 'Deploy_Summary.html')
     )

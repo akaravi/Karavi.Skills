@@ -9,7 +9,6 @@ so treat every file here as a public API.
 
 | Skill | Does |
 |---|---|
-| `karavi-terminal/` | Supervised Windows terminal sessions: user interactive login, agent read-only without approval, mutation only after explicit approval, terminal monitoring, and safe prompts/secrets. |
 | `karavi-asterisk-voip/` | Guides Asterisk, FreePBX, SIP/PJSIP, RTP, AMI, ARI, AGI, dialplan, IVR, queues, CDR/CEL, testing, security, and troubleshooting work. |
 
 **Pipeline / caretaker skills** run on demand and have side effects.

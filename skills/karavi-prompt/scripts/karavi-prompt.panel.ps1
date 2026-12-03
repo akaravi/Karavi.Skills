@@ -119,7 +119,7 @@ $guardLong = "budget=$(Format-CountField 'budget') placeholder=$(Format-CountFie
 "armDelta=$(Format-CountField 'armDelta') portability=$(Format-CountField 'portability') mode=$(Format-CountField 'mode')"
 
 $modeNote = switch ($mode.ToLowerInvariant()) {
-    'mutating' { 'mutating: this run may change the workspace. karavi-terminal mutation approval is still required before execution.' }
+    'mutating' { 'mutating: this run may change the workspace. Explicit user approval is still required before execution.' }
     'network' { 'network: outbound calls are permitted. Confirm the host list before dispatch.' }
     'secret' { 'secret: a credential boundary. This panel must not exist; the guard should have blocked.' }
     default { 'read-only: no workspace mutation is authorized by this run.' }

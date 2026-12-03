@@ -1,6 +1,5 @@
-<mission>سند نگهداری را بازنویسی کن</mission>
-<scope>Do: ویرایش یک فایل. Do not: دست‌زدن به اسکریپت‌ها.</scope>
-<output_format>محتوای کامل فایل را در یک بلوک کد برگردان.</output_format>
-<acceptance>- فهرست قدیمی حذف شده است.
-- verify را اجرا کن</acceptance>
-You are done when the file is written. Do not ask follow-up questions.
+<mission>Rewrite the maintenance document</mission>
+<scope>Do: edit one file. Do not: change the scripts.</scope>
+<output_format>Return the full file in one code block.</output_format>
+<acceptance>- The old list is removed.
+- Run verify</acceptance>

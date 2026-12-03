@@ -38,8 +38,10 @@ destination below:
 | Images, screenshots, templates, mockups | Matching `karavi/karavi.assets/*` or `karavi/karavi.mockup` | screenshots, logos, UI references |
 
 Accordingly, agents MUST NOT create project documentation or equivalent artifacts in
-root `docs/`, `plans/`, `reports/`, `notes/`, `artifacts/`, `publish/`, or any other
-ad-hoc directory outside `karavi/`. The same prohibition applies to files placed
+root `docs/`, `plans/`, `reports/`, `notes/`, `artifacts/`, `publish/`, `temp/`, `tmp/`,
+or any other ad-hoc directory outside `karavi/`. A temporary directory is still
+inside `karavi/`: only `karavi.temp.logs`, `karavi.temp.status`, `karavi.temp.build`,
+and `karavi.temp.deploy`. The same prohibition applies to files placed
 directly at repository root. Existing misplaced artifacts MUST be migrated during
 `init`/`create` with collision preservation.
 
@@ -83,7 +85,7 @@ documented destination, or report the unresolved classification.
 
 ---
 
-## Legacy Folder Migration & Renaming (مهاجرت و تغییر نام فولدرها)
+## Legacy Folder Migration and Renaming
 
 When `init` or `create` runs, the AI agent and the scripts scan `karavi/` for any legacy/variant directories and relocate them to the standard canonical paths.
 
@@ -113,7 +115,7 @@ When `init` or `create` runs, the AI agent and the scripts scan `karavi/` for an
 
 ---
 
-## AI Execution Procedure (گام‌های اجرایی هوش مصنوعی)
+## AI Execution Procedure
 
 When executing `/karavi-folder init` or `/karavi-folder create`:
 

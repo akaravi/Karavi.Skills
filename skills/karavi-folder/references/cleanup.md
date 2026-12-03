@@ -52,7 +52,7 @@ Everything in default **plus** build/deploy output and caches:
 
 - `karavi/karavi.temp.build/` (build output)
 - `karavi/karavi.temp.deploy/` (staged release output)
-- Repo-level output: `publish/`, `artifacts/`, `.run-logs/`
+- Misplaced folders that must not be recreated outside `karavi/`: `publish/`, `artifacts/`, `.run-logs/`, `temp/`, `tmp/`
 - Generated HTML reports: `LastRunInfo.html`, `Deploy_Summary.html`
 - Per-stack caches: `**/bin/`, `**/obj/`, `**/.dart_tool/`, `.next/`,
   `dist/`, `out/`, `node_modules/.cache/`

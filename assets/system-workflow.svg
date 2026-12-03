@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1860" role="img" aria-labelledby="sysTitle sysDesc">
+  <title id="sysTitle">System workflow</title>
+  <desc id="sysDesc">One incoming text, then the request class selects a direct answer, a council plan cycle, or a changing command</desc>
+  <defs>
+    <marker id="sys-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#243040"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill: #f7f8fa; stroke: #243040; stroke-width: 1.5; }
+    .decision { fill: #eef3f8; stroke: #243040; stroke-width: 1.5; }
+    .stop { fill: #fdecec; stroke: #8a3b3b; stroke-width: 1.5; }
+    .done { fill: #eef8f1; stroke: #1f6b45; stroke-width: 1.5; }
+    .label { font-family: Tahoma, "Segoe UI", sans-serif; font-size: 16px; fill: #17202a; text-anchor: middle; }
+    .small { font-family: Tahoma, "Segoe UI", sans-serif; font-size: 14px; fill: #17202a; text-anchor: middle; }
+    .edge { stroke: #243040; stroke-width: 1.5; fill: none; marker-end: url(#sys-arrow); }
+    .join { stroke: #243040; stroke-width: 1.5; fill: none; }
+    .back { stroke: #1f6b45; stroke-width: 1.8; fill: none; marker-end: url(#sys-arrow); }
+    .tag { font-family: Tahoma, "Segoe UI", sans-serif; font-size: 13px; fill: #243040; }
+  </style>
+  <rect class="box" x="700" y="16" width="280" height="48" rx="8"/>
+  <text class="label" x="840" y="46" direction="ltr">Incoming text</text>
+  <path class="edge" d="M840 64 V80"/>
+  <polygon class="decision" points="840,80 1000,150 840,220 680,150"/>
+  <text class="label" x="840" y="146" direction="ltr">Decision token?</text>
+  <text class="small" x="840" y="168" direction="ltr">greeting or selection</text>
+  <path class="edge" d="M680 150 H180 V280"/>
+  <text class="tag" x="400" y="140" direction="ltr">yes</text>
+  <rect class="done" x="40" y="280" width="280" height="56" rx="8"/>
+  <text class="label" x="180" y="304" direction="ltr">Pass through</text>
+  <text class="small" x="180" y="324" direction="ltr">unchanged text</text>
+  <path class="edge" d="M1000 150 H1280 V230"/>
+  <text class="tag" x="1100" y="140" direction="ltr">no</text>
+  <polygon class="decision" points="1280,230 1420,300 1280,370 1140,300"/>
+  <text class="label" x="1280" y="296" direction="ltr">Prompt readable?</text>
+  <path class="join" d="M1140 300 H400 V410 H180 V430"/>
+  <text class="tag" x="900" y="290" direction="ltr">no</text>
+  <rect class="box" x="40" y="430" width="280" height="56" rx="8"/>
+  <text class="label" x="180" y="454" direction="ltr">Raw text</text>
+  <text class="small" x="180" y="474" direction="ltr">do not invent arming</text>
+  <path class="edge" d="M1280 370 V430"/>
+  <text class="tag" x="1296" y="410" direction="ltr">yes</text>
+  <rect class="box" x="1140" y="430" width="280" height="56" rx="8"/>
+  <text class="label" x="1280" y="454" direction="ltr">Correct and show</text>
+  <text class="small" x="1280" y="474" direction="ltr">text and guard verdict</text>
+  <path class="edge" d="M1140 458 H820 V520"/>
+  <text class="tag" x="960" y="448" direction="ltr">block</text>
+  <rect class="stop" x="700" y="520" width="240" height="52" rx="8"/>
+  <text class="label" x="820" y="552" direction="ltr">Stop the flow</text>
+  <path class="edge" d="M1280 486 V640 H840 V700"/>
+  <text class="tag" x="1300" y="560" direction="ltr">clear</text>
+  <path class="join" d="M180 336 V390 H16 V640 H840"/>
+  <path class="join" d="M180 486 V640"/>
+  <rect class="box" x="640" y="700" width="400" height="48" rx="8"/>
+  <text class="label" x="840" y="730" direction="ltr">One input, then the operation</text>
+  <path class="edge" d="M840 748 V780"/>
+  <polygon class="decision" points="840,780 1000,860 840,940 680,860"/>
+  <text class="label" x="840" y="856" direction="ltr">Request class</text>
+  <path class="edge" d="M680 860 H180 V1020"/>
+  <text class="tag" x="360" y="850" direction="ltr">question or read-only</text>
+  <rect class="done" x="40" y="1020" width="280" height="52" rx="8"/>
+  <text class="label" x="180" y="1052" direction="ltr">Direct answer</text>
+  <path class="edge" d="M840 940 H580 V1020"/>
+  <text class="tag" x="760" y="990" direction="ltr">plan</text>
+  <rect class="box" x="360" y="1020" width="440" height="64" rx="8"/>
+  <text class="label" x="580" y="1046" direction="ltr">Council subagents</text>
+  <text class="small" x="580" y="1068" direction="ltr">Chair stays in this agent</text>
+  <path class="edge" d="M580 1084 V1140"/>
+  <rect class="box" x="360" y="1140" width="440" height="52" rx="8"/>
+  <text class="label" x="580" y="1172" direction="ltr">Readiness</text>
+  <path class="back" d="M360 1166 H330 V1052 H360"/>
+  <text class="tag" x="300" y="1110" direction="ltr">not ready</text>
+  <path class="edge" d="M580 1192 V1250"/>
+  <text class="tag" x="596" y="1230" direction="ltr">ready</text>
+  <rect class="done" x="360" y="1250" width="440" height="64" rx="8"/>
+  <text class="label" x="580" y="1276" direction="ltr">Handoff ends the plan</text>
+  <text class="small" x="580" y="1298" direction="ltr">a new command uses the same input</text>
+  <path class="join" d="M580 1314 V1790 H1640"/>
+  <path class="edge" d="M1000 860 H1240 V1020"/>
+  <text class="tag" x="1080" y="850" direction="ltr">changing command</text>
+  <rect class="box" x="1040" y="1020" width="400" height="64" rx="8"/>
+  <text class="label" x="1240" y="1046" direction="ltr">7Expert completion</text>
+  <text class="small" x="1240" y="1068" direction="ltr">in-agent relevant domains</text>
+  <path class="edge" d="M1240 1084 V1120"/>
+  <polygon class="decision" points="1240,1120 1380,1190 1240,1260 1100,1190"/>
+  <text class="label" x="1240" y="1186" direction="ltr">Pre-implementation</text>
+  <text class="small" x="1240" y="1206" direction="ltr">approve, reject, revise</text>
+  <path class="edge" d="M1380 1190 H1500 V1340"/>
+  <text class="tag" x="1420" y="1280" direction="ltr">reject</text>
+  <rect class="stop" x="1420" y="1340" width="160" height="52" rx="8"/>
+  <text class="label" x="1500" y="1372" direction="ltr">Stop</text>
+  <path class="edge" d="M1100 1190 V1288 H1180 V1340"/>
+  <text class="tag" x="1040" y="1276" direction="ltr">approve or revise</text>
+  <rect class="box" x="1040" y="1340" width="280" height="52" rx="8"/>
+  <text class="label" x="1180" y="1372" direction="ltr">Implement</text>
+  <path class="edge" d="M1180 1392 V1440"/>
+  <rect class="box" x="1040" y="1440" width="280" height="48" rx="8"/>
+  <text class="label" x="1180" y="1470" direction="ltr">Result</text>
+  <path class="edge" d="M1180 1488 V1530"/>
+  <rect class="box" x="1000" y="1530" width="360" height="48" rx="8"/>
+  <text class="label" x="1180" y="1560" direction="ltr">7Expert table</text>
+  <path class="join" d="M1360 1554 H1640"/>
+  <text class="tag" x="1480" y="1544" direction="ltr">suggest selected</text>
+  <path class="edge" d="M1180 1578 V1620"/>
+  <rect class="box" x="1000" y="1620" width="360" height="56" rx="8"/>
+  <text class="label" x="1180" y="1644" direction="ltr">Evidence acceptance</text>
+  <text class="small" x="1180" y="1664" direction="ltr">accept, block, or fail</text>
+  <path class="edge" d="M1100 1676 V1720"/>
+  <text class="tag" x="1020" y="1708" direction="ltr">accept</text>
+  <rect class="done" x="1000" y="1720" width="200" height="48" rx="8"/>
+  <text class="label" x="1100" y="1750" direction="ltr">End</text>
+  <path class="edge" d="M1260 1676 V1720"/>
+  <text class="tag" x="1280" y="1708" direction="ltr">block or fail</text>
+  <rect class="stop" x="1240" y="1720" width="200" height="48" rx="8"/>
+  <text class="label" x="1340" y="1750" direction="ltr">Stop</text>
+  <path class="back" d="M1640 1790 V40 H980"/>
+</svg>

@@ -19,11 +19,11 @@ Antigravity، OpenCode، Codex و Cline.
 
 ```bash
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-prompt
-npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-terminal
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-folder
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-asterisk-voip
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-council
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-judge
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-7expert
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-rule
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-github-plesk
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-gitlab-plesk
@@ -33,7 +33,7 @@ npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy
 نصب و به‌روزرسانی فایل‌های محلی نیازمند مجوز مربوط به میزبان است؛ فرمان‌های
 بالا هنگام خواندن README خودکار اجرا نمی‌شوند.
 
-هنگام فعال‌سازی `karavi-rule`، نصب و کشف هر سه وابستگی `karavi-council`، `karavi-folder` و `karavi-judge` باید جداگانه تأیید شود؛ [قرارداد نصب canonical](./skills/karavi-rule/references/installation.md) مرجع فرمان‌ها و شرایط تأیید است.
+هنگام فعال‌سازی `karavi-rule`، نصب و کشف `karavi-council`، `karavi-folder` و `karavi-judge` باید جداگانه تأیید شود. `karavi-7expert` وقتی `SKILL.md` آن خوانا باشد در قانون استفاده می‌شود. [قرارداد نصب canonical](./skills/karavi-rule/references/installation.md) مرجع فرمان‌ها و شرایط تأیید است.
 
 اگر میزبان نصب خودکار ندارد، `SKILL.md` مهارت منتخب از [فهرست مهارت‌ها](./skills/README.md) و referenceهای ارجاع‌شده را از همین مخزن در اختیار آن بگذارید؛ صرف کپی‌کردن فایل، ادعای نصب یا فعال‌شدن در همهٔ میزبان‌ها نیست.
 
@@ -42,31 +42,44 @@ npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy
 | مهارت | دسته | کارکرد |
 |---|---|---|
 | [`karavi-prompt`](./skills/karavi-prompt/) | Prompt pipeline | هر پرامپتی که به agent داده می‌شود ابتدا مهندسی و بهینه‌سازی می‌شود، سپس در کادر «در حال اجرا» به کاربر نمایش داده می‌شود، و تنها پس از عبور از guard به‌صورت مسلح‌شده dispatch می‌شود. |
-| [`karavi-terminal`](./skills/karavi-terminal/) | Operator session | جلسهٔ ترمینال Windows نظارت‌شده: PowerShell، Windows Terminal، SSH، WSL، read-only خودکار و mutation با تأیید. |
 | [`karavi-folder`](./skills/karavi-folder/) | Pipeline / caretaker | اسکلت استاندارد `karavi/` را به‌صورت کامل (پیش‌فرض Full: ۲۱ فولدر) می‌سازد، فولدرهای قبلی/قدیمی را تغییر نام و مهاجرت می‌دهد (بخش ۱)، و اطلاعات موقت (`karavi.temp.*`) و کش را به‌شکل امن پاک می‌کند (بخش ۲). |
 | [`karavi-asterisk-voip`](./skills/karavi-asterisk-voip/) | VoIP / telephony reference | راهنمای توسعه و عیب‌یابی Asterisk، FreePBX، SIP/PJSIP، RTP، AMI، ARI، AGI، Dialplan، IVR، Queue و CDR/CEL با تمرکز بر امنیت، idempotency، observability و تست. |
 | [`karavi-council`](./skills/karavi-council/) | Planning / architecture | شورای تصمیم‌گیری فنی برای context sweep، گزینه‌ها، red-team، ADR، specification، plan و readiness قبل از اجرا؛ تصمیم‌های فنی داخل scope را خودکار می‌کند. |
 | [`karavi-judge`](./skills/karavi-judge/) | Quality / acceptance | داوری مستقل مبتنی بر evidence با relevance mask هفت حوزه، failure scenario، Completion Envelope و verdictهای `accept|block|fail` بدون Block بی‌مورد برای اختلاف advisory یا findingهای low/medium. |
+| [`karavi-7expert`](./skills/karavi-7expert/) | Instruction review | دستور تغییردهنده را با حوزه‌های مرتبط تکمیل می‌کند و بعد از نتیجه یک جدول با `approve` یا `suggest` می‌دهد. |
 | [`karavi-rule`](./skills/karavi-rule/) | Global rule router | فعال‌سازی منبع canonical قوانین، نصب اجباری `karavi-council`، `karavi-folder` و `karavi-judge` و واگذاری هم‌پوشانی‌های workflow به skill صاحب آن. |
 | [`karavi-deploy-github-plesk`](./skills/karavi-deploy-github-plesk/) | Deployment / CI-CD | مسیر انتشار GitHub Actions به Plesk با تگ دقیق `publish`، branch و path اختصاصی، webhook و بررسی smoke. |
 | [`karavi-deploy-gitlab-plesk`](./skills/karavi-deploy-gitlab-plesk/) | Deployment / CI-CD | انتشار بدون zip از GitLab به Plesk؛ push تگ دقیق `publish`، مراحل `test → build → health` و بررسی Health و Swagger. |
 
 ## انتخاب مهارت
 
-- جلسه ترمینال Windows/PowerShell با تأیید mutation؟ → `/karavi-terminal`
 - نوشتن یا ارسال پرامپت به agent؟ → `/karavi-prompt arm "<request>"`
 - راه‌اندازی، ساختار کامل و مهاجرت ساختارهای قبلی `karavi/`؟ → `/karavi-folder init` یا `/karavi-folder create` (پیش‌فرض: کامل / Full)
 - پاک‌کردن لاگ‌ها / کش / آرت‌فکت‌ها؟ → `/karavi-folder clean` (با `--deep` برای پاک‌سازی کامل)
 - فعال‌سازی قوانین جهانی و نصب وابستگی‌های اجباری؟ → `/karavi-rule`
 - معماری، ADR یا برنامه‌ریزی پیامددار؟ → `/karavi-council`
+- تکمیل دستور تغییردهنده قبل از پیاده‌سازی؟ → `/karavi-7expert`
 - پذیرش نهایی delivery بر اساس evidence؟ → `/karavi-judge`
 - عیب‌یابی یا طراحی Asterisk/FreePBX، SIP و RTP؟ → `/karavi-asterisk-voip`
 - انتشار GitHub Actions به Plesk؟ → `/karavi-deploy-github-plesk`
 - انتشار GitLab CI/CD به Plesk با بررسی Swagger/Health؟ → `/karavi-deploy-gitlab-plesk`
 
-ترتیب وقتی چند مورد کاربرد دارد: اول مسلح‌کردن پرامپت (`karavi-prompt`)، سپس
-برنامه‌ریزی (`karavi-council`)، سپس اجرا زیر مدل مجوز ترمینال
-(`karavi-terminal`)، و در پایان پذیرش (`karavi-judge`).
+## گردش کار
+
+<a id="workflow"></a>
+
+ورودی همهٔ درخواست‌ها یکی است. بعد از آن، نوع درخواست عملیات را جدا می‌کند.
+توکن تصمیم بدون بازنویسی عبور می‌کند. بقیه، اگر `karavi-prompt` خوانا باشد،
+اصلاح و با verdict گارد نمایش داده می‌شود. سؤال مستقیم تمام می‌شود. plan تا
+handoff در Council می‌ماند. دستور تغییردهنده از 7Expert و رأی قبل از اجرا
+می‌گذرد و بعد از نتیجه، جدول و پذیرش evidence می‌آید. برگشت «آماده نیست» و
+انتخاب یک `suggest` دوباره به همین ورودی می‌رسد.
+
+![گردش کار سیستم](assets/system-workflow.svg)
+
+`karavi-folder`، `karavi-asterisk-voip` و اسکیل‌های deploy گام این چارت نیستند
+و فقط وقتی trigger خودشان باشد، داخل همان agent اجرا می‌شوند. تغییر workspace
+همچنان به تأیید صریح کاربر نیاز دارد.
 
 ## استفاده و مرز اجرا
 

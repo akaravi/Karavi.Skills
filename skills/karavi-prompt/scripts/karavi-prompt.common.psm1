@@ -1,7 +1,7 @@
 Set-StrictMode -Version Latest
 
 # Shared helpers for the karavi-prompt arming pipeline.
-# Nothing here mutates anything outside karavi.temp.status/karavi-prompt/.
+# Nothing here mutates anything outside karavi/karavi.temp.status/karavi-prompt/.
 
 $script:UntrustedTagNames = @(
     'untrusted-source', 'retrieved_document', 'user-file',
@@ -181,7 +181,7 @@ function Get-KaraviPromptRoot {
     param([string]$RepoRoot)
 
     if ([string]::IsNullOrWhiteSpace($RepoRoot)) { $RepoRoot = (Get-Location).Path }
-    return (Join-Path $RepoRoot 'karavi.temp.status/karavi-prompt')
+    return (Join-Path $RepoRoot 'karavi/karavi.temp.status/karavi-prompt')
 }
 
 function Get-KaraviPromptRunsRoot {

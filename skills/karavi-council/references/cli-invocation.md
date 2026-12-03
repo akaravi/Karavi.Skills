@@ -1,18 +1,18 @@
 # Safe Seat Invocation
 
-This reference is for hosts that can run local CLIs. If a host lacks a CLI,
-apply the resilience rules and disclose the degraded seat; do not impersonate
-the missing seat.
+Seat calls are subagents. A local CLI is one allowed way to launch that
+subagent. If neither a subagent tool nor a CLI is available, disclose the
+degraded seat and do not impersonate it.
 
 ## Invariants
 
 1. Put long prompts in `_work/<turn>.prompt.md` and pipe through stdin. Do not
    pass multiline prompts, secrets, or non-ASCII prose through shell argv.
-2. Use one persistent session per Principal and Adversary turn. Record the
-   session ID in `_state.md` immediately.
+2. Use one persistent subagent per Principal and Adversary. Record the
+   subagent id in `_state.md` immediately.
 3. Principal and Adversary are read-only. The Chair alone writes artifacts.
-4. Phase 1 runs both seats in parallel and blind. All later turns are
-   sequential. Phase 6 executor simulations are fresh throwaway sessions.
+4. Phase 1 runs both subagents in parallel and blind. All later turns are
+   sequential. Phase 6 executor simulations are fresh throwaway subagents.
 5. Store raw transport output in `_work/`, copy only the redacted prompt/reply
    to `_transcript/`, and never store secrets or sensitive raw logs.
 

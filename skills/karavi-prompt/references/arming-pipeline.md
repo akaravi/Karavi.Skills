@@ -175,7 +175,7 @@ class selects the token budget and the CoT rule. Unknown values are treated as
 
 ## Run envelope
 
-Written to `karavi.temp.status/karavi-prompt/runs/<runId>.json`.
+Written to `karavi/karavi.temp.status/karavi-prompt/runs/<runId>.json`.
 
 ```json
 {
@@ -221,7 +221,7 @@ of the armed digest. Deterministic, sortable, and correlatable with the ledger.
 
 ## Ledger
 
-`karavi.temp.status/karavi-prompt/karavi-prompt.jsonl`, one JSON object per
+`karavi/karavi.temp.status/karavi-prompt/karavi-prompt.jsonl`, one JSON object per
 line, append-only:
 
 ```json
@@ -243,7 +243,7 @@ That is the loop that makes the next arming better than this one.
 Everything this skill writes lives in one directory it owns:
 
 ```text
-karavi.temp.status/karavi-prompt/
+karavi/karavi.temp.status/karavi-prompt/
 |-- karavi-prompt.jsonl          append-only ledger
 `-- runs/
     |-- <runId>.json             envelope (guard verdict, digest, dispatch)
@@ -252,7 +252,7 @@ karavi.temp.status/karavi-prompt/
     `-- <runId>.panel.txt        the rendered panel
 ```
 
-`karavi-folder clean` filters `karavi.temp.status/` non-recursively, so it does
+`karavi-folder clean` filters `karavi/karavi.temp.status/` non-recursively, so it does
 not reach `runs/`. Purge with this skill's own command, which is scoped to that
 one directory; `-WhatIf` lists what would go without removing it:
 

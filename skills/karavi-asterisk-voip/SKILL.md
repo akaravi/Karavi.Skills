@@ -11,7 +11,7 @@ metadata:
 
 # karavi-asterisk-voip
 
-Use this skill as the domain guide for Asterisk-based telephony work. Keep the
+Use this skill as the domain guide for Asterisk-based telephony work. It runs as a role inside the working agent and does not spawn a subagent. Keep the
 application boundary explicit: Asterisk configuration and transport are not a
 replacement for domain, authorization, persistence, or observability layers in
 the calling application.

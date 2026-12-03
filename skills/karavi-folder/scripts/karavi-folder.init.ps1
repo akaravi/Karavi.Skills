@@ -401,6 +401,10 @@ foreach ($rel in $foldersToCreate) {
     if (-not $target.StartsWith($rootCheck, [StringComparison]::OrdinalIgnoreCase)) {
         throw "Refused: $target resolves outside repo root."
     }
+    $karaviBoundary = $k.TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
+    if (-not $target.StartsWith($karaviBoundary, [StringComparison]::OrdinalIgnoreCase)) {
+        throw "Refused: directory outside karavi/: $target"
+    }
     if (-not (Test-Path -LiteralPath $target)) {
         if ($WhatIf) {
             Write-Host "[WhatIf] Create dir: $target"
@@ -419,6 +423,30 @@ foreach ($rel in $foldersToCreate) {
         if ($WhatIf) { Write-Host "[WhatIf] Create sentinel: $target/.gitkeep" }
         else { New-Item -ItemType File -Path (Join-Path $target '.gitkeep') | Out-Null }
     }
+}
+
+# --- Step 2b: Pull root temp/tmp folders into karavi/ -------------------------
+$rootTempNames = @{
+    'temp'                = 'karavi.temp.logs'
+    'tmp'                 = 'karavi.temp.logs'
+    'karavi.tmp'          = 'karavi.temp.logs'
+    'karavi.temp'         = 'karavi.temp.logs'
+    '.run-logs'           = 'karavi.temp.logs'
+    'karavi.temp.logs'    = 'karavi.temp.logs'
+    'karavi.temp.status'  = 'karavi.temp.status'
+    'karavi.temp.build'   = 'karavi.temp.build'
+    'karavi.temp.deploy'  = 'karavi.temp.deploy'
+}
+foreach ($name in $rootTempNames.Keys) {
+    $src = Join-Path $repo $name
+    $tempDest = Join-Path $k $rootTempNames[$name]
+    if (-not (Test-Path -LiteralPath $src -PathType Container)) { continue }
+    if ($src.TrimEnd('\', '/') -ieq $tempDest.TrimEnd('\', '/')) { continue }
+    if ($WhatIf) {
+        Write-Host "[WhatIf] Move root temporary folder into karavi: $src -> $tempDest"
+        continue
+    }
+    $migratedCount += Move-DirectoryContent -Source $src -Destination $tempDest
 }
 
 # --- Step 3: Wire .gitignore if needed ---------------------------------------

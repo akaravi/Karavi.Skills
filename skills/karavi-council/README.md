@@ -1,123 +1,101 @@
 # karavi-council
 
-مهارت **planning-first** برای تبدیل درخواست‌های مبهم، معماری‌های حساس و تغییرات
-چندبخشی به یک تصمیم فنی مستند و plan قابل‌اجرا، قبل از شروع implementation.
-این skill از شواهد repository، مستندات رسمی، تحلیل گزینه‌ها، red-team، ADR و
-بررسی آمادگی استفاده می‌کند و در مرحلهٔ readiness متوقف می‌شود.
+Planning-first skill. It turns an unclear, sensitive, or multi-part request
+into a documented technical decision and an executable plan before implementation.
+It uses repository evidence, official documentation, option analysis, a red team,
+an ADR, and a readiness check, then stops at readiness.
 
-## پوشش
+## Coverage
 
-- جایگاه در زنجیرهٔ `Karavi → Council → implementation → Judge`
-- context sweep و ثبت brief، context و assumption ledger
-- تفکیک نقش‌های Chair / Agent Main، Principal، Adversary و Customer
-- framing مستقل مسئله و تعریف scope / out-of-scope
-- مقایسهٔ گزینه‌های واقعی با trade-off، هزینه، امنیت، migration و rollback
-- red-team، pre-mortem و ثبت residual risk
-- تصمیم‌های معماری الزام‌آور و ADR با evidence و invalidation condition
-- specification شامل contract، failure path، i18n، theme، accessibility و acceptance
-- plan چندبخشی با dependency، owner، file، command، test و micro-step
-- fresh-context executor simulation برای بخش‌های پرریسک
-- readiness gate و تحویل plan بدون اجرای کد
+- Place in the chain `stage zero → Council subagents → readiness handoff`; implementation is a later changing command
+- Context sweep, brief, context, and assumption ledger
+- Chair / Agent Main, Principal, Adversary, and Customer
+- Independent problem framing and scope / out-of-scope
+- Real options with trade-offs, cost, security, migration, and rollback
+- Red team, pre-mortem, and residual risk
+- Binding architecture decisions and an ADR with evidence and an invalidation condition
+- Specification covering contract, failure path, i18n, theme, and acceptance
+- Multi-part plan with dependency, owner, file, command, test, and micro-step
+- Fresh-context executor simulation for high-risk parts
+- Readiness gate and handoff of the plan without running the implementation
 
-## نصب
+## Install
 
 ```bash
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-council
 ```
 
-پیش‌نیاز اجرا، agent میزبان با دسترسی خواندن repository و امکان نوشتن artifactهای
-planning است. قبل از فراخوانی seatها، adapter میزبان، قرارداد CLI و resilience را
-بخوانید؛ قابلیت و احراز هویت ابزارها باید بررسی و محدودیت واقعی ثبت شود.
-این skill برای تغییر کوچک، برگشت‌پذیر و دارای مسیر verification روشن لازم نیست.
+The host agent must be able to read the repository, write planning artifacts,
+and spawn one subagent per seat. The Chair stays in the working agent.
+Read the host adapter, CLI contract, and resilience notes before calling seats.
+Record the real tool and authentication limits. This skill is not required for
+a small, reversible change with a clear verification path.
 
-## استفاده
+## Use
 
-در چت agent، زمانی از `/karavi-council` استفاده کنید که تصمیم فنی، طراحی
-معماری، migration، چند consumer، ریسک امنیتی یا چند مسیر اجرایی نیاز به
-برنامه‌ریزی مستند قبل از کدنویسی دارد.
+Use `/karavi-council` when a technical decision, architecture, migration,
+several consumers, a security risk, or more than one implementation path needs
+a documented plan before coding.
 
-این skill فقط برای تولید plan و readiness است. بعد از اجرای plan و جمع‌آوری
-evidence، بررسی پذیرش باید جداگانه به `Karavi Judge` سپرده شود؛ Council verdict
-نهایی `accept|block|fail` صادر نمی‌کند.
-
-نمونهٔ درخواست:
-
-```text
-/karavi-council برای تغییر قرارداد API و مهاجرت consumerها یک plan آماده کن
-```
-
-## خروجی و ساختار فایل‌ها
-
-خروجی در مسیر زیر قرار می‌گیرد:
+This skill produces the plan and the readiness result. After implementation and
+evidence collection, acceptance goes to `karavi-judge`. Council does not emit
+`accept|block|fail`.
 
 ```text
-docs/planning/<YYYY-MM-DD>-<slug>/
-├── _state.md
-├── 00-brief.md
-├── 01-context.md
-├── 02-assumptions.md
-├── 03-approaches.md
-├── 04-risks.md
-├── 05-decisions.md
-├── 06-spec.md
-├── 07-plan.md
-├── 08-readiness.md
-├── _transcript/           نسخهٔ قابل‌ممیزی prompt و reply هر seat
-└── _work/                 خروجی‌های میانی؛ باید gitignored باشد
+/karavi-council Prepare a plan for the API contract change and the consumer migration
 ```
 
-هر Part باید scope، prerequisite، dependency، owner، فایل‌های دقیق، action،
-expected result، verify method، rollback و completion criteria داشته باشد.
+## Output layout
 
-## خودکارسازی تصمیم و مرز Block
+```text
+karavi/karavi.plans.prompt/<YYYY-MM-DD>-<slug>/
+├── _transcript/    auditable prompt and reply for each seat
+└── _work/          intermediate output; keep it gitignored
+```
 
-- Agent Main تصمیم‌های فنی داخل scope را با evidence هدایت می‌کند؛ تصمیم مورد
-  اختلاف به Principal تعلق دارد و Adversary فقط advisory است. فقط Chair artifact می‌نویسد.
-- اختلاف advisory، findingهای `info|low|medium` و in-scope improvement ثبت و route
-  می‌شوند و به‌تنهایی workflow را متوقف نمی‌کنند.
-- new-scope جداگانه گزارش می‌شود و بدون دستور اجرا نمی‌شود.
-- defect اثبات‌شدهٔ `high|critical` یا نبود prerequisite/evidence ضروری ابتدا
-  decision packet با گزینه‌ها، owner، action، verification و residual risk می‌سازد؛
-  وضعیت فعال `decision-required` است. توقف فقط برای hard safety/authorization است.
-- نبودن seat با وضعیت `degraded` ثبت می‌شود؛ نتیجهٔ ساختگی تولید نمی‌شود.
-- سؤال کاربر فقط برای تصمیمی مجاز است که هم blocking و غیرقابل استنتاج باشد،
-  هر دو مسیر فنی نتوانند resolve کنند و هزینهٔ خطا مادی باشد.
+Each Part needs scope, prerequisite, dependency, owner, exact files, action,
+expected result, verify method, rollback, and completion criteria.
 
-## مرز ایمنی
+## Decisions and Block
 
-این skill مجوز implementation، commit، push، merge، Deploy، FTP، تغییر production،
-دریافت secret یا گسترش scope را ایجاد نمی‌کند. در پایان readiness، plan و blockerهای
-واقعی تحویل داده می‌شوند و اجرای کد به مرحلهٔ جداگانه منتقل می‌شود.
+- Agent Main drives in-scope technical decisions from evidence. A disputed decision belongs to the Principal. The Adversary is advisory. Only the Chair writes artifacts.
+- Advisory disagreement, `info|low|medium` findings, and in-scope improvements are recorded and routed. They do not stop the workflow by themselves.
+- New scope is reported separately and is not executed without a new instruction.
+- A demonstrated `high|critical` defect, or a missing required prerequisite, becomes a decision packet with options, owner, action, verification, and residual risk. The active state is `decision-required`. Stop only for a hard safety or authorization issue.
+- A missing seat is `degraded`. Do not invent its result.
+- Ask the user only when the decision is blocking, cannot be inferred, neither technical path can resolve it, and the cost of a wrong choice is material.
 
-## بررسی readiness و ادامهٔ کار
+## Safety boundary
 
-هر هشت مرحلهٔ 0 تا 7 اجرا می‌شوند؛ `quick|standard|critical` حجم بررسی را تغییر
-می‌دهد، نه حذف gateها را. برای بررسی خروجی، [checklist readiness](references/quality-gates.md)
-را با artifactها تطبیق دهید: هر requirement باید به specification و Part برسد،
-dependencyها acyclic باشند، تصمیم‌ها و dissent ثبت شوند و simulation تازهٔ
-Partهای پرریسک و دارای dependant حدس حل‌نشده نداشته باشد. این evidence آمادگی
-plan است، نه ادعای پاس‌شدن تست implementation.
+This skill does not authorize implementation, commit, push, merge, Deploy, FTP,
+a production change, secret access, or scope expansion. At readiness it hands
+off the plan and the real blockers. Code execution is a separate step.
 
-در resume ابتدا `_state.md` و transcriptها خوانده می‌شوند؛ حافظهٔ session جایگزین
-artifact نیست. گزارش نهایی باید roster واقعی، محدودیت degraded، ریسک، مسیر plan
-و مرحلهٔ بعدی مجاز را نشان دهد. `SKILL.md` در Phase 4 برای نبود Principal
-`provisional-decision` و ادامهٔ کار غیرمخرب را مجاز می‌داند، اما جدول Red flags
-همان مورد را توقف در Phase 4 می‌نامد؛ این ناسازگاری منبع باید صریح گزارش شود،
-نه اینکه رأی Principal جعل یا run به‌عنوان PASS عادی معرفی شود.
+## Readiness
 
+Run all eight stages, 0 through 7. `quick|standard|critical` changes the depth,
+not which gates exist. Match the artifacts to [the readiness checklist](references/quality-gates.md):
+every requirement reaches the specification and a Part, dependencies are
+acyclic, decisions and dissent are recorded, and a fresh simulation of a
+high-risk Part has no unresolved guess. That evidence shows the plan is ready.
+It is not a claim that implementation tests passed.
 
-## منابع
+On resume, read `_state.md` and the transcripts first. Session memory does not
+replace an artifact. The final report shows the real roster, degraded limits,
+risk, the plan path, and the next allowed step. `SKILL.md` allows a
+`provisional-decision` and non-destructive continuation when Principal is
+absent in Phase 4, while the Red flags table calls that a stop in Phase 4.
+Report that source conflict. Do not invent a Principal vote or present the run as a normal PASS.
 
-جزئیات قرارداد artifactها و resilience در مسیرهای زیر به‌صورت on-demand بارگذاری
-می‌شوند:
+## References
 
-- [`references/artifacts.md`](references/artifacts.md) — قرارداد state، artifact و Part
-- [`references/prompts-and-resilience.md`](references/prompts-and-resilience.md) — prompt seatها و رفتار degraded
-- [`references/cli-invocation.md`](references/cli-invocation.md) — اجرای read-only و مدیریت sessionهای seatها
-- [`references/host-adapters.md`](references/host-adapters.md) — قرارداد قابلیت‌های harness میزبان
-- [`references/quality-gates.md`](references/quality-gates.md) — readiness gate و handoff checklist
-- [`references/resilience.md`](references/resilience.md) — timeout، rotation، quorum، pause و resume
-- [`SKILL.md`](SKILL.md) — entry point و قواعد اصلی تصمیم‌گیری
+- [`references/artifacts.md`](references/artifacts.md) — state, artifact, and Part contract
+- [`references/prompts-and-resilience.md`](references/prompts-and-resilience.md) — seat prompts and degraded behavior
+- [`references/cli-invocation.md`](references/cli-invocation.md) — read-only execution and seat sessions
+- [`references/host-adapters.md`](references/host-adapters.md) — host capability contract
+- [`references/quality-gates.md`](references/quality-gates.md) — readiness gate and handoff checklist
+- [`references/resilience.md`](references/resilience.md) — timeout, rotation, quorum, pause, and resume
+- [`SKILL.md`](SKILL.md) — entry point and decision rules
 
 ## License
 

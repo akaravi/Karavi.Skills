@@ -1,7 +1,10 @@
 # Mandatory installation contract
 
-`karavi-rule` depends on three personal skills. The dependency check is part
-of activation, not an optional recommendation.
+`karavi-rule` depends on `karavi-council`, `karavi-folder`, and `karavi-judge`.
+Also install `karavi-7expert`. Follow `karavi-7expert`, `karavi-judge`,
+`karavi-prompt`, and `karavi-folder` whenever the matching `SKILL.md` is
+readable. A missing optional skill is not a successful install of a mandatory
+one, and it is not a reason to invent that skill's procedure.
 
 ## Commands
 
@@ -11,6 +14,7 @@ Run each command separately so its result is attributable:
 npx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-council
 npx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-folder
 npx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-judge
+npx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-7expert
 ```
 
 ## Verification

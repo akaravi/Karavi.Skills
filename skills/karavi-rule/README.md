@@ -1,123 +1,154 @@
 # karavi-rule
 
-Skill مرکزی برای فعال‌سازی قانون جهانی Karavi، نصب اجباری سه skill پایه و
-هدایت هر درخواست به صاحب درست آن.
+Central skill for activating Karavi global rules, installing the base skills,
+and routing each request to the skill that owns it.
 
-در پاسخ‌های conversational این Skill، خطاب کاربر باید `رفیق جونم` باشد و در
-code، log، metadata یا artifact درج نشود.
+In conversational replies under this skill, address the user as `رفیق جونم`.
+Do not put that form of address in code, logs, metadata, or artifacts.
 
-## مسئولیت
+## Responsibility
 
-`karavi-rule` منبع canonical قوانین را فعال می‌کند و موجودبودن این سه skill
-را در runtime بررسی می‌کند؛ نبود dependency نباید به‌عنوان نصب موفق گزارش شود:
+`karavi-rule` activates the canonical rule source. `karavi-council`,
+`karavi-folder`, and `karavi-judge` are mandatory. When a skill's `SKILL.md`
+is readable, the matching rule follows that skill and does not restate its procedure:
 
-- `karavi-council` برای plan، معماری، گزینه‌ها، ADR و readiness؛
-- `karavi-folder` برای ساختار، migration و cleanup فولدرهای workspace؛
-- `karavi-judge` برای review مستقل، evidence gate و verdict نهایی.
+- `karavi-council` for plans, architecture, options, ADRs, and readiness, with its seats as subagents;
+- `karavi-folder` for workspace structure, migration, and cleanup;
+- `karavi-judge` for evidence acceptance; the pre-implementation verdict stays `approve`, `reject`, or `revise-and-approve`;
+- `karavi-7expert` for completing a changing command and the result table;
+- `karavi-prompt` as stage zero for an incoming instruction.
 
-قوانین cross-cutting مانند scope، secret، Git، Deploy/FTP، encoding، امنیت،
-i18n و accessibility در Global Rule باقی می‌مانند. رویه‌هایی که با سه skill
-هم‌پوشانی دارند در v4 حذف و به استفاده از skill مربوط واگذار شده‌اند.
+Cross-cutting rules such as scope, secrets, Git, Deploy/FTP, encoding, security,
+and i18n stay in the global rules. Procedures that overlap those skills are
+delegated to the owning skill.
 
-برای جلوگیری از حذف ناخواسته قانون، متن کامل قوانین در
-[`references/global-rules-complete.md`](references/global-rules-complete.md) و مالکیت
-و مسیر فعال‌سازی تمام ۱۲۲ rule ID در
-[`references/coverage-matrix.md`](references/coverage-matrix.md) نگهداری می‌شود.
-هیچ rule ID صرفاً به‌دلیل نبودن در v4 حذف‌شده تلقی نمی‌شود.
+Stored rule text is English and lives in
+[`references/global-rules-complete.md`](references/global-rules-complete.md).
+Ownership of the 70 active rule IDs is in
+[`references/coverage-matrix.md`](references/coverage-matrix.md).
+An identifier removed by an explicit merge is gone, and the surviving identifier owns that invariant.
 
-## نصب
+## Stage zero
 
-### نصب خود `karavi-rule`
+A greeting, an approval, a rejection, a deletion decision, or selection of one
+result-table suggestion passes through unchanged. Every other instruction,
+when `karavi-prompt` has a readable `SKILL.md`, is corrected by that skill in
+the same turn. The reply shows the corrected text and the guard verdict, then
+continues. A guard block stops the flow. If the skill is missing or
+unreadable, the raw text continues and the arming procedure is not invented.
+Commit, push, and Deploy keep their own authorization.
 
-ابتدا خود Skill اصلی را نصب کنید:
+## System workflow
+
+Stage zero runs first. A question or read-only request ends at the direct
+answer. A written plan uses Council subagents and ends at the readiness
+handoff. A changing command is an in-agent 7Expert completion, then
+`approve`, `reject`, or `revise-and-approve`, then implementation. After the
+result, one 7Expert table is shown and `karavi-judge` returns `accept`,
+`block`, or `fail`. Folder, telephony, and deploy skills are not steps on
+this path. The single chart for that path is in the repository
+[README](../../README.md#workflow).
+
+## Prompt cycle
+
+Selecting a `suggest` row from the result table is a decision token. It returns
+to the same incoming text and starts another changing command.
+
+## Plan-writing cycle
+
+A small, reversible change with a known verification path skips this cycle.
+Consequential, multi-part, or unclear work enters it. When `karavi-council`
+has a readable `SKILL.md`, that skill runs the cycle and this rule does not
+copy its phases. A readiness gap returns to council and does not start
+implementation. A ready result ends at the handoff. Implementation is a new
+changing command. If the skill is missing or unreadable, write only the
+minimum plan the request already requires. The not-ready return is on the same
+system chart.
+
+## Install
+
+### Install `karavi-rule`
 
 ```powershell
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-rule
 ```
 
-پس از نصب، وجود و خوانایی فایل `SKILL.md` را در runtime Agent بررسی کنید.
+After installation, confirm that `SKILL.md` exists and is readable in the agent runtime.
 
-نصب خود skill با فعال‌سازی global یکی نیست. اجرای init به PowerShell، دسترسی
-نوشتن مقصدهای global و درخت canonical روی همان ماشین نیاز دارد. این skill
-منبع قانون غایب را تولید یا با یک نسخهٔ حدسی جایگزین نمی‌کند و workflowهای
-Council، Folder یا Judge را به‌جای صاحبشان اجرا نمی‌کند.
+Installing this skill is not the same as activating the global rules. Init needs
+PowerShell, write access to the global destinations, and the canonical tree on
+the same machine. This skill does not invent a missing rule source and does not
+run the Council, Folder, or Judge workflow in their place.
 
-### نصب وابستگی‌های اجباری
+### Mandatory dependencies
 
-`karavi-rule` برای اجرای کامل خود به این سه Skill وابسته است؛ هر سه را جداگانه
-نصب و سپس Verify کنید:
+`karavi-council`, `karavi-folder`, and `karavi-judge` are mandatory. Also install
+`karavi-7expert`. Verify each one separately:
 
 ```powershell
 npx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-council
 npx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-folder
 npx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-judge
+npx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-7expert
 ```
 
-فرمان‌های dependency بالا عین قرارداد canonical در
-[`installation.md`](references/installation.md) هستند و با `npm` موجود اجرا
-می‌شوند؛ نصب `pnpm` لازم نیست. هر dependency جداگانه نصب و بررسی می‌شود؛ نصب
-گروهی نباید خطای یک مورد را پنهان کند.
+These commands match [`installation.md`](references/installation.md) and use the
+available `npm`. `pnpm` is not required. Install and check each dependency
+separately so one failure is not hidden by a group install.
 
-هر سه دستور باید جداگانه اجرا و سپس از نظر وجود و خوانایی `SKILL.md` بررسی
-شوند. نصب این skill مجوز commit، push، Deploy، FTP، تغییر production یا scope
-جدید ایجاد نمی‌کند.
+Run each command separately, then confirm that `SKILL.md` exists and is readable.
+Installation does not authorize commit, push, Deploy, FTP, a production change, or a scope change.
 
-## منبع قانون
+## Rule source
+
+After the source exists, the official sync must run so every agent uses the same
+hash and body. A technical disagreement is not an automatic `block`. Turn it
+into a decision packet with evidence, options, the decision, owner, action,
+verify method, and residual risk. Only a hard safety or authorization stop halts the work.
+
+## Global initialization
+
+To place the rules in the global surface of every supported agent:
 
 ```text
-D:\SourceKaravi\Agents.Project\Agent.Global.Rule\assembledPrompt.v4.0.1.txt
-```
-
-پس از ایجاد منبع، Sync رسمی باید اجرا شود تا همه Agentها از یک hash و body
-استفاده کنند. `block` برای هر اختلاف فنی به‌صورت خودکار توقف نیست؛ ابتدا باید
-به decision packet با evidence، گزینه‌ها، تصمیم، owner، action، verifyMethod و
-ریسک باقی‌مانده تبدیل شود. فقط hard safety/authorization stop می‌تواند اجرای
-کار را متوقف کند.
-
-## مقداردهی اولیه Global
-
-برای قرار دادن قوانین در Global همه Agentهای پشتیبانی‌شده، دستور زیر را اجرا
-کنید:
-
-```powershell
 /karavi-rule init
 ```
 
-معادل PowerShell آن:
+PowerShell equivalent:
 
 ```powershell
-& .agents/skills/karavi-rule/scripts/karavi-rule.init.ps1 -Language en
+& .\scripts\karavi-rule.init.ps1 -Language en
 ```
 
-نمونه از root پروژه و با فرض نصب در `.agents/skills/karavi-rule/` است؛ مسیر
-واقعی skill را جایگزین کنید. `-Language fa` سطح global فارسی را انتخاب می‌کند.
-helper پارامتر `-SourceRoot` برای ریشهٔ واقعی درخت canonical دارد و در آن
-`Agent.Global.Rule\sync-global-rules.ps1` را فراخوانی می‌کند؛ خود helper موتور
-Sync جداگانه‌ای نیست. `-NoBackup` فقط با پذیرش صریح از دست‌رفتن نسخهٔ قبلی مجاز
-است. فایل‌های generated را دستی ویرایش نکنید.
+The sample assumes the skill is installed under `.agents/skills/karavi-rule/`
+from the repository root. Replace that with the real skill path. `-Language fa`
+selects the Persian global surface. `-SourceRoot` points at the canonical tree
+and calls `Agent.Global.Rule\sync-global-rules.ps1`. The helper is not a separate
+sync engine. `-NoBackup` is allowed only when the caller explicitly accepts loss
+of the previous copy. Do not edit generated files by hand.
 
-این دستور فقط Sync رسمی را فراخوانی می‌کند، برای مقصدها backup می‌سازد و پس از
-نوشتن hash، body، encoding و نبود sidecar قدیمی را verify می‌کند.
+This command only calls the official sync, creates backups, and then verifies
+hash, body, encoding, and removal of the old sidecar.
 
-## خروجی و verification فعال‌سازی
+## Activation evidence
 
-Sync جدیدترین `assembledPrompt.v*.txt` را resolve می‌کند؛ مسیر نسخهٔ بالا هویت
-منبع مستند فعلی است، نه مجوز ثابت‌کردن یک نسخهٔ قدیمی. نبود canonical source
-یا Sync رسمی یعنی نصب ناقص است و نباید موفقیت گزارش شود.
+Sync resolves the newest `assembledPrompt.v*.txt`. The path above is the current
+documented source, not permission to pin an old version. A missing canonical
+source or official sync means the installation is incomplete.
 
-گزارش فعال‌سازی باید مسیر و هویت source فعال، نتیجه و exit status هر سه نصب،
-مسیر skillهای discoverشده، خوانایی UTF-8 و `name` دقیق `SKILL.md`، تصمیم routing
-و next action با verifyMethod را ثبت کند. پیام خروجی initializer به‌تنهایی
-جایگزین evidence بررسی hash/body/encoding مقصدها نیست.
+The activation report must record the active source path and identity, the exit
+status of each install, discovered skill paths, UTF-8 readability, the exact
+`SKILL.md` name, the routing decision, and the next action with its verify method.
+The initializer message alone is not evidence of the destination hash, body, and encoding checks.
 
-برای dependency ناموجود، `decision-required` ثبت و فقط کار امن و غیرمخرب
-مستقل از آن ادامه داده می‌شود. هیچ نصب یا init، مجوز دسترسی secret، Git mutation،
-Deploy یا تغییر production نیست؛ مقدار credential یا raw log حساس در گزارش نیاید.
-`karavi-prompt` در routing پرامپت مرتبط است، اما برخلاف سه skill پایه dependency
-نصب اجباری این skill نیست.
+A missing dependency is `decision-required`. Continue only with safe,
+non-destructive work that does not depend on it. No install or init grants
+secret access, a Git mutation, Deploy, or a production change. Do not put
+credentials or raw sensitive logs in the report. `karavi-prompt` and
+`karavi-7expert` are used when their `SKILL.md` is readable. Their absence is
+not permission to invent the missing procedure. `karavi-prompt` is not a mandatory install.
 
-
-## مراجع
+## References
 
 - [`SKILL.md`](SKILL.md)
 - [`references/installation.md`](references/installation.md)

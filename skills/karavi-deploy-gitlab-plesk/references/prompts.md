@@ -4,7 +4,7 @@ This catalog contains the canonical prompt suite for designing, generating, refa
 
 ---
 
-## 1. Master Prompt (پرامپت مستر)
+## 1. Master Prompt
 
 Use this Master Prompt as the foundational system prompt for any AI agent, coding assistant, or CI/CD engineer tasked with managing GitLab-to-Plesk deployments.
 

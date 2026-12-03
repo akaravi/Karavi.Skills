@@ -1,73 +1,48 @@
-# 7Expert Relevance Mask & Decision Framework
+# Relevance mask
 
-این سند راهنمای رسمی نحوه گزینش، فیلتر و ارزیابی هفت حوزهٔ تخصصی (7Expert) در مهارت `karavi-judge` است. هدف این ماسک، تمرکز روی بخش‌های واقعی تحت تأثیر و جلوگیری از گزارش‌های تشریفاتی و تکراری است.
+This is the selection guide for the seven domains in `karavi-judge`. The mask
+stays on the surfaces that actually changed. Do not write a ceremonial report
+for a domain that did not change.
 
----
+## 1. Selection table
 
-## ۱. جدول مرجع گزینش حوزه‌ها (Relevance Decision Table)
-
-| حوزه (Domain) | چه زمانی `relevant` است؟ | شواهد و معیارهای ارزیابی الزامی |
+| Domain | `relevant` when | Required evidence |
 |---|---|---|
-| **۱. مدیریت و کسب‌وکار (Management & Business)** | تغییر در اهداف، اولویت‌ها، KPI، تجربه کاربر، هزینه‌ها یا اسکوپ محصول | سند بریف، تعریف شفاف Done، ارزش افزوده، ریسک‌های باقیمانده |
-| **۲. رابط و تجربه کاربری (UX/UI)** | تغییر در جریان کاربر، چیدمان صفحات، تعاملات، دسترس‌پذیری، تم یا راست‌به‌چپ (RTL/LTR) | ماکاپ‌ها، تست کیبورد و Focus، اسکرین‌شات‌ها و سازگاری با تم‌های مختلف |
-| **۳. فرانت‌اند (Frontend)** | کامپوننت‌های سمت کلاینت، State Management، روتینگ، i18n، کارایی و مرورگر | تست‌های کامپوننت، لاگ بیلد بدون خطا، شواهد اجرای واقعی در مرورگر |
-| **۴. بک‌اند و معماری (Backend & Architecture)** | تغییر قرارداد API، مدل‌های دامنه، مرزهای Persistence، همزمانی، پایگاه داده یا یکپارچگی سیستم‌ها | قراردادهای DTO، تست‌های شکست و Failure Path، ترنزکشن و Idempotency |
-| **۵. زیرساخت و امنیت (Infrastructure & Security)** | سکرت‌ها، احراز هویت، هدرهای امنیتی، تنظیمات شبکه، داکر، لاگ‌ها، تاب‌آوری و Deploy | اسکن عدم نشت سکرت، لاگ استراکچرد با TraceID، سیاست‌های فایروال و TLS |
-| **۶. کیفیت و تست (Quality & Testing)** | معیارهای پذیرش، تست‌های رگرسیون، داده‌های تست و گیت‌های انتشار | گزارش اجرای کامل تست‌ها (Unit/Integration)، درصد پوشش و سناریوی خطا |
-| **۷. محتوا و سئو (Content & SEO)** | متون نمایشی، متادیتا، تگ‌های ایندکس، آدرس‌های Canonical، تگ‌های hreflang و برابری زبان‌ها | برابری کلیدهای متنی fa/en، صحت متادیتا و سلامت لینک‌های داخلی |
+| 1. Management & Business | Goals, priority, KPI, cost, or product scope change | Brief, definition of done, value, and residual risk |
+| 2. UX/UI | User flow, layout, interaction, theme, or RTL/LTR changes | Mockups, keyboard and focus check, screenshots, and theme parity |
+| 3. Frontend | Client components, state, routing, i18n, performance, or browser behavior change | Component tests, a clean build log, and a real browser run |
+| 4. Backend & Architecture | API contract, domain model, persistence, concurrency, database, or integration changes | DTO contract, failure-path tests, transaction, and idempotency |
+| 5. Infrastructure & Security | Secrets, authentication, security headers, network, containers, logs, resilience, or Deploy | Secret scan, structured log with a trace id, and TLS or firewall policy |
+| 6. Quality & Testing | Acceptance criteria, regression tests, test data, or release gates | Unit and integration results, and one error scenario |
+| 7. Content & SEO | Visible copy, metadata, index tags, canonical URLs, hreflang, or locale parity | fa/en key parity, metadata, and internal link health |
 
----
+## 2. `not-relevant`
 
-## ۲. قانون علامت‌گذاری `not-relevant`
+A domain that did not change is `not-relevant` with one short reason. Do not
+invent analysis for it. The mask is one compact document, not seven repeated reports.
 
-حوزه‌ای که تغییری در آن رخ نداده است باید صریحاً `not-relevant` علامت‌گذاری شود، اما همراه با **یک دلیل مستند و کوتاه**. تولید تحلیل‌های ساختگی، فرضی یا بی‌اثر برای حوزه‌های غیرمرتبط ممنوع است. ماسک باید یک سند واحد، فشرده و متمرکز باشد، نه ۷ گزارش طولانی تکراری.
+## 3. Examples
 
----
+### SIP trunk and a new authentication method
 
-## ۳. مثال‌های واقعی از ماسک‌های هفت‌گانه
+Only backend, infrastructure, and quality are affected.
 
-### مثال ۱: سناریوی تغییر ترانک SIP و افزودن متد احراز هویت در بک‌اند
-در این سناریو، فقط بک‌اند، زیرساخت و کیفیت متأثر می‌شوند.
+1. Management & Business: not-relevant. No revenue, business-scope, or KPI change.
+2. UX/UI: not-relevant. The service has no user interface.
+3. Frontend: not-relevant. No web or mobile client change.
+4. Backend & Architecture: relevant. Digest authentication on PJSIP and separate trunk contexts. PASS when the contract matches the cited SIP behavior.
+5. Infrastructure & Security: relevant. Secret environment variables and port 5060 limited to the provider addresses. PASS when no secret is hardcoded.
+6. Quality & Testing: relevant. SIPp run with 100 concurrent calls and zero errors. PASS when the regression tests pass.
+7. Content & SEO: not-relevant. No public content change.
 
-```text
-=== 7EXPERT RELEVANCE MASK ===
-1. Management & Business: not-relevant (تغییری در مدل درآمدی، اسکوپ بیزینس یا KPI صورت نگرفته است)
-2. UX/UI: not-relevant (سرویس بدون رابط کاربری و مبتنی بر پروتکل صوتی است)
-3. Frontend: not-relevant (کد کلاینت وب یا موبایل تغییری نکرده است)
-4. Backend & Architecture: RELEVANT
-   - شواهد: اعتبارسنجی هدر Digest Auth در PJSIP و جداسازی کانتکست‌های ترانک
-   - وضعیت: PASS (قرارداد با استاندارد RFC 3261 همخوان است)
-5. Infrastructure & Security: RELEVANT
-   - شواهد: بررسی متغیرهای محیطی سکرت‌ها و مسدودسازی پورت ۵۰۶۰ به جز IP پرووایدر
-   - وضعیت: PASS (سکرت هاردکد نشده، پورت مدیا با فایروال محدود شده است)
-6. Quality & Testing: RELEVANT
-   - شواهد: اجرای تست SIPp با ۱۰۰ تماس همزمان و نرخ خطای صفر
-   - وضعیت: PASS (تمام ۱۰ تست رگرسیون پاس شدند)
-7. Content & SEO: not-relevant (محتوای عمومی وب‌سایت یا سورس مارک‌دان تغییری نکرده است)
-==============================
-```
+### Bilingual login form
 
-### مثال ۲: سناریوی افزودن فرم لاگین با پشتیبانی دو زبانه (fa/en)
-در این سناریو حوزه‌های فرانت‌اند، امنیت، UI/UX، محتوا و کیفیت مستقیماً درگیرند:
+Frontend, security, UX, content, and quality are affected.
 
-```text
-=== 7EXPERT RELEVANCE MASK ===
-1. Management & Business: not-relevant (قابلیت استاندارد احراز هویت طبق رودمپ جاری)
-2. UX/UI: RELEVANT
-   - شواهد: تست Focus کیبورد، تطبیق فونت فارسی و رعایت فاصله‌ها در حالت RTL
-   - وضعیت: PASS
-3. Frontend: RELEVANT
-   - شواهد: ذخیره توکن در httpOnly Cookie و رندر کلاینتی خطاها بدون ریفرش صفحه
-   - وضعیت: PASS
-4. Backend & Architecture: not-relevant (اندپوینت auth قبلاً پیاده‌سازی و نهایی شده است)
-5. Infrastructure & Security: RELEVANT
-   - شواهد: بررسی هدرهای X-Frame-Options و CSP، عدم نشت پسورد در کنسول مرورگر
-   - وضعیت: PASS
-6. Quality & Testing: RELEVANT
-   - شواهد: تست لاگین ناموفق با رمز عبور اشتباه و فعال‌سازی محدودیت تلاش مجدد
-   - وضعیت: PASS
-7. Content & SEO: RELEVANT
-   - شواهد: برابری کامل کلیدهای fa.json و en.json بدون هیچ متن هاردکدشده
-   - وضعیت: PASS
-==============================
-```
+1. Management & Business: not-relevant. Authentication is already on the roadmap.
+2. UX/UI: relevant. Keyboard focus, Persian font, and RTL spacing. PASS when those checks pass.
+3. Frontend: relevant. Token in an httpOnly cookie and client-rendered errors. PASS when those checks pass.
+4. Backend & Architecture: not-relevant. The auth endpoint is already finished.
+5. Infrastructure & Security: relevant. Frame and CSP headers, and no password in the browser console. PASS when those checks pass.
+6. Quality & Testing: relevant. Failed login and retry limit. PASS when those checks pass.
+7. Content & SEO: relevant. fa and en keys match and no hardcoded user-facing string remains. PASS when those checks pass.

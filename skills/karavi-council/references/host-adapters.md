@@ -1,57 +1,37 @@
-# Host Adapters & Runtime Integration
+# Host adapters
 
-این سند راهنمای نحوه اتصال، تطبیق و استفاده از قابلیت‌های محیط‌های مختلف میزبانی (Harnesses / Hosts) در مهارت `karavi-council` است.
+This document maps `karavi-council` onto the host that is actually available.
 
----
+## 1. Host capability matrix
 
-## ۱. جدول ماتریس قابلیت‌های میزبان‌ها (Host Capabilities Matrix)
-
-| بستر میزبان (Host) | اجرای پس‌زمینه (Background Agents) | ترمینال تعاملی / PTY | ابزار مرورگر (Browser) | ذخیره‌سازی وضعیت (State Persist) |
+| Host | Background agents | Interactive terminal / PTY | Browser | State persistence |
 |---|---|---|---|---|
-| **omp / OpenCode** | بله (از طریق `task` و `workpool`) | بله (از طریق `bash` و `pty`) | بله (Chromium درایور و helperها) | آرت‌فکت‌های `local://` و URL سیستم |
-| **Claude Code** | بله (تسک‌های موازی) | خیر (شل استاندارد) | نیازمند ابزارهای بیرونی | فایل‌های دیسک و لاگ‌های نشست |
-| **Cursor / Cline** | خیر (ترتیبی با کاربر) | بله (ترمینال داخلی IDE) | خیر | وضعیت ادیتور و پایگاه‌های محلی |
+| omp / OpenCode | Yes, through `task` and `workpool` | Yes, through `bash` and `pty` | Yes, through the Chromium driver and helpers | `local://` artifacts and system URLs |
+| Claude Code | Yes, parallel tasks | No, standard shell only | Needs an external tool | Disk files and session logs |
+| Cursor / Cline | Yes, through the host subagent tool | Yes, the IDE terminal | No | Editor state and local storage |
 
----
+## 2. Fallback
 
-## ۲. استراتژی تطبیق خودکار (Adaptive Execution Fallback)
+If a capability is missing, continue in a recorded degraded mode:
 
-اگر قابلیتی در بستر فعلی فعال نباشد، فرایند متوقف نمی‌شود؛ بلکه در حالت **کاهش‌یافته هوشمند (Degraded Mode)** با حفظ قرارداد کیفیت ادامه می‌یابد:
+1. No subagent tool: record the seat `degraded`. Do not play that seat inside the Chair.
+2. No browser: use compiler logs, command-line tests, and static reports.
+3. No PTY: run commands in a plain shell with a bounded timeout.
 
-1. **نبود امکان اجرای موازی چند ایجنت:** Agent Main تمام نقش‌های Council (رئیس شورا، نقاد، مشتری، معمار) را به‌صورت ترتیبی و گام‌به‌گام با سوییچ نقش اجرا و ثبت می‌کند.
-2. **نبود ابزار مرورگر:** بررسی‌های بصری به خروجی لاگ‌های کامپایلر، تست‌های Unit/E2E خط فرمان و گزارش‌های استاتیک واگذار می‌شود.
-3. **عدم دسترسی به شل PTY:** اجرای دستورات به شل ساده خطی با timeout استاندارد تغییر می‌یابد.
+## 3. Examples
 
----
-
-## ۳. مثال‌های عملیاتی تطبیق میزبان
-
-### سناریو ۱: اجرای شورا در محیط omp با فراخوانی زیرسیستم‌ها
-
-```powershell
-# ایجنت اصلی شورا سند brief را تدوین کرده و برای ارزیابی امنیتی ساب‌ایجنت را صدا می‌زند:
-# اگر محیط دارای ابزار task باشد:
-task(
-  context: "بررسی مخاطرات امنیتی ماژول احراز هویت",
-  tasks: [
-    {
-      agent: "expert-infra-security",
-      task: "بررسی هدرهای امنیتی و مسیرهای نشت سکرت در فایل auth.ts",
-      solutionSpace: "بررسی الگوهای استاندارد OWASP"
-    }
-  ]
-)
-```
-
-### سناریو ۲: اجرای شورا در محیط متنی ساده (توالی نقش‌ها در یک جلسه)
+### omp, with a subagent
 
 ```text
-[شورا — نقش معمار (Principal)]
-بررسی معماری: استفاده از پایگاه داده SQLite برای کش محلی ترانک‌ها مناسب است، زیرا تأخیر شبکه را به صفر می‌رساند.
-
-[شورا — نقش منتقد (Adversary)]
-نقد امنیتی: در محیط‌های چندپروسسی، قفل‌های دیتابیس SQLite ممکن است در حین نوشتن همزمان تماس‌ها باعث تاخیر یا crash شوند. راهکار جایگزین: استفاده از حافظه رم پایدار (Redis یا In-Memory Dictionary) همراه با مکانیزم flush دوره‌ای.
-
-[شورا — تصمیم قطعی (ADR)]
-گزینه برگزیده: پیاده‌سازی کش در حافظه رم با همگام‌سازی ناهمگام (Async Flush).
+# The chair writes the brief, then asks for a security review when a task tool exists:
+context: "Review security risks in the authentication module"
+task: "Review security headers and secret-leak paths in auth.ts"
+solutionSpace: "Review the applicable OWASP patterns"
 ```
+
+### Cursor, one subagent per seat
+
+The Chair writes the brief, then spawns Principal and Adversary as separate
+subagents with the same brief. A labeled block inside the Chair's own reply is
+not a seat result. The Chair writes the ADR only after those subagent replies
+are on disk.

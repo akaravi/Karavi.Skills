@@ -1,202 +1,155 @@
-# karavi-folder — Help
+# karavi-folder
 
-راهنمای جامع کاربر برای مهارت `karavi-folder`. این مهارت اسکلت استاندارد `karavi/` را
-به‌صورت **کامل (Full - ۲۱ فولدر به‌صورت پیش‌فرض)** می‌سازد، ساختارهای قدیمی و نام‌های قبلی
-را شناسایی و **مهاجرت/تغییر نام** می‌دهد، و فایل‌های موقت (`karavi.temp.*`) و کش‌ها را به‌صورت
-امن پاک‌سازی می‌کند.
+User guide for `karavi-folder`. By default it creates the full `karavi/`
+skeleton (21 folders), finds legacy names and migrates them, and safely removes
+temporary `karavi.temp.*` files and caches.
 
-Complete user guide for the `karavi-folder` skill: scaffolds the standard `karavi/`
-workspace tree (Full structure by default: 21 folders/subfolders), migrates and renames legacy
-folder trees, and safely cleans temporary data.
+## 1. What it does
 
----
-
-## ۱) این مهارت چه کاری انجام می‌دهد؟
-
-دو عملیات کلیدی:
-
-| بخش | عملیات | توضیحات |
+| Section | Operation | Detail |
 |---|---|---|
-| ۱ | **مقداردهی اولیه، ساخت و مهاجرت (`init` / `create`)** | ساخت ساختار کامل (۲۱ فولدر پیش‌فرض) + تغییر نام و انتقال خودکار فولدرهای قدیمی به استاندارد جدید |
-| ۲ | **پاک‌سازی اطلاعات موقت (`clean`)** | پاک کردن امن لاگ‌ها، گزارش‌های وضعیت، خروجی build/deploy موقت و کش‌ها |
+| 1 | Initialize, create, and migrate (`init` / `create`) | Full structure (21 folders by default) plus rename and move of legacy folders |
+| 2 | Clean temporary data (`clean`) | Remove logs, temporary status reports, temporary build/deploy output, and caches |
 
-### اصول تغییرناپذیر
-- **پیش‌فرض کامل (Full):** ساختار فولدرها به‌صورت پیش‌فرض کامل است (۲۱ فولدر).
-- **مهاجرت بدون از دست رفتن داده:** فولدرها و فایل‌های قبلی موجود در `karavi/` شناسایی شده و بدون حذف داده، به ساختار استاندارد جدید منتقل و تغییر نام می‌یابند.
-- **حفظ ۱۰۰٪ فایل‌های مهم:** سورس، تاریخچه تغییرات (`karavi.history`)، تنظیمات (`karavi.deploy.config`)، پرامپت‌ها و مستندات هرگز پاک نمی‌شوند.
-- **فقط در ریپوی فعلی:** هیچ‌گاه فولدری از پروژه دیگر کپی یا ایمپورت نمی‌شود.
-- **Idempotent (امن در اجرای مجدد):** اجرای چندباره هیچ مشکلی ایجاد نمی‌کند.
+### Invariants
 
----
+- Default is Full: 21 folders.
+- Migration does not delete data. Existing `karavi/` content is moved into the new names.
+- Source, `karavi.history`, `karavi.deploy.config`, prompts, and documents are never deleted by clean.
+- Only the current repository is touched. Do not import another project's `karavi/` tree.
+- Re-running is idempotent.
 
-## ۲) فولدرهای استاندارد (پیش‌فرض: کامل / Full — ۲۱ فولدر و زیرفولدر)
-| # | مسیر فولدر | کاربرد |
+## 2. Standard folders (Full — 21)
+
+| # | Path | Use |
 |---|---|---|
-| ۱ | `karavi/karavi.plans.prompt` | فقط پرامپت‌ها و پلن‌های تمامی ایجنت‌ها و دستیارها (Cursor/Claude/سایر) |
-| ۲ | `karavi/karavi.history` | تاریخچه تغییرات روزانه پروژه (`history.YYYY-MM-DD.md`) — هرگز حذف نمی‌شود |
-| ۳ | `karavi/karavi.deploy.config` | تنظیمات deploy و FTP این مخزن (هاست‌ها، پورت‌ها، سکرت‌های محلی) |
-| ۴ | `karavi/karavi.scripts.command` | دستورات اجرایی اپراتور و هوش مصنوعی (deploy، clean، history.write و...) |
-| ۵ | `karavi/karavi.scripts.tools` | اسکریپت‌های کمکی و ابزارها (verify gates، مسیر‌یاب‌ها و...) |
-| ۶ | `karavi/karavi.temp.logs` | لاگ‌های موقت و خروجی اجرای دستورات (gitignored) — پاک‌شدنی |
-| ۷ | `karavi/karavi.temp.status` | گزارش‌های وضعیت اجرای موقت (HTML/JSON) (gitignored) — پاک‌شدنی |
-| ۸ | `karavi/karavi.temp.deploy` | فایل‌های آماده deploy موقت (gitignored) — پاک‌شدنی |
-| ۹ | `karavi/karavi.temp.build` | خروجی‌های موقت فرآیند build (gitignored) — پاک‌شدنی |
-| ۱۰ | `karavi/karavi.assets/brand` | دارایی‌های برند، لوگوها و راهنماهای گرافیکی |
-| ۱۱ | `karavi/karavi.assets/icons` | آیکون‌ها، SVGها و faviconها |
-| ۱۲ | `karavi/karavi.assets/screenshots` | اسکرین‌شات‌ها و تصاویر رابط کاربری |
-| ۱۳ | `karavi/karavi.assets/templates` | قالب‌های متنی، مستندات و کدهای پروژه |
-| ۱۴ | `karavi/karavi.mockup` | موکاپ‌ها، وایرفریم‌ها و طرح‌های اولیه UI |
-| ۱۵ | `karavi/karavi.doc` | مستندات فنی، معماری و راهنماهای پروژه |
-| ۱۶ | `karavi/karavi.BusinessModel.Doc` | مستندات مدل کسب‌وکار، استراتژی و اهداف تجاری |
-| ۱۷ | `karavi/karavi.Customer.doc` | مستندات شناخت مشتری، پرسونای کاربر و بازخوردها |
-| ۱۸ | `karavi/karavi.OnlineContent/SociaMediaContent` | محتواها، بنرها و پست‌های شبکه‌های اجتماعی |
-| ۱۹ | `karavi/karavi.OnlineContent/WordPressContent` | مقالات، صفحات و محتواهای سایت وردپرس |
-| ۲۰ | `karavi/karavi.OnlineContent/LinkedinConetnt` | مقالات و محتواهای تخصصی لینکدین |
-| ۲۱ | `karavi/karavi.Rules` | تنها منبع canonical و versioned همهٔ قوانین اختصاصی پروژه |
+| 1 | `karavi/karavi.plans.prompt` | Prompts and plans only |
+| 2 | `karavi/karavi.history` | Daily history (`history.YYYY-MM-DD.md`); never deleted |
+| 3 | `karavi/karavi.deploy.config` | Deploy and FTP settings for this repository |
+| 4 | `karavi/karavi.scripts.command` | Operator and agent commands |
+| 5 | `karavi/karavi.scripts.tools` | Helper scripts and tools |
+| 6 | `karavi/karavi.temp.logs` | Temporary logs (gitignored); removable |
+| 7 | `karavi/karavi.temp.status` | Temporary status reports (gitignored); removable |
+| 8 | `karavi/karavi.temp.deploy` | Temporary deploy files (gitignored); removable |
+| 9 | `karavi/karavi.temp.build` | Temporary build output (gitignored); removable |
+| 10 | `karavi/karavi.assets/brand` | Brand assets and logos |
+| 11 | `karavi/karavi.assets/icons` | Icons, SVGs, and favicons |
+| 12 | `karavi/karavi.assets/screenshots` | Screenshots |
+| 13 | `karavi/karavi.assets/templates` | Text and code templates |
+| 14 | `karavi/karavi.mockup` | Mockups and wireframes |
+| 15 | `karavi/karavi.doc` | Technical documentation |
+| 16 | `karavi/karavi.BusinessModel.Doc` | Business-model documents |
+| 17 | `karavi/karavi.Customer.doc` | Customer and persona documents |
+| 18 | `karavi/karavi.OnlineContent/SociaMediaContent` | Social content |
+| 19 | `karavi/karavi.OnlineContent/WordPressContent` | WordPress content |
+| 20 | `karavi/karavi.OnlineContent/LinkedinConetnt` | LinkedIn content |
+| 21 | `karavi/karavi.Rules` | The only canonical, versioned project-rule source |
 
+### Artifact placement
 
-### الزام محل نگهداری همهٔ artifactها برای تمام agentها
+Every agent, script, and tool classifies a file before writing it and stores it
+under the matching `karavi/` path:
 
-این قرارداد برای تمام agentها، subagentها، scriptها و toolها اجباری است؛ فقط اجرای
-`karavi-folder` مشمول آن نیست. هر فایل باید قبل از ایجاد بر اساس کاربردش طبقه‌بندی
-و در مسیر canonical متناظر زیر `karavi/` ذخیره شود:
+- Technical docs → `karavi/karavi.doc`
+- Plan and prompt → `karavi/karavi.plans.prompt`
+- Rule and policy → `karavi/karavi.Rules`
+- Status and logs → `karavi/karavi.temp.status` and `karavi/karavi.temp.logs`
+- History → `karavi/karavi.history`
+- Scripts and tools → `karavi/karavi.scripts.command` and `karavi/karavi.scripts.tools`
+- Business, customer, online content, assets, and mockups → the matching canonical folder
 
-- مستندات فنی، معماری و راهنماها → `karavi/karavi.doc`
-- plan و prompt → `karavi/karavi.plans.prompt`
-- rule و policy → `karavi/karavi.Rules`
-- گزارش وضعیت و log → `karavi/karavi.temp.status` و `karavi/karavi.temp.logs`
-- تاریخچه → `karavi/karavi.history`
-- اسکریپت و ابزار → `karavi/karavi.scripts.command` و `karavi/karavi.scripts.tools`
-- business، customer، online content، asset و mockup → فولدر canonical متناظر
+Do not create `docs/`, `plans/`, `reports/`, `notes/`, `artifacts/`, `publish/`, `temp/`, or `tmp/`
+at the repository root for those kinds of files. Move an existing file without
+overwriting a collision. Source code, manifests, lockfiles, required runtime
+configuration, and tool loaders may stay outside `karavi/`. A loader must not
+define an independent policy. If the destination is unclear, do not invent a folder.
 
-ایجاد مستندات یا فایل‌های مشابه در root یا فولدرهای پراکنده مانند `docs/`،
-`plans/`، `reports/`، `notes/`، `artifacts/` و `publish/` ممنوع است. فایل‌های
-موجود باید با حفظ collision به محل canonical منتقل شوند. فقط source code،
-manifest/lockfile، تنظیمات ضروری runtime/build و loaderهای اجباری ابزارها می‌توانند
-خارج از `karavi/` باشند؛ loader نباید policy مستقل داشته باشد. اگر مقصد روشن نیست،
-agent نباید فولدر جدید اختراع یا فایل ایجاد کند و باید طبقه‌بندی را گزارش کند.
+The full matrix is in [references/folders.md](references/folders.md).
 
-ماتریس کامل مالکیت مسیر در [references/folders.md](references/folders.md) است.
----
+## 3. Legacy migration
 
-## ۳) مهاجرت خودکار ساختارهای قبلی (Migration)
+On `init` or `create`, old names under `karavi/` are renamed and moved. The
+mapping is in [references/folders.md](references/folders.md).
 
-اگر قبلاً در شاخه `karavi/` فولدرهایی با نام‌های قدیمی یا متفرقه ساخته شده باشد، مهارت `karavi-folder` هنگام اجرای `init` یا `create` آنها را به‌صورت خودکار تغییر نام داده و به محل جدید منتقل می‌کند:
+## 4. Commands
 
-| نام قبلی در `karavi/` | مقصد استاندارد جدید |
+| Command | Effect |
 |---|---|
-| `rules`, `rule`, `project-rules`, `agent-rules`, `coding-rules`, `karavi.rules`, `karavi.project.rules` | `karavi.Rules` |
-| `plans`, `prompt`, `prompts`, `karavi.plans`, `karavi.prompt` | `karavi.plans.prompt` |
-| `history`, `histories`, `karavi.histories` | `karavi.history` |
-| `deploy`, `config`, `deploy.config`, `karavi.deploy` | `karavi.deploy.config` |
-| `commands`, `scripts.command`, `karavi.commands`, `scripts/command` | `karavi.scripts.command` |
-| `tools`, `scripts.tools`, `karavi.tools`, `scripts/tools` | `karavi.scripts.tools` |
-| `logs`, `temp.logs`, `karavi.logs` | `karavi.temp.logs` |
-| `status`, `temp.status`, `karavi.status` | `karavi.temp.status` |
-| `temp.deploy`, `karavi.deploy.temp` | `karavi.temp.deploy` |
-| `build`, `temp.build`, `karavi.build` | `karavi.temp.build` |
-| `assets`, `karavi.asset`, `assets/{brand,icons,...}` | `karavi.assets/{brand,icons,screenshots,templates}` |
-| `mockup`, `mockups`, `karavi.mockups` | `karavi.mockup` |
-| `doc`, `docs`, `karavi.docs`, `documentation` | `karavi.doc` |
-| `business`, `businessmodel`, `karavi.business`, `BusinessModel.Doc` | `karavi.BusinessModel.Doc` |
-| `customer`, `customers`, `karavi.customer`, `Customer.doc` | `karavi.Customer.doc` |
-| `social`, `socialmedia`, `karavi.social`, `SocialMediaContent`, `karavi.SociaMediaContent`, `SociaMediaContent` | `karavi.OnlineContent/SociaMediaContent` |
-| `wordpress`, `WordPressContent`, `wordpresscontent` | `karavi.OnlineContent/WordPressContent` |
-| `linkedin`, `LinkedinContent`, `LinkedinConetnt`, `linkedincontent` | `karavi.OnlineContent/LinkedinConetnt` |
+| `/karavi-folder init` | Full initialization (21 paths) plus migration |
+| `/karavi-folder init --core` | Core initialization (10 paths) plus migration |
+| `/karavi-folder create` | Full structure and migration, same as init |
+| `/karavi-folder clean` | Clear `karavi.temp.logs` and `karavi.temp.status` |
+| `/karavi-folder clean --deep` | Clear all four temp folders, caches, and repo-level outputs |
+| `/karavi-folder clean --what-if` | Preview the cleanup and delete nothing |
+| `/karavi-folder help` | Show this guide |
 
----
+Standing command for every repository:
 
-## ۴) دستورها (Commands)
-
-| دستور | اثر |
-|---|---|
-| `/karavi-folder init` | **مقداردهی اولیه کامل (۲۱ فولدر/زیرفولدر پیش‌فرض) + مهاجرت و تغییر نام فولدرهای قبلی** |
-| `/karavi-folder init --core` | مقداردهی اولیه فقط ۱۰ فولدر پایه + مهاجرت |
-| `/karavi-folder create` | ساخت ساختار کامل و مهاجرت (همانند init) |
-| `/karavi-folder clean` | پاک‌سازی `karavi.temp.logs` و `karavi.temp.status` |
-| `/karavi-folder clean --deep` | پاک‌سازی کامل هر ۴ فولدر temp + کش‌ها + خروجی‌های سطح ریپو |
-| `/karavi-folder clean --what-if` | پیش‌نمایش پاک‌سازی بدون حذف هیچ فایلی |
-| `/karavi-folder help` | نمایش این راهنما |
-
-### دستورات معادل فارسی
-```text
-/karavi-folder شروع               # شروع اولیه کامل و مهاجرت فولدرهای قدیمی
-/karavi-folder ساخت               # ساخت ساختار کامل
-/karavi-folder پاکسازی             # پاک کردن لاگ‌ها و وضعیت موقت
-/karavi-folder پاکسازی --عمیق      # پاک‌سازی کامل temp و کش‌ها
-/karavi-folder پاکسازی --پیش‌نمایش # پیش‌نمایش پاک‌سازی
-```
-
-### دستور همیشگی برای هر ریپو (Always-Use Habit)
 ```text
 /karavi-folder init
 ```
 
-### اجرای مستقیم از طریق PowerShell
+PowerShell from the repository root:
+
 ```powershell
-# مقداردهی اولیه و مهاجرت ساختار کامل
+# Initialize and migrate the full structure
 & "karavi/karavi.scripts.command/karavi-folder.init.ps1"
 
-# ساخت و مهاجرت
+# Create and migrate
 & "karavi/karavi.scripts.command/karavi-folder.create.ps1"
 
-# پاک‌سازی عادی
+# Ordinary cleanup
 & "karavi/karavi.scripts.command/karavi-folder.clean.ps1"
 
-# پاک‌سازی عمیق و پیش‌نمایش
-& "karavi/karavi.scripts.command/karavi-folder.clean.ps1" -Deep
-& "karavi/karavi.scripts.command/karavi-folder.clean.ps1" -WhatIf
+# Deep cleanup preview
+& "karavi/karavi.scripts.command/karavi-folder.clean.ps1" -Deep -WhatIf
 ```
 
----
+## 5. What clean removes
 
-## ۵) پاک‌سازی — چه چیزی حذف می‌شود و چه چیزی هرگز حذف نمی‌شود؟
+### `clean` (default)
 
-### `clean` (پیش‌فرض)
-فقط فایل‌های موقت در `karavi.temp.logs` و `karavi.temp.status`:
-`*.out.txt`، `*.err.txt`، `_tmp-*`، `_fix-*`، `*.pid`، توکن/state دامپ‌ها، فایل‌های HTML/JSON موقت.
+Only temporary files in `karavi.temp.logs` and `karavi.temp.status`:
+`*.out.txt`, `*.err.txt`, `_tmp-*`, `_fix-*`, `*.pid`, token or state dumps, and temporary HTML or JSON.
 
 ### `clean --deep`
-همه‌ی موارد بالا **به‌علاوه**:
-- محتوای `karavi.temp.build/` و `karavi.temp.deploy/`
-- خروجی‌های سطح ریپو: `publish/`, `artifacts/`, `.run-logs/`, `LastRunInfo.html`, `Deploy_Summary.html`
-- کش‌های بیلد و زبان‌ها: `**/bin/`, `**/obj/`, `**/.dart_tool/`, `.next/`, `dist/`, `out/`, `node_modules/.cache/`
 
-### هرگز حذف نمی‌شوند (Preserve Whitelist)
-- سورس‌کد پروژه
-- تمام تاریخچه `karavi.history/`
-- فایل‌های تنظیمات `karavi.deploy.config/`
-- پلن‌ها و پرامپت‌های `karavi.plans.prompt/`
-- دستورات و اسکریپت‌ها `karavi.scripts.*`
-- مستندات `karavi.doc/`, `karavi.BusinessModel.Doc/`, `karavi.Customer.doc/`, `karavi.OnlineContent/`
-- دارایی‌ها و موکاپ‌ها `karavi.assets/`, `karavi.mockup/`
-- تمام فایل‌های `README.md` و `.gitkeep`
+Everything above, plus:
 
----
+- Contents of `karavi.temp.build/` and `karavi.temp.deploy/`
+- Misplaced root paths, which are removed and not recreated: `publish/`, `artifacts/`, `.run-logs/`, `temp/`, `tmp/`, `LastRunInfo.html`, `Deploy_Summary.html`
+- Build caches: `**/bin/`, `**/obj/`, `**/.dart_tool/`, `.next/`, `dist/`, `out/`, `node_modules/.cache/`
 
-## ۶) سوالات رایج (FAQ)
+### Never removed
 
-- **اگر فولدرهای قبلی در `karavi/` داشته باشم، محتوای آن‌ها پاک می‌شود؟**
-  خیر! دستور `init` ساختار قبلی را شناسایی کرده و فایل‌ها را با حفظ کامل به فولدر استاندارد جدید انتقال می‌دهد.
-- **پیش‌فرض ساختار چند فولدر است؟**
-  پیش‌فرض ساختار **کامل (Full - ۲۱ فولدر)** است تا تمام نیازهای معماری، مستندات، موکاپ و تاریخچه پروژه پوشش داده شود.
-- **تفاوت `init` و `create` چیست؟**
-  هر دو ساختار کامل را می‌سازند و مهاجرت را انجام می‌دهند؛ `init` نقطه ورود اصلی برای راه‌اندازی و بازسازی است.
-- **آیا اجرای دوباره `init` خطر دارد؟**
-  خیر، کاملاً idempotent است و روی فولدرهای استاندارد موجود هیچ اثر منفی ندارد.
+- Project source
+- `karavi.history/`
+- `karavi.deploy.config/`
+- `karavi.plans.prompt/`
+- `karavi.scripts.*`
+- `karavi.doc/`, `karavi.BusinessModel.Doc/`, `karavi.Customer.doc/`, `karavi.OnlineContent/`
+- `karavi.assets/` and `karavi.mockup/`
+- `README.md` and `.gitkeep`
 
-## الزام محل نگهداری قوانین پروژه
+## 6. FAQ
 
-در هر اجرای `init` و `create`، حتی حالت Core با ۱۰ مسیر، ساخت `karavi/karavi.Rules`
-اجباری است. تمام قوانین اختصاصی agent، کدنویسی، معماری، workflow، تست، کیفیت،
-امنیت، resilience، observability، UI/UX، i18n، accessibility و قراردادها فقط در این
-مسیر canonical و versioned نگهداری می‌شوند. ایجاد rule جدید در مسیر پراکنده یا موقت
-ممنوع است. `karavi.plans.prompt` فقط محل prompt و plan است.
+- Existing `karavi/` folders are not deleted. `init` moves their files into the canonical folders.
+- The default is the full 21-folder structure.
+- `init` and `create` both build the full structure and migrate. `init` is the main entry for setup and repair.
+- Running `init` again is safe. It does not damage folders that are already canonical.
 
-فایل‌های `AGENTS.md`، `CLAUDE.md`، `GEMINI.md` و تنظیمات قوانین ابزارها فقط
-loader/integration هستند و باید به قوانین canonical ارجاع دهند. agent محتوای
-قوانین قبلی را با حفظ معنا به محل canonical منتقل می‌کند؛ اسکریپت به‌تنهایی این
-بازنویسی معنایی را انجام نمی‌دهد. collision بدون overwrite با `.legacy-*` حفظ و در
-گزارش نهایی ثبت می‌شود. اجرای دوباره نباید فایل یا rule تکراری بسازد.
+## Project-rule location
 
-چک‌لیست اجباری و روال انتقال محتوا: [references/folders.md](references/folders.md).
+Every `init` and `create`, including Core with 10 paths, must create
+`karavi/karavi.Rules`. Project rules for agents, coding, architecture, workflow,
+tests, quality, security, resilience, observability, UI, i18n, and contracts
+live only there. Do not create a new rule in a scattered or temporary path.
+`karavi.plans.prompt` holds prompts and plans only.
+
+`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and tool rule files are loaders. They
+must point at the canonical rules. The agent moves prior rule content without
+changing its meaning. The script does not rewrite that meaning by itself. A
+collision is kept with a `.legacy-*` suffix and recorded in the final report.
+A second run must not create a duplicate file or rule.
+
+The required checklist is in [references/folders.md](references/folders.md).

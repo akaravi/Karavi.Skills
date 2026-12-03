@@ -47,7 +47,8 @@ All agents and tools MUST store project artifacts in their matching canonical
 `karavi/` folder. Documentation, plans, prompts, reports, notes, rules, history,
 logs, screenshots, mockups, scripts, tooling, deploy configuration, online content,
 and generated output MUST NOT be created at the repository root or in ad-hoc folders
-such as `docs/`, `plans/`, `reports/`, `artifacts/`, or `publish/`.
+such as `docs/`, `plans/`, `reports/`, `artifacts/`, `publish/`, `temp/`, or `tmp/`.
+Temporary output uses only the four `karavi/karavi.temp.*` folders.
 
 Permitted outside-`karavi/` files are limited to application source, dependency
 manifests/lockfiles, required runtime/build configuration, and root tool integration
@@ -75,8 +76,7 @@ Initialize or update the karavi structure in **every** repository:
 /karavi-folder init
 ```
 
-Persian: `/karavi-folder شروع` یا `/karavi-folder ایجاد و بازسازی`. Initialization
-is intended to be idempotent; verify migration, collision handling, and rule loaders.
+Initialization is intended to be idempotent; verify migration, collision handling, and rule loaders.
 
 ---
 
@@ -107,10 +107,10 @@ scaffolding, long-term memory, or authorization to deploy or mutate Git.
 
 ## When to Use
 
-- "شروع اولیه ساختار karavi" / "مقداردهی اولیه karavi" → `init`
-- "تغییر نام و انتقال فولدرهای قدیمی karavi به ساختار جدید" → `init`
-- "ایجاد فولدرهای اصلی karavi" → `init` / `create`
-- "پاک کن اطلاعات موقت / لاگ‌ها / کش karavi" → `clean`
+- "Initialize the karavi workspace" → `init`
+- "Rename and move legacy karavi folders into the new structure" → `init`
+- "Create the main karavi folders" → `init` / `create`
+- "Remove temporary karavi logs and caches" → `clean`
 - "Initialize standard karavi workspace" → `init`
 - "Migrate legacy karavi folders to new standard" → `init`
 

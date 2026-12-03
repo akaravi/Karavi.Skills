@@ -17,7 +17,7 @@ metadata:
 # karavi-folder
 
 Initialize, migrate, and maintain the standard `karavi/` workspace tree and keep it clean of
-temporary data. Two primary operations:
+temporary data. This skill runs as a role inside the working agent and does not spawn a subagent. Two primary operations:
 
 | Section | Operation | Detail |
 |---|---|---|
@@ -26,7 +26,7 @@ temporary data. Two primary operations:
 
 ---
 
-## AI Directive (دستورالعمل هوش مصنوعی — نظارت شدید)
+## AI Directive
 
 When the user requests `/karavi-folder init`, `/karavi-folder create`, or asks to set up/rebuild the `karavi/` workspace:
 
@@ -53,7 +53,9 @@ When the user requests `/karavi-folder init`, `/karavi-folder create`, or asks t
    metadata, or a tool-required integration loader. Otherwise stop the write, report
    the proposed filename and category, and use the closest documented canonical folder
    after resolving the classification. Never create an ad-hoc `docs`, `plans`,
-   `reports`, `artifacts`, `notes`, or similar project folder outside `karavi/`.
+   `reports`, `artifacts`, `notes`, `temp`, `tmp`, or any other folder outside `karavi/`.
+   The only temporary directories are `karavi/karavi.temp.logs`, `karavi/karavi.temp.status`,
+   `karavi/karavi.temp.build`, and `karavi/karavi.temp.deploy`.
 
 The placement contract is mandatory for **all** agents and tools, not only the agent
 running `/karavi-folder`. Read the complete ownership matrix in
@@ -136,13 +138,13 @@ Complete per-folder descriptions, legacy migration mapping, and step-by-step rul
 The four `karavi.temp.*` folders hold temporary data. Two levels:
 
 - **Logs (default)** — clear `karavi.temp.logs/` and `karavi.temp.status/` (zero or old run-stamp junk: `*.out.txt`, `*.err.txt`, `_tmp-*`, `_fix-*`, `*.pid`, token/state dumps, old HTML reports).
-- **Deep (`--deep`)** — everything above **plus** `karavi.temp.deploy/`, `karavi.temp.build/`, repo-level output (`publish/`, `artifacts/`, `.run-logs/`), and per-stack caches (`**/bin/`, `**/obj/`, `**/.dart_tool/`, `.next/`, `dist/`, `out/`).
+- **Deep (`--deep`)** — everything above **plus** `karavi.temp.deploy/`, `karavi.temp.build/`, misplaced root folders (`publish/`, `artifacts/`, `.run-logs/`, `temp/`, `tmp/`), and per-stack caches (`**/bin/`, `**/obj/`, `**/.dart_tool/`, `.next/`, `dist/`, `out/`). Those root folders are not recreated.
 
 The full safe/unsafe matrix is in `references/cleanup.md`.
 
 ---
 
-## Always-use command (دستور بکارگیری همیشگی)
+## Always-use command
 
 Keep the karavi structure present and up to date in **every** repository. Standing command:
 
@@ -153,7 +155,7 @@ Equivalent direct calls (PowerShell, from repo root):
     & "karavi/karavi.scripts.command/karavi-folder.init.ps1"
     & "karavi/karavi.scripts.command/karavi-folder.create.ps1"
 
-Persian: `/karavi-folder شروع` یا `/karavi-folder ایجاد و بازسازی`. Re-running is always safe, idempotent, and automatically repairs/migrates legacy structures.
+Re-running is always safe, idempotent, and automatically repairs or migrates legacy structures.
 
 ---
 
@@ -170,14 +172,6 @@ Persian: `/karavi-folder شروع` یا `/karavi-folder ایجاد و بازسا
 | `/karavi-folder clean --what-if` | Dry-run preview (deletes nothing) |
 | `/karavi-folder` (bare) | Ask which section (init/clean), then run it |
 | `/karavi-folder help` | Show the complete user guide (`HELP.md`) |
-
-Persian:
-```text
-/karavi-folder شروع               # مقداردهی اولیه کامل و مهاجرت فولدرها
-/karavi-folder ساخت               # ساخت اسکلت کامل (پیش‌فرض Full)
-/karavi-folder پاکسازی             # پاک کردن لاگ‌ها و وضعیت موقت
-/karavi-folder پاکسازی --عمیق      # پاک‌سازی کامل تمام tempها و کش‌ها
-```
 
 ---
 
