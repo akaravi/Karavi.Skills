@@ -31,7 +31,8 @@ An identifier removed by an explicit merge is gone, and the surviving identifier
 ## Stage zero
 
 A greeting, an approval, a rejection, a deletion decision, or selection of one
-result-table suggestion passes through unchanged. Every other instruction,
+result-table suggestion passes through stage zero unchanged (stage zero does not
+rewrite it). Every other instruction,
 when `karavi-prompt` has a readable `SKILL.md`, is corrected by that skill in
 the same turn. The reply shows the corrected text and the guard verdict, then
 continues. A guard block stops the flow. If the skill is missing or
@@ -120,21 +121,21 @@ PowerShell equivalent:
 & .\scripts\karavi-rule.init.ps1 -Language en
 ```
 
-The sample assumes the skill is installed under `.agents/skills/karavi-rule/`
-from the repository root. Replace that with the real skill path. `-Language fa`
-selects the Persian global surface. `-SourceRoot` points at the canonical tree
-and calls `Agent.Global.Rule\sync-global-rules.ps1`. The helper is not a separate
-sync engine. `-NoBackup` is allowed only when the caller explicitly accepts loss
-of the previous copy. Do not edit generated files by hand.
+The script runs from wherever the skill is installed and resolves the bundled
+source relative to itself, so no absolute path or external tree is required.
+The bundled source is English only. `-WhatIf` previews the destinations without
+writing. `-NoBackup` is allowed only when the caller explicitly accepts loss of
+the previous copy. Do not edit generated files by hand.
 
-This command only calls the official sync, creates backups, and then verifies
-hash, body, encoding, and removal of the old sidecar.
+This command installs from `references/canonical/assembledPrompt.v4.0.2.txt`,
+creates backups, and then verifies hash, body, encoding, and removal of the old
+sidecar.
 
 ## Activation evidence
 
-Sync resolves the newest `assembledPrompt.v*.txt`. The path above is the current
-documented source, not permission to pin an old version. A missing canonical
-source or official sync means the installation is incomplete.
+The active source is this skill's own bundled
+`references/canonical/assembledPrompt.v4.0.2.txt`. A missing bundled source
+means the installation is incomplete.
 
 The activation report must record the active source path and identity, the exit
 status of each install, discovered skill paths, UTF-8 readability, the exact

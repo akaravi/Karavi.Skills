@@ -16,21 +16,25 @@ corpus as a loadable reference, and makes the three core personal skills
 available before work begins. It keeps global invariants visible while
 delegating workflow-specific behavior to the skill that owns it. This skill is a role inside the working agent and does not spawn a subagent.
 
-The canonical source is:
+The canonical source is bundled inside this skill and is never fetched from
+outside the repository:
 
 ```text
-D:\SourceKaravi\Agents.Project\Agent.Global.Rule\assembledPrompt.v4.0.1.txt
+references/canonical/assembledPrompt.v4.0.2.txt
 ```
 
-If the canonical source is not present, treat the installation as incomplete;
+If that bundled source is not present, treat the installation as incomplete;
 do not silently invent or substitute a rule source.
 
 ## Init command
 
-`/karavi-rule init` initializes the global rules for the active machine and
-all supported Agent destinations. It delegates to the official canonical Sync
-script, which resolves the newest source, writes each Agent's global file, and
-verifies hash, body, encoding, and legacy sidecar removal.
+`/karavi-rule init` installs this skill's own bundled rule into the global
+instruction surface of every supported Agent, so the rule is permanently
+invoked on all requests. The initializer is self-contained: it reads the
+bundled `references/canonical/assembledPrompt.v4.0.2.txt`, extracts the
+requested locale, resolves the shared subagent schema, writes each Agent's
+global file, and verifies every destination by hash, exact body, encoding, and
+legacy sidecar removal.
 
 From a PowerShell session, the equivalent command is:
 
@@ -38,10 +42,10 @@ From a PowerShell session, the equivalent command is:
 & .\scripts\karavi-rule.init.ps1 -Language en
 ```
 
-Use `-Language fa` when the Agent's global instruction surface is Persian. The
-initializer creates backups by default; `-NoBackup` is allowed only when the
-caller explicitly accepts that loss of the previous generated copy. Never edit
-the generated destination files directly.
+The bundled source is English only. `-WhatIf` previews the destinations without
+writing. The initializer creates backups by default; `-NoBackup` is allowed only
+when the caller explicitly accepts that loss of the previous generated copy.
+Never edit the generated destination files directly.
 
 ## Mandatory skill installation
 
