@@ -37,6 +37,16 @@ npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy
 
 اگر میزبان نصب خودکار ندارد، `SKILL.md` مهارت منتخب از [فهرست مهارت‌ها](./skills/README.md) و referenceهای ارجاع‌شده را از همین مخزن در اختیار آن بگذارید؛ صرف کپی‌کردن فایل، ادعای نصب یا فعال‌شدن در همهٔ میزبان‌ها نیست.
 
+### به‌روزرسانی
+
+برای به‌روزرسانیِ مهارت‌های نصب‌شده روی نسخهٔ منتشرشدهٔ همین مخزن، این کادر را یک‌جا کپی و اجرا کنید:
+
+```bash
+npx -y skills update karavi-prompt karavi-folder karavi-council karavi-judge karavi-7expert karavi-rule karavi-deploy-github-plesk karavi-deploy-gitlab-plesk -g -y
+```
+
+`-g` نصب سراسری (global) را هدف می‌گیرد و `-y` تأیید خودکار است. پس از اجرا، نتیجه را تأیید کنید و بررسی کنید که `SKILL.md` هر مهارت `name` موردانتظار را گزارش می‌کند.
+
 ## مهارت‌ها
 
 | مهارت | دسته | کارکرد |

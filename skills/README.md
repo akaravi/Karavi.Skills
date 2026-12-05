@@ -36,6 +36,18 @@ Activating `karavi-rule` additionally requires installing and verifying
 Installing a skill does not install PowerShell, Pester, Asterisk, Docker, or
 provider credentials.
 
+## Update
+
+Update the installed skills from the published repository in one command:
+
+```bash
+npx -y skills update karavi-prompt karavi-folder karavi-council karavi-judge karavi-7expert karavi-rule karavi-deploy-github-plesk karavi-deploy-gitlab-plesk -g -y
+```
+
+`-g` targets the global install and `-y` auto-confirms. After it runs, confirm
+the installer result and that each `SKILL.md` reports the expected `name`. For a
+single skill, remove the other names from the command.
+
 ## Skills
 
 | Skill | Category | Does |
