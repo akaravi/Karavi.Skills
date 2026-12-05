@@ -38,6 +38,17 @@ When the user requests `/karavi-folder init`, `/karavi-folder create`, or asks t
    Rename and move existing legacy folders and their contents into the new canonical standard locations without deleting or losing any content or history.
 4. **Wire Gitignore & Gitkeep:**
    Ensure `.gitignore` contains the `# --- karavi ---` block and sentinel `.gitkeep` files exist in empty/temp folders.
+   Every `init` and `create` (including `--core`) MUST also create a concise
+   `readme.md` in each scaffolded folder, including `karavi/` and grouping parents.
+   Explain that folder's purpose and expected file types/examples in both Persian
+   and English, with labels in each language; keep paths and example filenames unchanged. Fill missing
+   guides in existing canonical folders, but preserve existing README files
+   (case-insensitive), including migrated ones. Preview writes only in `WhatIf`;
+   preserve guides during cleanup and keep reruns unchanged.
+   Folder guides are a deliberate local-documentation exception to artifact
+   placement, not an independent source of project rules.
+   The helpers load `scripts/karavi-folder.guides.json` as UTF-8; keep that
+   catalog beside `karavi-folder.init.ps1` when copying helpers into a project.
 
 5. **Enforce canonical artifact placement for every agent:**
    Before creating, downloading, or moving any file, classify its purpose and resolve it

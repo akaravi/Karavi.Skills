@@ -110,10 +110,11 @@ if ($Deep) {
         if (-not (Test-Path -LiteralPath $target)) { continue }
         if (-not $target.StartsWith((Join-Path $repo ''), [StringComparison]::OrdinalIgnoreCase)) { continue }
         if (Test-Preserved $target) { Write-Host "Preserved: $target"; continue }
-        # Clear build/publish output but keep the folder skeleton + .gitkeep
+        # Clear generated output while retaining folder guides and sentinels.
         if ($WhatIf) { Write-Host "[WhatIf] Clear dir: $target" }
         else {
             Get-ChildItem -LiteralPath $target -Force -ErrorAction SilentlyContinue |
+                Where-Object { -not (Test-Preserved $_.FullName) } |
                 Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
             if (-not (Test-Path -LiteralPath (Join-Path $target '.gitkeep'))) {
                 New-Item -ItemType File -Path (Join-Path $target '.gitkeep') -Force | Out-Null

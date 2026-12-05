@@ -18,6 +18,19 @@ temporary `karavi.temp.*` files and caches.
 - Source, `karavi.history`, `karavi.deploy.config`, prompts, and documents are never deleted by clean.
 - Only the current repository is touched. Do not import another project's `karavi/` tree.
 - Re-running is idempotent.
+- Every scaffolded folder gets a short `readme.md` with both Persian and English
+  descriptions and labels explaining its purpose and expected files, including `karavi/`
+  and grouping parents (also in Core). Paths and example filenames stay unchanged.
+  Existing README files, including migrated files and alternate casing, are
+  preserved. Reruns fill missing guides; `WhatIf` writes nothing and cleanup
+  keeps guides. Temporary-folder guides remain gitignored.
+
+راهنمای پوشه‌ها: هنگام `init` و `create`، در هر پوشهٔ ساخته‌شده یک
+`readme.md` کوتاه با توضیحات و عنوان بخش‌ها به هر دو زبان فارسی و انگلیسی دربارهٔ دلیل وجود پوشه و نوع فایل‌های مناسب آن ایجاد می‌شود.
+README موجود بازنویسی نمی‌شود و پاک‌سازی هم راهنماها را نگه می‌دارد.
+این راهنماهای محلی استثنای مستندِ محل نگهداری توضیحات هستند، نه منبع قوانین پروژه.
+هنگام کپی ابزارها در پروژه، فایل `karavi-folder.guides.json` را کنار
+`karavi-folder.init.ps1` قرار دهید؛ متن دوزبانه با رمزگذاری UTF-8 از آن خوانده می‌شود.
 
 ## 2. Standard folders (Full — 21)
 

@@ -15,6 +15,18 @@ It performs two primary operations:
 > `/karavi-folder init` when you want the assistant to initialize or migrate the `karavi/`
 > folder in the *current* repository.
 
+`init` and `create` also add a short `readme.md` to every scaffolded folder,
+including `karavi/` and grouping parents. Each guide explains in both Persian and
+English why the folder exists and which files belong there, with labels in each language.
+Paths and example filenames stay unchanged. Core gets guides only for its selected
+folders and workspace root. Missing guides are repaired on reruns; existing
+README files (any casing), including migrated guides, are never overwritten.
+`WhatIf` only previews writes, and cleanup preserves the guides. Guides in
+temporary folders remain gitignored. Local folder guides are an explicit
+exception to documentation placement, not a second project-rule source.
+When copying the helpers into a project, keep `karavi-folder.guides.json`
+beside `karavi-folder.init.ps1`; the initializer reads this bilingual catalog as UTF-8.
+
 ---
 
 ## Canonical Folders (Full Structure by Default — 21 Folders & Subfolders)

@@ -127,6 +127,11 @@ $optionalFolders = @(
     'karavi.OnlineContent/LinkedinConetnt'
 )
 
+# Read bilingual content explicitly as UTF-8; keep this script ASCII for PowerShell 5.1.
+# Keep the catalog beside this script when copying the helpers into a project.
+$guideCatalogPath = Join-Path $PSScriptRoot 'karavi-folder.guides.json'
+$guideCatalog = [IO.File]::ReadAllText($guideCatalogPath, [Text.Encoding]::UTF8) | ConvertFrom-Json
+
 # --- Legacy Folder Migration Mapping -------------------------------------------
 # Maps legacy folder names inside karavi/ to their new canonical relative path
 $migrationMap = [ordered]@{
@@ -447,6 +452,34 @@ foreach ($name in $rootTempNames.Keys) {
         continue
     }
     $migratedCount += Move-DirectoryContent -Source $src -Destination $tempDest
+}
+
+# --- Step 2c: Explain scaffolded folders without replacing user documentation --
+# Run after migration so legacy README files take precedence over generated guides.
+$guideFolders = @('') + $foldersToCreate
+if (-not $Core) { $guideFolders += @('karavi.assets', 'karavi.OnlineContent') }
+foreach ($rel in $guideFolders) {
+    $target = if ($rel) { Join-Path $k $rel } else { $k }
+    Assert-WorkspacePath $target
+    $readmePath = Join-Path $target 'readme.md'
+    Assert-WorkspacePath $readmePath
+    if (Test-Path -LiteralPath $readmePath -PathType Container) {
+        throw "README path is occupied by a directory: $readmePath"
+    }
+    $existingReadme = if (Test-Path -LiteralPath $target -PathType Container) {
+        Get-ChildItem -LiteralPath $target -Force -File | Where-Object { $_.Name -ieq 'readme.md' }
+    }
+    if ($existingReadme) { continue }
+    if ($WhatIf) {
+        Write-Host "[WhatIf] Create folder guide: $readmePath"
+        continue
+    }
+    $title = if ($rel) { "karavi/$rel" } else { 'karavi' }
+    $guideKey = if ($rel) { $rel } else { 'karavi' }
+    $guide = $guideCatalog.folders.PSObject.Properties[$guideKey].Value
+    $englishGuide = $guideCatalog.englishFolders.PSObject.Properties[$guideKey].Value
+    $content = "# $title`n`n$($guideCatalog.purposeLabel): $($guide[0])`n`n$($guideCatalog.filesLabel): $($guide[1])`n`n## English`n`nPurpose: $($englishGuide[0])`n`nFiles: $($englishGuide[1])`n"
+    [IO.File]::WriteAllText($readmePath, $content, [Text.UTF8Encoding]::new($false))
 }
 
 # --- Step 3: Wire .gitignore if needed ---------------------------------------

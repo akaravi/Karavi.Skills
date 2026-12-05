@@ -13,6 +13,18 @@ planning, technical & business documentation, history, scripts, tools, logs, sta
 1. **Full Structure by Default:** Every initialization creates all **21 canonical folders & subfolders** (Core + Extended). Core-only is available only if explicitly requested (`--core`).
 2. **Automatic Migration & Renaming:** If the repository already contains folders under `karavi/` with legacy or variant names, they are **automatically detected, renamed, and relocated** into the new standard structure without deleting or losing any files.
 3. **Local to Current Repo:** Freshly scaffolded inside the current repository root. Never imports from or copies another project.
+4. **Per-folder guides:** `init` and `create`, including Core, create a concise
+   `readme.md` in every scaffolded folder: `karavi/`, selected canonical folders,
+   and grouping parents (`karavi.assets`, `karavi.OnlineContent` in Full).
+   Each guide explains the folder's purpose and expected file types or examples
+   in both Persian and English, with labels in each language; paths and example filenames stay unchanged.
+   These local guides are an explicit exception to documentation placement and
+   must not define independent project rules. Fill missing guides on reruns;
+   preserve existing README files regardless of casing and migrated README
+   content. `WhatIf` previews only; cleanup preserves guides. Temporary-folder
+   guides remain local/gitignored with their folder.
+   Copy `scripts/karavi-folder.guides.json` alongside the initializer when
+   installing the helpers into a project; it supplies the UTF-8 bilingual text.
 
 ### Mandatory agent artifact-placement contract
 
@@ -132,6 +144,9 @@ When executing `/karavi-folder init` or `/karavi-folder create`:
    Ensure all 21 canonical folders/subfolders exist. Create any folder that is missing.
 5. **Place Sentinel `.gitkeep`:**
    Add `.gitkeep` inside empty tracking/temp folders so git tracks directory structure.
+   After migration, add missing `readme.md` guides to the scaffolded folders,
+   including the workspace root and grouping parents, without replacing an
+   existing README. Keep each guide short: a title, purpose, and expected files.
 6. **Wire `.gitignore`:**
    Ensure the `# --- karavi ---` block is present in the repo's `.gitignore`.
 7. **Report:**
@@ -160,6 +175,8 @@ karavi/karavi.deploy.config/deploy.secrets.json
 
 - [ ] All 21 canonical folders & subfolders exist under `karavi/`.
 - [ ] `karavi/karavi.Rules` exists with exact canonical spelling (also in Core).
+- [ ] Every scaffolded folder, including the workspace root and grouping parents, has a concise guide explaining its purpose and expected file types; existing README bytes/casing are preserved.
+- [ ] `WhatIf` creates no guides or folders; cleanup preserves folder guides, including temporary build/deploy guides.
 - [ ] All existing project-specific agent and coding rules reside there; all other project rules do too. If no rules exist yet, record that fact instead of inventing policy.
 - [ ] Every new rule was written directly in `karavi/karavi.Rules`; none was created elsewhere, including temporary/ad-hoc files.
 - [ ] `karavi.plans.prompt` contains prompts/plans only and is not used as a project-rule source.

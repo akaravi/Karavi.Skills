@@ -29,6 +29,31 @@ try {
                 Assert (Test-Path -LiteralPath "$root/karavi/karavi.Rules" -PathType Container) 'Missing canonical rules'
                 $sentinels = @(Get-ChildItem -LiteralPath "$root/karavi" -Recurse -Force -Filter .gitkeep)
                 Assert ($sentinels.Count -eq $(if ($core) { 10 } else { 21 })) 'Wrong canonical path count'
+                $folders = @((Get-Item -LiteralPath "$root/karavi")) + @(Get-ChildItem -LiteralPath "$root/karavi" -Directory -Recurse)
+                foreach ($folder in $folders) {
+                    $guidePath = Join-Path $folder.FullName 'readme.md'
+                    Assert (Test-Path -LiteralPath $guidePath -PathType Leaf) "Missing folder guide: $($folder.FullName)"
+                    $text = [IO.File]::ReadAllText($guidePath, [Text.Encoding]::UTF8)
+                    Assert ($text -match '(?m)^\u06A9\u0627\u0631\u0628\u0631\u062F: [\u0600-\u06FF]') "Missing Persian purpose: $guidePath"
+                    Assert ($text -match '(?m)^\u0641\u0627\u06CC\u0644\u200C\u0647\u0627\u06CC \u0645\u0646\u0627\u0633\u0628: [\u0600-\u06FF]') "Missing Persian file description: $guidePath"
+                    Assert ($text -match '(?m)^Purpose: [A-Za-z]') "Missing English purpose: $guidePath"
+                    Assert ($text -match '(?m)^Files: [A-Za-z]') "Missing English file description: $guidePath"
+                    Assert ($text -notmatch '\uFFFD') "Corrupted guide: $guidePath"
+                }
+                $rulesGuide = [IO.File]::ReadAllText("$root/karavi/karavi.Rules/readme.md")
+                Assert ($rulesGuide -match '\u062A\u0646\u0647\u0627 \u0645\u0631\u062C\u0639') 'Rules guide omits sole rule ownership'
+                Assert ($rulesGuide -match 'Markdown') 'Rules guide omits expected file type'
+                Assert ($rulesGuide -match 'sole canonical, versioned source') 'English rules guide omits rule ownership'
+                $deployGuide = [IO.File]::ReadAllText("$root/karavi/karavi.deploy.config/readme.md")
+                Assert ($deployGuide -match '\u0627\u0637\u0644\u0627\u0639\u0627\u062A \u0645\u062D\u0631\u0645\u0627\u0646\u0647 \u0631\u0627 \u062F\u0631 Git \u062B\u0628\u062A \u0646\u06A9\u0646\u06CC\u062F') 'Deploy guide omits secret safety'
+                Assert ($deployGuide -match 'never commit secrets') 'English deploy guide omits secret safety'
+                if ($core) {
+                    Assert (-not (Test-Path -LiteralPath "$root/karavi/karavi.assets")) 'Core created optional asset folders'
+                    Assert (-not (Test-Path -LiteralPath "$root/karavi/karavi.OnlineContent")) 'Core created optional online folders'
+                } else {
+                    $iconGuide = [IO.File]::ReadAllText("$root/karavi/karavi.assets/icons/readme.md")
+                    Assert ($iconGuide -match 'SVG/PNG') 'Icon guide omits expected asset types'
+                }
                 $before = Snapshot $root
                 & (Join-Path $scripts "karavi-folder.$entry.ps1") -RepoRoot $root -Core:$core 6>&1 | Out-Null
                 Assert ((Snapshot $root) -ceq $before) 'Rerun changed tree or bytes'
@@ -65,9 +90,10 @@ try {
         Put "$root/karavi/karavi.Rules/coding.md" 'canonical'
         Put "$root/karavi/rules/coding.md" 'legacy'
         $before = Snapshot $root
-        $output = (& "$scripts/karavi-folder.init.ps1" -RepoRoot $root -WhatIf 6>&1 | Out-String)
+        $output = (& "$scripts/karavi-folder.init.ps1" -RepoRoot $root -WhatIf 6>&1 | Out-String -Width 4096)
         Assert ((Snapshot $root) -ceq $before) 'WhatIf mutated files'
         Assert ($output -match '\.legacy-') 'WhatIf omitted collision destination'
+        Assert ($output -match 'Create folder guide: .*readme\.md') 'WhatIf omitted planned guides'
     }
     Case 'existing suffix is never overwritten' {
         $root = Join-Path $sandbox 'suffix'
@@ -117,6 +143,62 @@ try {
         Put "$root/.gitignore" $original
         & "$scripts/karavi-folder.init.ps1" -RepoRoot $root 6>&1 | Out-Null
         Assert ([IO.File]::ReadAllText("$root/.gitignore").StartsWith($original)) 'Existing UTF8 text changed'
+    }
+    Case 'existing and migrated README casing and bytes survive; missing guides are repaired' {
+        $root = Join-Path $sandbox 'readme-preserve'
+        Put "$root/karavi/karavi.doc/README.md" 'Custom developer documentation'
+        Put "$root/karavi/history/ReadMe.md" 'Custom project history guide'
+        & "$scripts/karavi-folder.create.ps1" -RepoRoot $root 6>&1 | Out-Null
+        foreach ($pair in @(
+            @('karavi.doc', 'README.md', 'Custom developer documentation'),
+            @('karavi.history', 'ReadMe.md', 'Custom project history guide')
+        )) {
+            $guides = @(Get-ChildItem -LiteralPath "$root/karavi/$($pair[0])" -File | Where-Object { $_.Name -ieq 'readme.md' })
+            Assert ($guides.Count -eq 1) 'Duplicate README created'
+            Assert ($guides[0].Name -ceq $pair[1]) 'Existing README casing changed'
+            Assert ([IO.File]::ReadAllText($guides[0].FullName) -ceq $pair[2]) 'Existing README content changed'
+        }
+        $guidePath = "$root/karavi/karavi.assets/icons/readme.md"
+        $original = [IO.File]::ReadAllText($guidePath)
+        Remove-Item -LiteralPath $guidePath
+        & "$scripts/karavi-folder.init.ps1" -RepoRoot $root -NoMigrate 6>&1 | Out-Null
+        Assert ([IO.File]::ReadAllText($guidePath) -ceq $original) 'Missing guide was not repaired'
+    }
+    Case 'fresh WhatIf leaves no folders or guides for either entry point and mode' {
+        foreach ($entry in @('init', 'create')) {
+            foreach ($core in @($false, $true)) {
+                $root = Join-Path $sandbox "readme-preview-$entry-$core"
+                [IO.Directory]::CreateDirectory($root) | Out-Null
+                $before = Snapshot $root
+                $output = (& "$scripts/karavi-folder.$entry.ps1" -RepoRoot $root -Core:$core -WhatIf 6>&1 | Out-String -Width 4096)
+                Assert ((Snapshot $root) -ceq $before) 'Fresh preview wrote files or folders'
+                Assert ($output -match 'Create folder guide: .*readme\.md') 'Fresh preview omitted guides'
+            }
+        }
+    }
+    Case 'Core upgrades to Full without replacing guides' {
+        $root = Join-Path $sandbox 'readme-upgrade'
+        [IO.Directory]::CreateDirectory($root) | Out-Null
+        & "$scripts/karavi-folder.init.ps1" -RepoRoot $root -Core 6>&1 | Out-Null
+        Put "$root/karavi/readme.md" 'Workspace guide customized by user'
+        & "$scripts/karavi-folder.create.ps1" -RepoRoot $root 6>&1 | Out-Null
+        Assert ([IO.File]::ReadAllText("$root/karavi/readme.md") -ceq 'Workspace guide customized by user') 'Upgrade replaced workspace guide'
+        Assert (Test-Path -LiteralPath "$root/karavi/karavi.OnlineContent/readme.md") 'Upgrade omitted parent guide'
+        Assert (Test-Path -LiteralPath "$root/karavi/karavi.OnlineContent/WordPressContent/readme.md") 'Upgrade omitted content guide'
+    }
+    Case 'default and deep cleanup preserve folder guides while removing generated output' {
+        $root = Join-Path $sandbox 'readme-cleanup'
+        [IO.Directory]::CreateDirectory($root) | Out-Null
+        & "$scripts/karavi-folder.init.ps1" -RepoRoot $root 6>&1 | Out-Null
+        $before = Snapshot $root
+        Put "$root/karavi/karavi.temp.logs/run.out.txt" 'temporary log'
+        Put "$root/karavi/karavi.temp.status/run.json" '{}'
+        & "$scripts/karavi-folder.clean.ps1" -RepoRoot $root 6>&1 | Out-Null
+        Assert ((Snapshot $root) -ceq $before) 'Default cleanup lost a guide or retained temporary output'
+        Put "$root/karavi/karavi.temp.build/output.bin" 'temporary build'
+        Put "$root/karavi/karavi.temp.deploy/release.zip" 'temporary deploy'
+        & "$scripts/karavi-folder.clean.ps1" -RepoRoot $root -Deep 6>&1 | Out-Null
+        Assert ((Snapshot $root) -ceq $before) 'Deep cleanup lost a guide or retained temporary output'
     }
 } finally {
     $resolved = [IO.Path]::GetFullPath($sandbox)
