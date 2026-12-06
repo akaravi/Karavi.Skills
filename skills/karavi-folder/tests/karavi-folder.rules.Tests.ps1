@@ -143,12 +143,17 @@ try {
         & git -C $root init -q
         & "$scripts/karavi-folder.init.ps1" -RepoRoot $root 6>&1 | Out-Null
         $ignore = [IO.File]::ReadAllText("$root/.gitignore")
-        Assert ($ignore.Contains('karavi/karavi.temp.*/')) 'Gitignore does not exclude every karavi.temp.* folder'
+        Assert ($ignore.Contains('karavi/karavi.temp.*/*')) 'Gitignore does not exclude temporary-folder contents'
+        Assert ($ignore.Contains('!karavi/karavi.temp.*/readme.md')) 'Gitignore does not preserve folder guides'
         foreach ($folder in @('karavi.temp.logs', 'karavi.temp.status', 'karavi.temp.build', 'karavi.temp.deploy', 'karavi.temp.custom')) {
             $path = "$root/karavi/$folder/probe.txt"
             Put $path 'temporary'
-            $result = & git -C $root check-ignore -q -- $path
+            & git -C $root check-ignore -q -- $path
             Assert ($LASTEXITCODE -eq 0) "Git does not ignore contents under $folder"
+            $readme = "$root/karavi/$folder/readme.md"
+            if (-not (Test-Path -LiteralPath $readme)) { Put $readme 'folder guide' }
+            & git -C $root check-ignore -q -- $readme
+            Assert ($LASTEXITCODE -eq 1) "Git ignores the folder guide in $folder"
         }
     }
     Case 'existing UTF8 gitignore content survives append' {
