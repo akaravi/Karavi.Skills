@@ -488,10 +488,7 @@ Assert-WorkspacePath $gitignorePath
 $gitignoreBlock = @"
 
 # --- karavi ---
-karavi/karavi.temp.logs/
-karavi/karavi.temp.status/
-karavi/karavi.temp.deploy/
-karavi/karavi.temp.build/
+karavi/karavi.temp.*/
 karavi/karavi.deploy.config/Deploy_FTP.info
 karavi/karavi.deploy.config/Deploy_TestUsers.info
 karavi/karavi.deploy.config/deploy.secrets.json
@@ -499,7 +496,7 @@ karavi/karavi.deploy.config/deploy.secrets.json
 
 if (Test-Path -LiteralPath $gitignorePath) {
     $giContent = [IO.File]::ReadAllText($gitignorePath)
-    if ($giContent -notmatch 'karavi/karavi\.temp\.logs') {
+    if ($giContent -notmatch 'karavi/karavi\.temp\.\*/') {
         if ($WhatIf) {
             Write-Host "[WhatIf] Append '# --- karavi ---' block to .gitignore"
         } else {
