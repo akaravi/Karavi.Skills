@@ -11,8 +11,12 @@ and internal business applications.
 ## What it owns
 
 - the 62 mandatory KAPU standards and their classification
-- design tokens, themes, and density
+- design tokens (Warm Ivory and Burnt Amber reference palette), themes, and
+  density
 - page anatomy, layout, templates, and action placement
+- the normative 3-row shell (master prompt 06.1): unified collapsible sidebar,
+  row-1 utility header, row-2 status/mode row, row-3 breadcrumb, and auth-layout
+  isolation
 - responsive behavior across 16 widths and every input modality
 - the component library and its required states
 - lists, search, advanced search, create, edit, details, import, export
@@ -28,7 +32,7 @@ and internal business applications.
 - unified shell with a collapsible sidebar and three-row header, the header
   notification center, cross-page settings synchronization, responsive header
   collapse, table density/sticky header/card conversion, per-page contextual
-  help, and the connectivity and sync banner (section 92)
+  help, and the connectivity and sync banner (sections 06.1 and 92)
 - tests, visual baselines, performance budgets, traceability, Definition of Done
 - discovery, architecture, phases, deliverables, and the acceptance report
 

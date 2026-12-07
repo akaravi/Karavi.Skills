@@ -164,8 +164,9 @@ The shell is one experience across every module, not per page:
 - a settings change (theme, language, direction, active organization, simulated
   role, Simple/Full) made on one page is reflected on the others without a
   reload and never resets in-progress input
-- the page help button opens the page's field descriptions, its standard code,
-  and its keyboard shortcuts without leaving the page
+- the page-context help button opens the page's field descriptions, its standard
+  code, and its keyboard shortcuts without leaving the page (distinct from the
+  Row-1 global Help/Documentation trigger)
 - the three-row header collapses rather than overflows at every supported width
 - the connectivity banner states the true sync status and offers re-sync only
   when operations are actually queued or failed

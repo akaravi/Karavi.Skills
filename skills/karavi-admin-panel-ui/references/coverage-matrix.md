@@ -17,6 +17,7 @@ the UX/async sections; the bundled specification is the single source of record.
 | Master execution contract | mission, mandatory Karavi skills, authorization boundaries | SKILL.md |
 | 00–05 | discovery, architecture, 62-item catalog | delivery-roadmap, standard-catalog |
 | 06 | universal page anatomy | page-anatomy-layout |
+| 06.1 | standardized 3-row shell, unified sidebar, sidebar breakpoints, auth isolation | page-anatomy-layout, responsive-standard, security-permissions |
 | 07 | responsive standard | responsive-standard |
 | 08 | design tokens | design-tokens-themes |
 | 09 | search and filters | data-management |

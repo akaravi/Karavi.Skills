@@ -125,7 +125,8 @@ Each also has an ID-bearing documentation entry and test evidence:
 ## Cross-cutting sub-IDs
 
 The 62 numbered standards stay fixed. The prompt's sections 58–92 introduce
-cross-cutting standards; they get stable sub-IDs so they are traceable like the
+cross-cutting standards, and section 06.1 defines the normative 3-row shell; both
+get stable sub-IDs so they are traceable like the
 main catalog. Sub-IDs never renumber a main ID.
 
 ### UX and behavior
@@ -176,14 +177,14 @@ main catalog. Sub-IDs never renumber a main ID.
 
 | ID | Standard | Prompt section | Primary reference |
 |---|---|---|---|
-| KAPU-SHELL-01 | Unified collapsible sidebar on every authenticated page | 92 | page-anatomy-layout |
-| KAPU-SHELL-02 | Header notification center with unread counter | 92 | states-and-feedback |
-| KAPU-SHELL-03 | Cross-page user settings synchronization | 92 | design-tokens-themes |
-| KAPU-SHELL-04 | Three-row header responsive collapse | 92 | responsive-standard |
-| KAPU-SHELL-05 | Table row density switch | 92 | data-management |
-| KAPU-SHELL-06 | Sticky table header and mobile row-to-card conversion | 92 | data-management, responsive-standard |
-| KAPU-SHELL-07 | Page help button and contextual help panel | 92 | page-anatomy-layout, ux-behavior-and-journeys |
-| KAPU-SHELL-08 | Connectivity and sync status banner | 92 | async-health-and-refresh, states-and-feedback |
+| KAPU-SHELL-01 | Unified collapsible sidebar on every authenticated page | 06.1, 92 | page-anatomy-layout |
+| KAPU-SHELL-02 | Header notification center with unread counter | 06.1, 92 | states-and-feedback |
+| KAPU-SHELL-03 | Cross-page user settings synchronization | 29–30, 92 | design-tokens-themes |
+| KAPU-SHELL-04 | Three-row header responsive collapse | 06.1, 07, 92 | responsive-standard |
+| KAPU-SHELL-05 | Table row density switch | 06.1, 08, 92 | data-management |
+| KAPU-SHELL-06 | Sticky table header and mobile row-to-card conversion | 06.1, 07, 12, 92 | data-management, responsive-standard |
+| KAPU-SHELL-07 | Page help button and contextual help panel | 06.1, 92 | page-anatomy-layout, ux-behavior-and-journeys |
+| KAPU-SHELL-08 | Connectivity and sync status banner | 06.1, 34–36, 92 | async-health-and-refresh, states-and-feedback |
 
 ## Rules that keep the catalog honest
 

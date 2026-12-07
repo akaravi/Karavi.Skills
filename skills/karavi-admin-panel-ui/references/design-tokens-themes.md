@@ -17,6 +17,19 @@ One token layer feeds every component, page, theme, and framework adapter.
 Every group defines light, dark, and high-contrast values where the token is
 visual. Density variants: compact, normal, comfortable.
 
+## Reference palette (Warm Ivory and Burnt Amber)
+
+The reference implementation uses a Warm Ivory and Burnt Amber palette. A project
+may replace the values but keeps the semantic roles. Reference values: light
+background `#FFF8F6`, `surface-container-lowest` `#FFFFFF`, surface tiers
+`#FFF1EB`..`#F2DFD6`, light primary `#903F00`, dark primary `#FFB68E`, secondary
+`#545F73`, tertiary `#005998`, `outline-variant` `#DDC1B3` (1px borders).
+Typography: `Noto Sans Arabic` for bilingual UI, `Fira Code` monospace with
+`tabular-nums`. Base spacing `4px` (`gutter-xs`..`section`). Sharp technical
+geometry: `4px` default radius, `2px` dense badges, `9999px` status dots and
+avatars, flat tonal layering with no glassmorphism. Motion tokens `100ms` and
+`200ms`. Tokens are generated from `tailwind.config.js` into CSS variables.
+
 ## Primitive versus semantic
 
 Primitive tokens are raw scales: `space-4`, `radius-md`, `blue-600`.

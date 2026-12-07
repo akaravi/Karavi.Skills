@@ -1,7 +1,8 @@
 # Async regions, refresh, health, and dashboard persistence
 
 Sections 83–92 of the KAPU master prompt. These govern independently loaded
-regions, refresh behavior, system health, and dashboard edit persistence.
+regions, refresh behavior, system health, dashboard edit persistence, and the
+shell connectivity/sync banner.
 
 ## System health indicators (KAPU-HEALTH)
 

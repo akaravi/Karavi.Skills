@@ -24,7 +24,8 @@ browser zoom and text scaling.
 - responsive typography and spacing, driven by tokens
 - touch-friendly action menus with minimum 24px targets, 44px preferred for
   primary controls
-- collapsible navigation with persisted state
+- collapsible navigation with persisted state: `260px`/`68px` on desktop,
+  off-canvas drawer with a backdrop below `1024px`
 - a header that never forces horizontal scroll: on mobile and tablet the
   secondary controls of header rows 1 and 2 collapse into a single overflow
   menu, keeping identity, search, notifications, theme/language, and the user
