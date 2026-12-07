@@ -1,7 +1,7 @@
 # Coverage matrix
 
 Maps every section of the bundled KAPU specification
-([master-prompt.md](master-prompt.md), sections 00–91) to the reference that
+([master-prompt.md](master-prompt.md), sections 00–92) to the reference that
 owns it. Use it to prove that no mandated area was dropped.
 
 The specification is bundled inside this skill, so the install is
@@ -51,14 +51,16 @@ the UX/async sections; the bundled specification is the single source of record.
 | 85 | universal list refresh | async-health-and-refresh, data-management |
 | 86 | independent asynchronous regions | async-health-and-refresh, states-and-feedback |
 | 87–91 | refresh UX, demos, tests, enforcement | async-health-and-refresh, quality-evidence |
+| 92 | unified shell, header, notifications, settings sync, table density, help, connectivity banner | page-anatomy-layout, responsive-standard, data-management, states-and-feedback, design-tokens-themes, async-health-and-refresh, ux-behavior-and-journeys |
 | Architecture and flowcharts | shell, CRUD, search, hierarchy, dashboard, health, async, permission, offline, delivery flows | all references; each flow is restated where it applies, and the bundled specification is the source of record |
 
 ## Sub-ID coverage
 
-The 62 numbered standards keep their IDs. Sections 58–91 are traced through the
+The 62 numbered standards keep their IDs. Sections 58–92 are traced through the
 stable sub-ID groups in
 [standard-catalog.md](standard-catalog.md#cross-cutting-sub-ids): `KAPU-UX-*`,
-`KAPU-HEALTH-*`, `KAPU-DASH-*`, `KAPU-REFRESH-*`, and `KAPU-ASYNC-*`.
+`KAPU-HEALTH-*`, `KAPU-DASH-*`, `KAPU-REFRESH-*`, `KAPU-ASYNC-*`, and
+`KAPU-SHELL-*`.
 
 ## Related global rule identifiers
 

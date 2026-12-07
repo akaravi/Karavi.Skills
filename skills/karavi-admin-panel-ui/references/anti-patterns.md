@@ -53,9 +53,13 @@ Each entry: the shortcut, why it fails, and how a reviewer detects it.
 | 47 | Service outage reported as healthy | False confidence | fail one dependency |
 | 48 | Background refresh success toast on every poll | Notification noise | observe an idle dashboard |
 | 49 | `Refresh all` reporting success when one region failed | Hidden partial failure | fail one region only |
-| 50 | Section 58–91 UX with no behavior contract | Untestable interaction | ask for trigger and failure branch |
+| 50 | Section 58–92 UX/shell with no behavior contract | Untestable interaction | ask for trigger and failure branch |
 | 51 | Confirmation on every action | Confirmation fatigue | audit the risk levels |
 | 52 | Motion or animation that ignores reduced motion | Accessibility failure | enable reduced motion |
+| 53 | Sidebar of a different shape per page, or header-only pages | Re-orientation between modules | compare shell across modules |
+| 54 | Three-row header that overflows or scrolls horizontally at small widths | Broken mobile navigation | open the header at 320px |
+| 55 | Notification counter not backed by the real unread source | Misleading attention | compare the badge with the data |
+| 56 | A settings change that resets on navigation or drops in-progress input | Lost user context | change theme or direction, then navigate |
 
 ## Reviewer's default questions
 

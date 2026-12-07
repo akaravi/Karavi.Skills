@@ -25,6 +25,10 @@ and internal business applications.
   onboarding, and UX measurement evidence (sections 58–82)
 - system health indicators, dashboard View/Edit mode with database persistence,
   universal list refresh, and independent async regions (sections 83–91)
+- unified shell with a collapsible sidebar and three-row header, the header
+  notification center, cross-page settings synchronization, responsive header
+  collapse, table density/sticky header/card conversion, per-page contextual
+  help, and the connectivity and sync banner (section 92)
 - tests, visual baselines, performance budgets, traceability, Definition of Done
 - discovery, architecture, phases, deliverables, and the acceptance report
 
@@ -61,8 +65,8 @@ karavi-admin-panel-ui/
 ├── README.md       this file
 ├── LICENSE
 └── references/
-    ├── standard-catalog.md       the 62 standards plus UX/async sub-IDs
-    ├── master-prompt.md          the bundled authoritative specification (00-91)
+    ├── standard-catalog.md       the 62 standards plus UX/async/shell sub-IDs
+    ├── master-prompt.md          the bundled authoritative specification (00-92)
     ├── design-tokens-themes.md   tokens, primitives vs semantics, themes, adapters
     ├── page-anatomy-layout.md    shell, regions, action placement, page templates
     ├── responsive-standard.md    widths, devices, tables, views, verification
@@ -78,7 +82,7 @@ karavi-admin-panel-ui/
     ├── quality-evidence.md       matrix, tests, visual regression, performance, DoD
     ├── delivery-roadmap.md       phases, mock API, demo data, deliverables, report
     ├── anti-patterns.md          prohibited shortcuts and their detection
-    └── coverage-matrix.md        prompt sections 00–91 to file mapping
+    └── coverage-matrix.md        prompt sections 00–92 to file mapping
 ```
 
 ## Verification

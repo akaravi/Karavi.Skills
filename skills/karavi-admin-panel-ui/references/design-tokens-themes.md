@@ -47,6 +47,26 @@ and brand assets, with that classification recorded.
 Switching a theme never remounts the page, loses form input, resets table
 state, or flashes an unstyled frame. The selected theme persists per user.
 
+## Cross-page settings synchronization
+
+The user's presentation and scope settings are stored once and restored on every
+page, so moving between modules never resets them. At minimum: theme
+(light/dark/system/high-contrast), language, direction (RTL/LTR), active
+organization or tenant, simulated role, and Simple/Full mode.
+
+- Persisted per user so a setting survives navigation, reload, and a new
+  session. Small non-sensitive presentational preferences (theme, language,
+  direction, density, sidebar state) may live in `localStorage`; they are never
+  trusted for authorization, and a scope setting such as the active organization
+  follows the same authorization-scoped storage rules as the rest of the app.
+- Applied at the shell before first paint to avoid an unstyled or
+  wrong-direction flash.
+- Changed on one page, reflected on every other open page without a reload.
+- Never resets form input, table state, filters, or navigation position when the
+  setting changes.
+- Resettable individually and together, and importable/exportable with the other
+  preferences.
+
 ## Delivery formats
 
 1. machine-readable tokens (JSON or equivalent, one file per theme layer)

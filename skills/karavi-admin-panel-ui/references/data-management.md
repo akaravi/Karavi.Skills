@@ -11,7 +11,12 @@ model and one state model. Nothing here is optional per entity list.
 - infinite or virtual scrolling where it genuinely fits; never as a substitute
   for a countable page
 - single and multi-column sort with stable field and direction in the URL
-- column visibility, resize, reorder, pin; sticky header
+- column visibility, resize, reorder, pin; a header row that stays fixed while
+  the table body scrolls
+- a row-density switch (`compact`, `normal`, `comfortable`) persisted per user
+  and applied consistently across every table in the application
+- automatic conversion of table rows to cards in the mobile view, preserving
+  every mandatory field and every authorized row action
 - row grouping, expandable rows, nested details, inline editing
 - row actions and context menu, permission-filtered
 - single and multiple selection; select current page; select all matching;

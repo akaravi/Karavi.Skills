@@ -7,17 +7,43 @@ recorded classification documents why.
 ## Shell
 
 - application shell with persistent outer frame
-- main navigation and sidebar, collapsible, state persisted per user
-- header with product identity, tenant selector, search entry, notification
-  entry, theme and language switching, user menu
+- one unified main navigation and sidebar, collapsible and present on **every**
+  authenticated page of every module (KAPU and NTK alike), with
+  collapsed/expanded state persisted per user — a page that renders only a top
+  header and no sidebar is a defect, because mixed navigation forces the user
+  to re-orient between modules
+- a three-row header (see below) with product identity, tenant selector, search
+  entry, the notification center, system-health indicators, theme and language
+  switching, and the user menu
 - footer with version, environment badge, and help entry
 - skip-navigation link as the first focusable element
 - global command palette bound to a configurable shortcut (`Ctrl+K`/`Cmd+K`
   default, never overriding a browser or OS critical shortcut)
 
+## Header
+
+The header is a three-row bar on every authenticated page.
+
+- **Row 1 (identity bar):** product identity, tenant/organization selector,
+  global search entry, the notification center, system-health indicators, theme
+  and language switching, and the user menu. The notification center (bell) sits
+  next to the profile avatar and shows an unread counter; see
+  [states-and-feedback.md](states-and-feedback.md).
+- **Row 2 (module bar):** the primary navigation of the active module and its
+  module-level actions.
+- **Row 3 (page bar):** breadcrumb, the per-page help button, page title and
+  description, and primary/secondary/context actions.
+
+Placement is logical and direction-aware: it flips with RTL/LTR rather than
+being mirrored in duplicate markup. On mobile and tablet, the secondary controls
+of rows 1 and 2 collapse into a single overflow menu so no supported width
+produces horizontal scroll or crowding; see
+[responsive-standard.md](responsive-standard.md).
+
 ## Page regions, in order
 
-1. breadcrumb
+1. breadcrumb row, carrying the per-page help button at its trailing edge (the
+   page-help control that opens the contextual help panel)
 2. page title and page description
 3. primary action
 4. secondary actions
@@ -64,6 +90,20 @@ permanent deletion requires explicit confirmation that states the consequence.
 | tablet | collapsible sidebar, two-column content where it stays readable |
 | laptop and desktop | persistent sidebar, full toolbar, multi-column grids |
 | ultra-wide and 4K | capped content width or additional columns, never stretched rows that break scanning |
+
+## Contextual help panel
+
+Every non-trivial page offers a page-help button in the breadcrumb row. It opens
+a slide-over (drawer) panel, never a new page, containing:
+
+- field-by-field descriptions for the page's form and filter fields
+- the related standard code (for example `KAPU-022`) and its one-line meaning
+- the keyboard shortcuts active on this page
+- links to the full help page (KAPU-062) and the relevant journey
+
+The panel is keyboard reachable, contains and restores focus, dismisses on
+`Esc`, and is localized in both fa and RTL/LTR. The full help surface remains
+KAPU-062.
 
 ## Page templates
 

@@ -41,6 +41,15 @@ read and mark all; filtering; preferences; progress notifications; real-time
 arrival; actionable notifications. Wording is consistent, never reveals stack
 traces, and includes a correlation identifier for support.
 
+The notification center is a header row 1 control: a bell icon next to the
+profile avatar with a numeric unread counter, present on the first row of every
+authenticated page. It opens a dropdown listing, at minimum, system alerts,
+financial and approval confirmations, and recent events, grouped by category,
+with per-item and mark-all read, category filtering, a timestamp, and a link to
+the full notification page (KAPU-046). The counter reflects the real unread
+source, is announced to assistive technology, and is never a decorative badge
+that drifts from the underlying data.
+
 ## Unsaved changes, conflicts, and expiry
 
 Unsaved-change warning blocks accidental navigation with a clear choice.
@@ -86,6 +95,15 @@ safe and authorized, otherwise block the operation → store a scoped local draf
 → reconnect and re-authorize → resolve any version conflict explicitly → sync
 with an idempotency key → show a confirmed synchronized state. Unauthorized or
 non-repeatable operations are never queued silently.
+
+A non-blocking connectivity banner reports connectivity and sync status: whether
+the app is offline, that the service is unstable or reconnecting, or that queued
+operations are pending, failed, conflicted, or synchronized. When the queue is
+non-empty or a sync failed, the banner carries a re-sync action for the stored
+operations. It never blocks the page, never traps focus, is announced politely,
+and hides itself once connectivity is restored and the queue drains. It never
+reports a synchronized state it did not observe. See
+[async-health-and-refresh.md](async-health-and-refresh.md).
 
 ## Simulators
 

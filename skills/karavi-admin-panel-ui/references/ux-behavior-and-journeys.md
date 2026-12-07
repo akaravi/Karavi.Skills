@@ -137,6 +137,11 @@ Help exists at first use, context, field, and page level: walkthroughs,
 shortcut reference, searchable docs, discovery examples, empty-state guidance,
 with skip, dismiss, restart, and remembered dismissal.
 
+Every non-trivial page also carries a page-specific help button in the
+breadcrumb row, opening an on-demand slide-over panel with the field
+descriptions, the related standard code (for example `KAPU-022`), and the page's
+keyboard shortcuts.
+
 ## UX measurement (KAPU-UX-12)
 
 Define metric, target, methodology, participant type, dataset, limitations, and
@@ -147,6 +152,23 @@ recovery, satisfaction, CES, SUS, cognitive load.
 Separate automated, heuristic, simulated, real-participant, and production
 evidence. Never fabricate research. Telemetry is privacy-preserving and carries
 no sensitive values.
+
+## Shell, header and settings behavior (KAPU-SHELL)
+
+The shell is one experience across every module, not per page:
+
+- the same collapsible sidebar appears on every authenticated page, and its
+  collapsed/expanded state survives navigation between modules and a reload
+- the header notification center's unread counter is truthful and updates from
+  the real source; opening it never navigates away from the current page
+- a settings change (theme, language, direction, active organization, simulated
+  role, Simple/Full) made on one page is reflected on the others without a
+  reload and never resets in-progress input
+- the page help button opens the page's field descriptions, its standard code,
+  and its keyboard shortcuts without leaving the page
+- the three-row header collapses rather than overflows at every supported width
+- the connectivity banner states the true sync status and offers re-sync only
+  when operations are actually queued or failed
 
 ## UX showcase and acceptance (KAPU-UX-13)
 
@@ -168,6 +190,15 @@ BDD acceptance set, at minimum:
 - keyboard-only form completion succeeds
 - tenant switch isolates data and caches
 - session recovery restores authorized context safely
+- the notification center unread counter matches the real unread source
+- a settings change persists across navigation between modules without resetting
+  in-progress input
+- the three-row header collapses without horizontal scroll at 320–820px
+- table density, sticky header, and mobile card conversion preserve data and
+  actions
+- the page help panel opens, is keyboard navigable, and lists the standard code
+- queued operations re-sync from the connectivity banner and report per-item
+  results
 
 Definition of Done additionally requires behavior documentation, journey
 documentation, predictable navigation, context preservation, prevention and

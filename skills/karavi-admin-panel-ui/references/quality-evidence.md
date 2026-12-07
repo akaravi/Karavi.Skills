@@ -65,7 +65,7 @@ behavior from the document alone.
 
 ## UX and async evidence
 
-Sections 58–91 add behavior-level evidence that the matrix must carry:
+Sections 58–92 add behavior-level evidence that the matrix must carry:
 
 - a behavior contract per interaction, with Given-When-Then acceptance
 - journey coverage for the 62 standards and enterprise features
@@ -79,6 +79,11 @@ Sections 58–91 add behavior-level evidence that the matrix must carry:
   monitoring-failure distinction
 - dashboard persistence evidence across a second browser, user, tenant, and
   breakpoint, plus unauthorized-widget rejection
+- shell evidence: one sidebar and header across modules, a truthful unread
+  counter, settings that survive navigation without dropping input, header
+  collapse without horizontal scroll at 320–820px, table density/sticky
+  header/card preservation, the page help panel, and connectivity-banner
+  re-sync
 
 UX metrics are reported separately from test results: automated, heuristic,
 simulated, real participant, and production evidence are labeled as such.

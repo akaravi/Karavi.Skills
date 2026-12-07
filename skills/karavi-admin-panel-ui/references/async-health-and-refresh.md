@@ -1,6 +1,6 @@
 # Async regions, refresh, health, and dashboard persistence
 
-Sections 83–91 of the KAPU master prompt. These govern independently loaded
+Sections 83–92 of the KAPU master prompt. These govern independently loaded
 regions, refresh behavior, system health, and dashboard edit persistence.
 
 ## System health indicators (KAPU-HEALTH)
@@ -136,6 +136,22 @@ selectors).
 
 `Refresh all` refreshes in dependency order, reports partial failure per
 region, and never reports total success when one region failed.
+
+## Connectivity and sync banner (KAPU-SHELL-08)
+
+A single non-blocking banner, owned by the shell, reports connectivity and sync
+status: online/offline, unstable service or reconnecting, and the state of the
+queued-operations queue (`pending`, `failed`, `conflict`, `synchronized`). When
+the queue is non-empty or a sync failed, the banner offers a re-sync action that
+replays the stored, permitted, repeatable operations with their idempotency keys
+and reports per-operation results.
+
+The banner is a shell-level async region, never a global loading flag: it does
+not block other regions, does not steal focus, is announced politely, and hides
+itself once connectivity is restored and the queue drains. It distinguishes an
+unknown connectivity/monitoring state from a confirmed failure and never reports
+a success it did not observe. Cached data shown while offline is partitioned by
+user and tenant and never bypasses current authorization.
 
 ## Named shared components
 

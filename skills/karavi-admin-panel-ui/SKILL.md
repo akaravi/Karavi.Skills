@@ -80,6 +80,15 @@ reason.
 - **Responsive by default.** No horizontal overflow, clipped dialog, overlapping
   text, hidden mandatory action, or unusable table at any supported width.
   Essential functionality is never removed on small screens; it is reorganized.
+- **One shell, synchronized settings.** Every authenticated page shares one
+  collapsible sidebar, one three-row header with the notification center, and
+  one set of user settings (theme, language, direction, active organization,
+  simulated role, Simple/Full) that survives navigation between modules. Header
+  controls collapse into an overflow menu rather than overflow on small widths.
+  Tables offer a persisted density switch, a fixed header row, and a mobile
+  card view. A per-page help button opens the contextual help panel, and a
+  non-blocking connectivity banner reports offline and sync status with a
+  re-sync action.
 - **Simple and Full modes.** Create, edit, and details each have a short path
   (required business fields) and a complete path. Switching modes preserves
   entered data and never silently erases hidden fields.
