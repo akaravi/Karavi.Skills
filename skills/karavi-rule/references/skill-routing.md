@@ -11,6 +11,7 @@ the personal skills below. Delegation is a required route, not duplicated text.
 | pre-implementation gate plus evidence acceptance of the result | `karavi-judge` | a changing command or a delivery claim, and `SKILL.md` is readable |
 | stage zero: correct the incoming instruction, show the text and guard verdict, then enter the flow | `karavi-prompt` | every instruction except a greeting, approval, rejection, deletion decision, or one selected suggestion, and `SKILL.md` is readable; a missing skill sends the raw text on |
 | language, scope, secrets, authorization, Git, Deploy/FTP, encoding, API, security, i18n, accessibility, and observability invariants | `karavi-rule` plus v4 source | always active when the rule applies |
+| admin UI standard: design tokens and themes, component library, page anatomy, responsive and RTL/LTR behavior, search and filters, forms and details, tables and trees, states, schema-driven UI, permission-aware screens, WCAG 2.2 AA, fa/en parity, traceability and DoD | `karavi-admin-panel-ui` | an in-scope admin UI surface is designed, implemented, or reviewed, and `SKILL.md` is readable; it is a reference role, supplies evidence, and never emits the judge verdict |
 
 The coordinator reads only the selected skill's entrypoint and the references
 needed for the current mode. It records `skillsInvoked` with name, role, and

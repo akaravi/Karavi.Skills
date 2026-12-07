@@ -9,6 +9,7 @@ This file tells Claude Code, and compatible assistants, how to use this reposito
 | [`karavi-prompt`](./karavi-prompt/) | `skills/karavi-prompt` | Pipeline | Arm a prompt before it reaches an agent |
 | [`karavi-folder`](./karavi-folder/) | `skills/karavi-folder` | Caretaker | Create the 21-folder workspace, migrate legacy folders, and clean temp files |
 | [`karavi-asterisk-voip`](./karavi-asterisk-voip/) | `skills/karavi-asterisk-voip` | Reference | Asterisk 22 LTS, PJSIP, AMI, ARI, FastAGI, dialplan, WebRTC, and telephony security |
+| [`karavi-admin-panel-ui`](./karavi-admin-panel-ui/) | `skills/karavi-admin-panel-ui` | Reference | KAPU admin UI standard: tokens, components, page anatomy, responsive, RTL/LTR, states, accessibility, permissions |
 | [`karavi-council`](./karavi-council/) | `skills/karavi-council` | Plan | Options, ADR, specification, and readiness before implementation |
 | [`karavi-7expert`](./karavi-7expert/) | `skills/karavi-7expert` | Review | Complete a changing command, then return one result table |
 | [`karavi-judge`](./karavi-judge/) | `skills/karavi-judge` | Quality gate | Evidence acceptance, failure scenario, and Completion Envelope |

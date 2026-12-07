@@ -37,6 +37,16 @@ load `domains.md`, `workflow.md`, `result-table.md`, or `parity.md` unless the
 current domain step needs that checklist. A checklist item does not restore a
 rule the user explicitly deleted.
 
+## UI surfaces
+
+When the change touches an admin UI surface, seat 2 (UX/UI) and seat 3
+(Frontend) apply `karavi-admin-panel-ui` when its `SKILL.md` is readable: the completion
+names the KAPU IDs, the classification, and the states, viewports, and
+directions the instruction omitted, and the result table cites that evidence.
+That skill owns the KAPU detail; this skill does not restate it, and a UI
+completion never invents a KAPU ID. When `karavi-admin-panel-ui` is unreadable, record
+seat 2 and seat 3 as `degraded` for that surface instead of fabricating it.
+
 ## Before judge
 
 For a command that will change something:

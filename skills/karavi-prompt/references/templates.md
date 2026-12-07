@@ -39,6 +39,12 @@ Do: {in-scope items}
 Do not: {explicit non-goals}
 </scope>
 
+<constraints>
+- {hard boundary: what may never be done, and what is permitted instead}
+- {for an admin UI run: the KAPU IDs in scope, semantic tokens only, RTL and
+  LTR, the supported viewport bands, WCAG 2.2 AA}
+</constraints>
+
 <inputs>
 {paths, content, parameters — the real values, not names of values}
 </inputs>
@@ -56,6 +62,8 @@ Do not: {explicit non-goals}
 <acceptance>
 - {checkable statement}
 - {checkable statement}
+- {for an admin UI run: the KAPU ID, the executed evidence, and the states and
+  viewports verified}
 </acceptance>
 
 <verify>

@@ -67,6 +67,24 @@ step and the existing work flow starts only after it:
 - A guard `block` stops the flow. Do not hand on a partial fix.
 - Commit, push, and Deploy keep their separate authorization.
 
+## UI surface arming
+
+When an armed prompt targets an admin UI surface, ENGINEER fills the task
+template's `<constraints>` and `<acceptance>` blocks with the KAPU binding, and
+`karavi-admin-panel-ui` owns their substance when its `SKILL.md` is readable:
+
+- the `<constraints>` block names the KAPU IDs in scope and binds the run to
+  semantic tokens only, RTL and LTR, the supported viewport bands, and
+  WCAG 2.2 AA;
+- the `<acceptance>` block requires, per in-scope standard, the KAPU ID, the
+  executed evidence, and the states and viewports that were verified.
+
+Reference the IDs and the states, never restate the KAPU catalog inside a
+prompt, and never invent a tag the task template does not define. A UI prompt
+with an unexplainable state, a non-functional control, or a missing RTL check is
+a defect the projection must name before dispatch, not after. When
+`karavi-admin-panel-ui` is unreadable, arm without it and record `degraded`.
+
 ## Auto mode (auto on / auto off)
 
 `karavi-prompt` supports an **automatic interception mode** that can arm and guard every prompt bound for any subagent without waiting for manual command-line invocation per prompt:

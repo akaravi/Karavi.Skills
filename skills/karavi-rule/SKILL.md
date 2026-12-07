@@ -63,7 +63,9 @@ npx skills add https://github.com/akaravi/Karavi.Skills --skill karavi-7expert
 ```
 
 After installation, verify that each skill has a readable `SKILL.md` and that
-the loaded skill name matches exactly. Installation does not authorize commit,
+the loaded skill name matches exactly. `karavi-admin-panel-ui` is a reference role and is
+not a mandatory install; when it is absent, record `degraded` for the UI surface
+and continue, never fabricate its procedure or a KAPU verdict. Installation does not authorize commit,
 push, Deploy, FTP, production changes, secret access, or scope expansion.
 
 ## Routing contract
@@ -75,6 +77,7 @@ push, Deploy, FTP, production changes, secret access, or scope expansion.
 | plan writing for consequential, multi-part, or unclear work | `karavi-council` | when its `SKILL.md` is readable, run its seats as subagents and cycle until readiness; a recorded gap returns to council and does not start implementation |
 | pre-implementation gate and evidence acceptance of the result | `karavi-judge` | when its `SKILL.md` is readable, use it for evidence acceptance; the pre-implementation verdict stays `approve`, `reject`, or `revise-and-approve` |
 | an incoming instruction, before the work flow | `karavi-prompt` | when its `SKILL.md` is readable, correct it, show the corrected text and the guard verdict, then enter the flow with that text; a guard block stops the flow |
+| an admin UI surface: tokens, components, page anatomy, responsive, RTL/LTR, search, forms, tables, trees, states, accessibility, permission-aware screens | `karavi-admin-panel-ui` | when its `SKILL.md` is readable, load only the reference for that surface, cite the KAPU IDs with classification and traceability status, and never emit an acceptance verdict |
 
 Use the minimum relevant skill set. The system order is:
 
@@ -83,7 +86,7 @@ Use the minimum relevant skill set. The system order is:
 3. Consequential, multi-part, or unclear work enters `karavi-council` when that `SKILL.md` is readable. Its seats are subagents. Readiness loops until the handoff. Implementation does not start inside that cycle.
 4. A changing command, including implementation after a ready handoff, is completed by `karavi-7expert` inside the working agent, then the pre-implementation verdict is `approve`, `reject`, or `revise-and-approve`.
 5. After the result, `karavi-7expert` shows one table. `karavi-judge` then accepts the evidence with `accept`, `block`, or `fail` and does not replace the three pre-implementation verdicts.
-6. `karavi-folder`, `karavi-asterisk-voip`, and either deploy skill run only when their own trigger matches, as roles inside the working agent.
+6. `karavi-folder`, `karavi-asterisk-voip`, `karavi-admin-panel-ui`, and either deploy skill run only when their own trigger matches, as roles inside the working agent. `karavi-admin-panel-ui` is the KAPU procedure owner for an in-scope admin surface: seats 2 and 3 of `karavi-7expert` apply it, `karavi-prompt` carries its constraints and acceptance into an armed UI prompt, and it supplies evidence to `karavi-judge` without voting.
 
 The Coordinator/Agent Main remains responsible for scope, synthesis, execution,
 verification, and decision routing.

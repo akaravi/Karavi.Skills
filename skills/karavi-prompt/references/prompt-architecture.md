@@ -142,6 +142,19 @@ once, for a failure that has actually been observed.
 - **Single-task prompt:** the prompt *is* the domain instruction; drop layer 5.
 - **Subagent task:** goal, scope, contract, acceptance, verify. No persona.
 
+## UI surface prompts
+
+An armed prompt for an admin UI surface cites KAPU IDs instead of embedding the
+standard: `karavi-admin-panel-ui` owns the catalog, the token contract, the viewport
+bands, and the accessibility gate. Keep in the prompt only the IDs, the states
+and viewports in scope, and the acceptance evidence shape. A prompt that
+inlines the component inventory or the full state list is context bloat and
+drifts from the standard the skill maintains.
+
+The KAPU binding occupies two existing layers, never a new one: the hard
+boundaries go in layer 3 (`<constraints>`), and the domain detail stays in layer
+5 as cited IDs that the agent loads on demand.
+
 ---
 
 ## Choosing a formatting system

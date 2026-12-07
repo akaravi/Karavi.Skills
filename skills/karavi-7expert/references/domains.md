@@ -31,6 +31,12 @@ restore a rule the user explicitly deleted.
 
 ## 2. UX/UI
 
+For an admin UI surface, load `karavi-admin-panel-ui` and apply its references rather
+than this list alone: the KAPU standard catalog, page anatomy, responsive
+standard, component library, states, i18n and accessibility, security and
+multi-tenancy. Do not emit a KAPU verdict; complete the instruction and report
+evidence.
+
 1. Analyze user needs and behavior.
 2. Define the business type.
 3. Define the target audience.
@@ -60,6 +66,11 @@ restore a rule the user explicitly deleted.
 27. Run usability tests and remove friction.
 
 ## 3. Frontend
+
+For an admin UI surface, `karavi-admin-panel-ui` owns the delivery detail: shared
+component library, semantic tokens, list and form behavior, permission-aware
+rendering, and the Definition of Done. This list stays the responsibility
+inventory.
 
 1. Implement components and pages.
 2. Integrate APIs correctly.

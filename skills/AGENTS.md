@@ -10,6 +10,7 @@ so treat every file here as a public API.
 | Skill | Does |
 |---|---|
 | `karavi-asterisk-voip/` | Guides Asterisk, FreePBX, SIP/PJSIP, RTP, AMI, ARI, AGI, dialplan, IVR, queues, CDR/CEL, testing, security, and troubleshooting work. |
+| `karavi-admin-panel-ui/` | Applies the Karavi administration UI standard (KAPU): tokens and themes, component library, page anatomy, responsive and RTL/LTR, search, forms, tables, trees, states, schema-driven UI, permissions and multi-tenancy, accessibility, traceability, and Definition of Done. |
 
 **Pipeline / caretaker skills** run on demand and have side effects.
 

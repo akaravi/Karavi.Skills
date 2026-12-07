@@ -16,7 +16,8 @@ is readable, the matching rule follows that skill and does not restate its proce
 - `karavi-folder` for workspace structure, migration, and cleanup;
 - `karavi-judge` for evidence acceptance; the pre-implementation verdict stays `approve`, `reject`, or `revise-and-approve`;
 - `karavi-7expert` for completing a changing command and the result table;
-- `karavi-prompt` as stage zero for an incoming instruction.
+- `karavi-prompt` as stage zero for an incoming instruction;
+- `karavi-admin-panel-ui` for an in-scope administration UI surface: the KAPU catalog, design tokens and themes, component and page standards, responsive and RTL/LTR behavior, states, schema-driven UI, permission-aware and multi-tenant screens, accessibility, and traceability. It is a reference role, supplies evidence, and never emits the acceptance verdict.
 
 Cross-cutting rules such as scope, secrets, Git, Deploy/FTP, encoding, security,
 and i18n stay in the global rules. Procedures that overlap those skills are

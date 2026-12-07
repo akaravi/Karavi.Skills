@@ -6,7 +6,7 @@ This matrix lists every active rule identifier. Identifiers explicitly merged in
 |---|---|---|
 | 7expert-operating-model | karavi-7expert | When karavi-7expert is readable, follow it. Otherwise relevant domains complete a changing command before judge, then show one result table with approve or suggest. |
 | 7expert-parity-matrix | karavi-7expert | When karavi-7expert is readable, follow its parity reference. Otherwise record only affected surfaces. |
-| action-button-feedback-universal | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
+| action-button-feedback-universal | karavi-rule + `karavi-admin-panel-ui` | Read the canonical rule reference when its trigger matches; for an admin UI surface, `karavi-admin-panel-ui` reference `states-and-feedback.md` owns the delivery detail. Record applicable evidence. |
 | agent-address-user | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
 | api-breaking-change-protocol | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
 | api-contract-universal | karavi-rule | Entity route names, ErroExtion envelope, list arrays, and root pagination metadata. |
@@ -42,9 +42,9 @@ This matrix lists every active rule identifier. Identifiers explicitly merged in
 | judge-rubric-adversarial-review | karavi-judge | Pre-implementation verdict stays approve, reject, or revise-and-approve. After the 7expert table, readable karavi-judge returns accept, block, or fail. |
 | karavi-command-amplification-senior-output | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
 | know-karavi-user-profile-and-excellence-bar | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
-| latin-only-input-ltr | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
+| latin-only-input-ltr | karavi-rule + `karavi-admin-panel-ui` | Read the canonical rule reference when its trigger matches; for an admin UI surface, `karavi-admin-panel-ui` reference `i18n-accessibility.md` owns the delivery detail. Record applicable evidence. |
 | layered-architecture-universal | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
-| list-page-features-universal | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
+| list-page-features-universal | karavi-rule + `karavi-admin-panel-ui` | Read the canonical rule reference when its trigger matches; for an admin UI surface, `karavi-admin-panel-ui` reference `data-management.md` owns the delivery detail. Record applicable evidence. |
 | local-aspire-dashboard-token-sharing | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
 | multi-operation-todo-list | karavi-council | Load council for planning/orchestration; karavi-rule keeps the invariant and verifies routing. |
 | no-external-runtime-cdn | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
@@ -70,7 +70,7 @@ This matrix lists every active rule identifier. Identifiers explicitly merged in
 | skills-first-prompt-application-and-7expert-assistance | karavi-rule | When karavi-prompt is readable, stage zero corrects the instruction, shows that text and the guard verdict, then enters the existing flow. Decision tokens pass through. A guard block stops the flow. |
 | sql-parameterized-universal | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
 | state-transition-prerequisite-child-traceability | karavi-council | Load council for planning/orchestration; karavi-rule keeps the invariant and verifies routing. |
-| theme-aware-ui-all-platforms | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
+| theme-aware-ui-all-platforms | karavi-rule + `karavi-admin-panel-ui` | Read the canonical rule reference when its trigger matches; for an admin UI surface, `karavi-admin-panel-ui` reference `design-tokens-themes.md` owns the delivery detail. Record applicable evidence. |
 | todo-format-variants-and-readability | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
 | todo-traceability-for-incomplete-or-blocked-work | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
 | zero-waste-maximum-precision-end-to-end | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |

@@ -27,6 +27,7 @@ npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-7exper
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-rule
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-github-plesk
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-gitlab-plesk
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-admin-panel-ui
 ```
 
 برای نصب انتخابی، همان خط مربوط به مهارت موردنظر را از کادر بالا بردارید.
@@ -42,7 +43,7 @@ npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy
 برای به‌روزرسانیِ مهارت‌های نصب‌شده روی نسخهٔ منتشرشدهٔ همین مخزن، این کادر را یک‌جا کپی و اجرا کنید:
 
 ```bash
-npx -y skills update karavi-prompt karavi-folder karavi-council karavi-judge karavi-7expert karavi-rule karavi-deploy-github-plesk karavi-deploy-gitlab-plesk -g -y
+npx -y skills update karavi-prompt karavi-folder karavi-council karavi-judge karavi-7expert karavi-rule karavi-deploy-github-plesk karavi-deploy-gitlab-plesk karavi-admin-panel-ui -g -y
 ```
 
 `-g` نصب سراسری (global) را هدف می‌گیرد و `-y` تأیید خودکار است. پس از اجرا، نتیجه را تأیید کنید و بررسی کنید که `SKILL.md` هر مهارت `name` موردانتظار را گزارش می‌کند.
@@ -54,6 +55,7 @@ npx -y skills update karavi-prompt karavi-folder karavi-council karavi-judge kar
 | [`karavi-prompt`](./skills/karavi-prompt/) | Prompt pipeline | هر پرامپتی که به agent داده می‌شود ابتدا مهندسی و بهینه‌سازی می‌شود، سپس در کادر «در حال اجرا» به کاربر نمایش داده می‌شود، و تنها پس از عبور از guard به‌صورت مسلح‌شده dispatch می‌شود. |
 | [`karavi-folder`](./skills/karavi-folder/) | Pipeline / caretaker | اسکلت استاندارد `karavi/` را به‌صورت کامل (پیش‌فرض Full: ۲۱ فولدر) می‌سازد، فولدرهای قبلی/قدیمی را تغییر نام و مهاجرت می‌دهد (بخش ۱)، و اطلاعات موقت (`karavi.temp.*`) و کش را به‌شکل امن پاک می‌کند (بخش ۲). |
 | [`karavi-asterisk-voip`](./skills/karavi-asterisk-voip/) | VoIP / telephony reference | راهنمای توسعه و عیب‌یابی Asterisk، FreePBX، SIP/PJSIP، RTP، AMI، ARI، AGI، Dialplan، IVR، Queue و CDR/CEL با تمرکز بر امنیت، idempotency، observability و تست. |
+| [`karavi-admin-panel-ui`](./skills/karavi-admin-panel-ui/) | UI/UX standard (reference) | استاندارد رابط مدیریتی KAPU: توکن و تم، کتابخانهٔ کامپوننت، ساختار صفحه، واکنش‌گرایی و RTL/LTR، جست‌وجو، فرم، جدول، درخت، حالت‌ها، UI مبتنی بر schema، دسترسی و چند‌مستأجری، رفتار و مسیرهای UX، سلامت سامانه، ماندگاری داشبورد، refresh و ناحیه‌های async، دسترس‌پذیری و ماتریس ردیابی. |
 | [`karavi-council`](./skills/karavi-council/) | Planning / architecture | شورای تصمیم‌گیری فنی برای context sweep، گزینه‌ها، red-team، ADR، specification، plan و readiness قبل از اجرا؛ تصمیم‌های فنی داخل scope را خودکار می‌کند. |
 | [`karavi-judge`](./skills/karavi-judge/) | Quality / acceptance | داوری مستقل مبتنی بر evidence با relevance mask هفت حوزه، failure scenario، Completion Envelope و verdictهای `accept|block|fail` بدون Block بی‌مورد برای اختلاف advisory یا findingهای low/medium. |
 | [`karavi-7expert`](./skills/karavi-7expert/) | Instruction review | دستور تغییردهنده را با حوزه‌های مرتبط تکمیل می‌کند و بعد از نتیجه یک جدول با `approve` یا `suggest` می‌دهد. |
@@ -70,6 +72,7 @@ npx -y skills update karavi-prompt karavi-folder karavi-council karavi-judge kar
 - معماری، ADR یا برنامه‌ریزی پیامددار؟ → `/karavi-council`
 - تکمیل دستور تغییردهنده قبل از پیاده‌سازی؟ → `/karavi-7expert`
 - پذیرش نهایی delivery بر اساس evidence؟ → `/karavi-judge`
+- طراحی یا بازبینی رابط مدیریتی بر پایهٔ KAPU؟ → `/karavi-admin-panel-ui`
 - عیب‌یابی یا طراحی Asterisk/FreePBX، SIP و RTP؟ → `/karavi-asterisk-voip`
 - انتشار GitHub Actions به Plesk؟ → `/karavi-deploy-github-plesk`
 - انتشار GitLab CI/CD به Plesk با بررسی Swagger/Health؟ → `/karavi-deploy-gitlab-plesk`

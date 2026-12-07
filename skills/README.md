@@ -21,6 +21,7 @@ npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-7exper
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-rule
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-github-plesk
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-gitlab-plesk
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-admin-panel-ui
 ```
 
 For a single skill, take only its line. Confirm the installer
@@ -41,7 +42,7 @@ provider credentials.
 Update the installed skills from the published repository in one command:
 
 ```bash
-npx -y skills update karavi-prompt karavi-folder karavi-council karavi-judge karavi-7expert karavi-rule karavi-deploy-github-plesk karavi-deploy-gitlab-plesk -g -y
+npx -y skills update karavi-prompt karavi-folder karavi-council karavi-judge karavi-7expert karavi-rule karavi-deploy-github-plesk karavi-deploy-gitlab-plesk karavi-admin-panel-ui -g -y
 ```
 
 `-g` targets the global install and `-y` auto-confirms. After it runs, confirm
@@ -55,6 +56,7 @@ single skill, remove the other names from the command.
 | [`karavi-prompt`](./karavi-prompt/) | Prompt pipeline | Arms every agent prompt before it runs: engineers it, guards it for secrets/injection, shows the user an "in execution" panel, then dispatches it verbatim. |
 | [`karavi-folder`](./karavi-folder/) | Pipeline / caretaker | Initializes & scaffolds the standard `karavi/` workspace tree, migrates and renames legacy folder trees, and safely removes temporary data and caches. |
 | [`karavi-asterisk-voip`](./karavi-asterisk-voip/) | VoIP / telephony reference | Guides development and troubleshooting for Asterisk, FreePBX, SIP/PJSIP, RTP, AMI, ARI, AGI, dialplan, IVR, queues, and CDR/CEL with security, reliability, observability, and testing boundaries. |
+| [`karavi-admin-panel-ui`](./karavi-admin-panel-ui/) | UI/UX standard (reference) | Applies the Karavi administration UI standard (KAPU): design tokens and themes, component library, page anatomy, responsive and RTL/LTR behavior, search, forms, tables, trees, states, schema-driven UI, permission-aware and multi-tenant screens, accessibility, UX behavior and journeys, system health, dashboard persistence, refresh and async regions, traceability, and Definition of Done. |
 | [`karavi-council`](./karavi-council/) | Planning / architecture | Technical council for context sweep, options, red-team, ADR, specification, plan, and readiness before execution. |
 | [`karavi-judge`](./karavi-judge/) | Quality / acceptance | Independent evidence-based acceptance gate: seven-domain relevance mask, failure scenario, Completion Envelope, and the final verdict. |
 | [`karavi-7expert`](./karavi-7expert/) | Instruction review | Completes a changing command with the relevant domains, then returns one result table with approve or suggest. |
@@ -69,6 +71,7 @@ single skill, remove the other names from the command.
 - **Need to clear temp logs / caches / build artifacts?** → `/karavi-folder clean`
 - **Architecture, ADR, or consequential planning?** → `/karavi-council`
 - **Complete a changing command before implementation?** → `/karavi-7expert`
+- **Designing or reviewing an admin UI against KAPU?** → `/karavi-admin-panel-ui`
 - **Final acceptance of a delivery?** → `/karavi-judge`
 - **Activate global rules and required dependencies?** → `/karavi-rule`
 - **Asterisk / FreePBX / SIP or RTP troubleshooting?** → `/karavi-asterisk-voip`

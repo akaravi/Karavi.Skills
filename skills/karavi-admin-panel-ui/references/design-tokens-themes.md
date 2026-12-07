@@ -1,0 +1,84 @@
+# Design tokens and themes
+
+One token layer feeds every component, page, theme, and framework adapter.
+
+## Token groups
+
+| Group | Tokens |
+|---|---|
+| Color | primary, secondary, accent, neutral, background, surface, text, border, success, error, warning, information, disabled, focus indicator |
+| Typography | font family, font size, font weight, line height, letter spacing |
+| Space | spacing scale, padding, margin, gap |
+| Shape | border width, border radius |
+| Depth | shadow, elevation, opacity, z-index |
+| Layout | breakpoint, container width, component dimension, icon size |
+| Motion | duration, easing, transition |
+
+Every group defines light, dark, and high-contrast values where the token is
+visual. Density variants: compact, normal, comfortable.
+
+## Primitive versus semantic
+
+Primitive tokens are raw scales: `space-4`, `radius-md`, `blue-600`.
+
+Semantic tokens are intent: `surface.default`, `text.muted`, `border.focus`,
+`status.error.background`, `control.height.md`. Components consume semantic
+tokens only.
+
+Forbidden in semantic UI without a documented classification and reason:
+
+- `#fff`, `#000`, `rgb(...)`, `hsl(...)` literals
+- `white`, `black`, `gray` named colors
+- per-page local color variables
+- inline `style="color: ..."` for theme-controlled properties
+
+Raw values remain valid for images, chart series supplied by a chart library,
+and brand assets, with that classification recorded.
+
+## Required theme variants
+
+- light
+- dark
+- system (follows the OS preference and updates without reload)
+- high contrast
+- custom brand colors, where the brand palette is authorized
+- compact, normal, comfortable density
+
+Switching a theme never remounts the page, loses form input, resets table
+state, or flashes an unstyled frame. The selected theme persists per user.
+
+## Delivery formats
+
+1. machine-readable tokens (JSON or equivalent, one file per theme layer)
+2. CSS custom properties generated from the machine-readable source
+3. framework-independent documentation: token name, purpose, allowed range,
+   and the components that consume it
+
+Never hand-maintain the CSS output separately from the source; a drift between
+them is a defect.
+
+## Contract for each token
+
+Document name, type, default per theme, purpose, contrast pair, and usage
+constraint. A color token states its text-on-background pairing so contrast is
+checkable, not guessed.
+
+## Verification
+
+- No literal color or spacing value inside a component stylesheet, except a
+  recorded exception.
+- Contrast measured per theme for text, icons, borders, and focus rings.
+- Both directions and all densities rendered for at least one representative
+  page, one form, one table, one dialog.
+- Token rename or removal has a migration note and every consumer updated in
+  the same change.
+
+## Adapters
+
+Document how the same token set is consumed in Angular, React, Vue, Blazor,
+ASP.NET Core, and another web framework without changing token names. The
+standard stays framework-independent; the reference implementation may use one
+framework.
+
+Freeze scope: do not implement every framework adapter unless the owner
+authorized it. Document the mapping and the one implemented adapter.
