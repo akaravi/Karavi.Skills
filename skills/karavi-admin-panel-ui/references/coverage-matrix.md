@@ -24,6 +24,8 @@ the UX/async sections; the bundled specification is the single source of record.
 | 10 | create and edit | data-management |
 | 11 | details | data-management |
 | 12 | lists | data-management |
+| 12.1 | sorting and pagination controls | data-management |
+| 12.2 | mobile infinite scroll pagination | data-management, responsive-standard |
 | 13 | trees and hierarchy | hierarchy-and-views |
 | 14 | component library | component-library |
 | 15 | states | states-and-feedback |
@@ -57,11 +59,12 @@ the UX/async sections; the bundled specification is the single source of record.
 
 ## Sub-ID coverage
 
-The 62 numbered standards keep their IDs. Sections 58–92 are traced through the
+The 62 numbered standards keep their IDs. Sections 06.1, 12.1–12.2, and 58–92 are
+traced through the
 stable sub-ID groups in
 [standard-catalog.md](standard-catalog.md#cross-cutting-sub-ids): `KAPU-UX-*`,
-`KAPU-HEALTH-*`, `KAPU-DASH-*`, `KAPU-REFRESH-*`, `KAPU-ASYNC-*`, and
-`KAPU-SHELL-*`.
+`KAPU-HEALTH-*`, `KAPU-DASH-*`, `KAPU-REFRESH-*`, `KAPU-ASYNC-*`, `KAPU-SHELL-*`,
+and `KAPU-LIST-*`.
 
 ## Related global rule identifiers
 

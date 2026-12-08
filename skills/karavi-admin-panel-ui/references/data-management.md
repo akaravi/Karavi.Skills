@@ -8,9 +8,34 @@ model and one state model. Nothing here is optional per entity list.
 - views: table, card, compact, grid where appropriate
 - server-side pagination with configurable page size, first/previous/next/last,
   direct page entry, total count, visible count, selected count
-- infinite or virtual scrolling where it genuinely fits; never as a substitute
-  for a countable page
+- the page-size (rows per page) selector sits in the bottom pagination area
+  beside the pagination controls, never in the top list toolbar; the current
+  page and total-page information live in that same area (`KAPU-LIST-01`)
+- virtual scrolling/windowing where the set is large, to bound rendered DOM and
+  memory while preserving keyboard navigation, focus, and stable item identity;
+  it is additive and never replaces countable server pagination, counts, or the
+  desktop controls (`KAPU-LIST-02`)
 - single and multi-column sort with stable field and direction in the URL
+- sorting is initiated and indicated on the sortable column headers, each with a
+  visible affordance, current direction, and keyboard/assistive-technology
+  support; no duplicate sort control in a separate toolbar above the rows
+  (`KAPU-LIST-01`)
+- mobile infinite scroll pagination where appropriate: an `IntersectionObserver`
+  sentinel requests the next server page and appends items without replacing the
+  list, paused while a request is active and cleaned up on dispose
+  (`KAPU-LIST-02`)
+- infinite scroll uses a local end-of-list loading indicator, blocks concurrent
+  duplicate requests, deduplicates overlapping records by stable identity,
+  rejects stale responses after query/filter/sort/tenant/authorization changes,
+  keeps query state consistent across pages, restores prior scroll and items on
+  return when valid, handles failure inline with an accessible Retry, detects the
+  true end of data, and never repeats a request past the last page (`KAPU-LIST-02`)
+- infinite scroll is never the only way to reach more items: provide an
+  accessible Load More control or equivalent fallback for keyboard and
+  assistive-technology users and where `IntersectionObserver` is unavailable;
+  loading, appended counts, errors, and end-of-list are announced via live
+  regions without moving focus, and desktop pagination and preferences are
+  unchanged (`KAPU-LIST-02`)
 - column visibility, resize, reorder, pin; a header row that stays fixed while
   the table body scrolls
 - a row-density switch (`compact`, `normal`, `comfortable`) persisted per user
@@ -135,4 +160,8 @@ restore and permanent delete. Cross-tenant deletion is prohibited.
 
 Every in-scope list proves: filters in URL, restore after back navigation,
 selection scope label, export scope and permission, injection-safe CSV, table
-behavior at 320px and 1440px, RTL/LTR, keyboard-only operation.
+behavior at 320px and 1440px, RTL/LTR, keyboard-only operation, sorting driven
+only by the column headers with no duplicate toolbar sort, page size in the
+pagination area and not the top toolbar, and mobile infinite scroll that appends
+without duplicates, rejects stale responses, restores scroll on return, and
+exposes an accessible Load More fallback.

@@ -108,7 +108,9 @@ Each also has an ID-bearing documentation entry and test evidence:
 - Responsive behavior across the supported viewport set and input modalities.
 - Search, advanced search, saved views, and URL filter state.
 - Create, edit, details, validation, and conflict handling in Simple and Full mode.
-- Data list, pagination, sorting, selection, bulk scope, import, and export.
+- Data list, pagination, sorting, selection, bulk scope, import, and export;
+  sorting initiated on column headers with page size in the pagination area,
+  and mobile infinite scroll pagination with an accessible fallback.
 - Category tree and hierarchy integrity.
 - The component library and its required states.
 - The universal state system and the state simulator.
@@ -125,8 +127,9 @@ Each also has an ID-bearing documentation entry and test evidence:
 ## Cross-cutting sub-IDs
 
 The 62 numbered standards stay fixed. The prompt's sections 58–92 introduce
-cross-cutting standards, and section 06.1 defines the normative 3-row shell; both
-get stable sub-IDs so they are traceable like the
+cross-cutting standards; section 06.1 defines the normative 3-row shell; and
+sections 12.1–12.2 define list sorting/pagination and mobile infinite scroll.
+Each gets stable sub-IDs so they are traceable like the
 main catalog. Sub-IDs never renumber a main ID.
 
 ### UX and behavior
@@ -185,6 +188,13 @@ main catalog. Sub-IDs never renumber a main ID.
 | KAPU-SHELL-06 | Sticky table header and mobile row-to-card conversion | 06.1, 07, 12, 92 | data-management, responsive-standard |
 | KAPU-SHELL-07 | Page help button and contextual help panel | 06.1, 92 | page-anatomy-layout, ux-behavior-and-journeys |
 | KAPU-SHELL-08 | Connectivity and sync status banner | 06.1, 34–36, 92 | async-health-and-refresh, states-and-feedback |
+
+### List sorting, pagination, and mobile scroll
+
+| ID | Standard | Prompt section | Primary reference |
+|---|---|---|---|
+| KAPU-LIST-01 | Header-driven sorting and page-size placement | 12, 12.1 | data-management |
+| KAPU-LIST-02 | Mobile infinite scroll pagination | 12, 12.2 | data-management, responsive-standard |
 
 ## Rules that keep the catalog honest
 

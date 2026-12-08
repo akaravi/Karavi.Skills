@@ -69,7 +69,7 @@ karavi-admin-panel-ui/
 ├── README.md       this file
 ├── LICENSE
 └── references/
-    ├── standard-catalog.md       the 62 standards plus UX/async/shell sub-IDs
+    ├── standard-catalog.md       the 62 standards plus list/UX/async/shell sub-IDs
     ├── master-prompt.md          the bundled authoritative specification (00-92)
     ├── design-tokens-themes.md   tokens, primitives vs semantics, themes, adapters
     ├── page-anatomy-layout.md    shell, regions, action placement, page templates

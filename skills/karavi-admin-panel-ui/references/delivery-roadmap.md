@@ -122,7 +122,7 @@ data; no unreliable external image URLs. Optional stress sets at 10k, 100k, and
    authorized path.
 2. Create README, AGENTS, ADRs, and the requirements matrix first; turn every
    clause of the prompt into a traceable ID. The 62 standards keep their IDs;
-   UX/async work uses the sub-ID groups.
+   list/UX/async work uses the sub-ID groups.
 3. Implement incrementally; every phase runs and tests. Record the real install,
    run, seed, reset, build, and test commands in README — never a hypothetical
    command.

@@ -228,6 +228,7 @@ try {
         foreach ($folder in @('karavi.temp.shots', 'karavi.temp.evidence')) {
             $guidePath = "$root/karavi/$folder/readme.md"
             Assert (Test-Path -LiteralPath $guidePath -PathType Leaf) "shots did not create $folder guide"
+            Assert (Test-Path -LiteralPath "$root/karavi/$folder/.gitkeep" -PathType Leaf) "shots did not create $folder sentinel"
             $text = [IO.File]::ReadAllText($guidePath, [Text.Encoding]::UTF8)
             Assert ($text -match '(?m)^\u06A9\u0627\u0631\u0628\u0631\u062F: [\u0600-\u06FF]') "shots guide missing Persian purpose: $guidePath"
             Assert ($text -match '(?m)^Purpose: [A-Za-z]') "shots guide missing English purpose: $guidePath"

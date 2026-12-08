@@ -116,10 +116,12 @@ foreach ($rel in $folders) {
         }
     }
 
-    if ((Test-Path -LiteralPath $target -PathType Container) -and
-        -not @(Get-ChildItem -LiteralPath $target -Force).Count) {
-        if ($WhatIf) { Write-Host "[WhatIf] Create sentinel: $target/.gitkeep" }
-        else { New-Item -ItemType File -Path (Join-Path $target '.gitkeep') -Force | Out-Null }
+    if (Test-Path -LiteralPath $target -PathType Container) {
+        $gitkeepPath = Join-Path $target '.gitkeep'
+        if (-not (Test-Path -LiteralPath $gitkeepPath)) {
+            if ($WhatIf) { Write-Host "[WhatIf] Create sentinel: $gitkeepPath" }
+            else { New-Item -ItemType File -Path $gitkeepPath -Force | Out-Null }
+        }
     }
 
     Remove-UnprotectedContent -Root $target

@@ -51,7 +51,8 @@ Every in-scope UI surface names its standard, or it is not reviewable:
 
 1. Cite the KAPU IDs the change covers, e.g. `KAPU-001, KAPU-022, KAPU-032`.
    Cross-cutting work cites its sub-ID too, e.g. `KAPU-UX-10`,
-   `KAPU-ASYNC-02`, `KAPU-REFRESH-02`, `KAPU-HEALTH-03`, `KAPU-DASH-04`.
+   `KAPU-ASYNC-02`, `KAPU-REFRESH-02`, `KAPU-HEALTH-03`, `KAPU-DASH-04`,
+   `KAPU-LIST-02`.
 2. Cite the classification that applies: page, component, action, state,
    layout, behavior, or interaction.
 3. Cite the reference used from the table above.
@@ -64,7 +65,7 @@ Every in-scope UI surface names its standard, or it is not reviewable:
 
 ## Baseline that applies to every surface
 
-These hold across all 62 standards and the UX, async, refresh, health, and
+These hold across all 62 standards and the list, UX, async, refresh, health, and
 dashboard sub-IDs. Deviate only with a recorded classification and a documented
 reason.
 
