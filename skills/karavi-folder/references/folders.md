@@ -10,7 +10,7 @@ Mechanics behind `/karavi-folder init` and `/karavi-folder create`.
 planning, technical & business documentation, history, scripts, tools, logs, status, build, and deploy.
 
 ### Non-Negotiable Defaults
-1. **Full Structure by Default:** Every initialization creates all **21 canonical folders & subfolders** (Core + Extended). Core-only is available only if explicitly requested (`--core`).
+1. **Full Structure by Default:** Every initialization creates all **23 canonical folders & subfolders** (Core + Extended). Core-only is available only if explicitly requested (`--core`).
 2. **Automatic Migration & Renaming:** If the repository already contains folders under `karavi/` with legacy or variant names, they are **automatically detected, renamed, and relocated** into the new standard structure without deleting or losing any files.
 3. **Local to Current Repo:** Freshly scaffolded inside the current repository root. Never imports from or copies another project.
 4. **Per-folder guides:** `init` and `create`, including Core, create a concise
@@ -47,13 +47,14 @@ destination below:
 | Tooling and validators | `karavi/karavi.scripts.tools` | path resolvers, verification helpers |
 | Logs and status reports | `karavi/karavi.temp.logs` or `karavi/karavi.temp.status` | captured output, run reports |
 | Build and deploy staging output | `karavi/karavi.temp.build` or `karavi/karavi.temp.deploy` | generated packages, release staging |
+| Temporary screenshots and evidence | `karavi/karavi.temp.shots` or `karavi/karavi.temp.evidence` | screen captures, photos, collected proof |
 | Images, screenshots, templates, mockups | Matching `karavi/karavi.assets/*` or `karavi/karavi.mockup` | screenshots, logos, UI references |
 
 Accordingly, agents MUST NOT create project documentation or equivalent artifacts in
 root `docs/`, `plans/`, `reports/`, `notes/`, `artifacts/`, `publish/`, `temp/`, `tmp/`,
 or any other ad-hoc directory outside `karavi/`. A temporary directory is still
 inside `karavi/`: only `karavi.temp.logs`, `karavi.temp.status`, `karavi.temp.build`,
-and `karavi.temp.deploy`. The same prohibition applies to files placed
+`karavi.temp.deploy`, `karavi.temp.shots`, and `karavi.temp.evidence`. The same prohibition applies to files placed
 directly at repository root. Existing misplaced artifacts MUST be migrated during
 `init`/`create` with collision preservation.
 
@@ -70,7 +71,7 @@ documented destination, or report the unresolved classification.
 
 ---
 
-## Canonical Folder Structure (Full — Default: 21 Folders & Subfolders)
+## Canonical Folder Structure (Full — Default: 23 Folders & Subfolders)
 | # | Canonical Path | Description |
 |---|---|---|
 | 1 | `karavi/karavi.plans.prompt` | Prompts and Agent plans only; never canonical project rules for **all** assistants (Cursor, Claude, Antigravity, OpenCode, Codex, Cline) in one place. Store `Karavi.NNN.plan.md` flat here. |
@@ -82,18 +83,20 @@ documented destination, or report the unresolved classification.
 | 7 | `karavi/karavi.temp.status` | **Temporary** execution/deploy status reports (HTML/JSON) (gitignored). Cleared by `clean`. |
 | 8 | `karavi/karavi.temp.deploy` | **Temporary** release output staged, ready to deploy (gitignored). Cleared by `clean --deep`. |
 | 9 | `karavi/karavi.temp.build` | **Temporary** build output (gitignored). Cleared by `clean --deep`. |
-| 10 | `karavi/karavi.assets/brand` | Brand assets, logos, color palettes, and styling guidelines. |
-| 11 | `karavi/karavi.assets/icons` | Project icon sets, SVGs, and favicon assets. |
-| 12 | `karavi/karavi.assets/screenshots` | UI screenshots, design previews, and workflow captures. |
-| 13 | `karavi/karavi.assets/templates` | Document and code templates for the workspace. |
-| 14 | `karavi/karavi.mockup` | UI mockups, wireframes, and design reference files. |
-| 15 | `karavi/karavi.doc` | General technical, architectural, and operator documentation. |
-| 16 | `karavi/karavi.BusinessModel.Doc` | Business model, revenue plans, commercial strategy, and requirements. |
-| 17 | `karavi/karavi.Customer.doc` | Customer personas, user research, feedback, and pre-execution planning. |
-| 18 | `karavi/karavi.OnlineContent/SociaMediaContent` | Social media posts, banners, marketing materials, and campaign content. |
-| 19 | `karavi/karavi.OnlineContent/WordPressContent` | WordPress posts, pages, and website content. |
-| 20 | `karavi/karavi.OnlineContent/LinkedinConetnt` | LinkedIn articles, posts, and professional networking content. |
-| 21 | `karavi/karavi.Rules` | Sole canonical, versioned source of all project-specific rules; required in Full and Core. |
+| 10 | `karavi/karavi.temp.shots` | **Temporary** screenshots and photos captured during work (gitignored). Cleared by `clean` and `shots`. |
+| 11 | `karavi/karavi.temp.evidence` | **Temporary** evidence collected while working (gitignored). Cleared by `clean` and `shots`. |
+| 12 | `karavi/karavi.assets/brand` | Brand assets, logos, color palettes, and styling guidelines. |
+| 13 | `karavi/karavi.assets/icons` | Project icon sets, SVGs, and favicon assets. |
+| 14 | `karavi/karavi.assets/screenshots` | UI screenshots, design previews, and workflow captures. |
+| 15 | `karavi/karavi.assets/templates` | Document and code templates for the workspace. |
+| 16 | `karavi/karavi.mockup` | UI mockups, wireframes, and design reference files. |
+| 17 | `karavi/karavi.doc` | General technical, architectural, and operator documentation. |
+| 18 | `karavi/karavi.BusinessModel.Doc` | Business model, revenue plans, commercial strategy, and requirements. |
+| 19 | `karavi/karavi.Customer.doc` | Customer personas, user research, feedback, and pre-execution planning. |
+| 20 | `karavi/karavi.OnlineContent/SociaMediaContent` | Social media posts, banners, marketing materials, and campaign content. |
+| 21 | `karavi/karavi.OnlineContent/WordPressContent` | WordPress posts, pages, and website content. |
+| 22 | `karavi/karavi.OnlineContent/LinkedinConetnt` | LinkedIn articles, posts, and professional networking content. |
+| 23 | `karavi/karavi.Rules` | Sole canonical, versioned source of all project-specific rules; required in Full and Core. |
 
 ---
 
@@ -116,6 +119,8 @@ When `init` or `create` runs, the AI agent and the scripts scan `karavi/` for an
 | `status`, `temp.status`, `karavi.status`, `temp/status` | `karavi/karavi.temp.status` |
 | `temp.deploy`, `karavi.deploy.temp`, `temp/deploy` | `karavi/karavi.temp.deploy` |
 | `build`, `temp.build`, `karavi.build`, `temp/build` | `karavi/karavi.temp.build` |
+| `shots`, `temp.shots`, `karavi.shots` | `karavi/karavi.temp.shots` |
+| `evidence`, `temp.evidence`, `karavi.evidence` | `karavi/karavi.temp.evidence` |
 | `assets`, `karavi.asset`, `assets/{brand,icons,...}` | `karavi/karavi.assets/{brand,icons,screenshots,templates}` |
 | `mockup`, `mockups`, `karavi.mockups`, `ui-mockups` | `karavi/karavi.mockup` |
 | `doc`, `docs`, `karavi.docs`, `documentation`, `karavi.documentation` | `karavi/karavi.doc` |
@@ -141,7 +146,7 @@ When executing `/karavi-folder init` or `/karavi-folder create`:
    - If the canonical target already exists, move each item inside the legacy directory into the canonical target, preserving all files. If a filename collision occurs, rename the incoming file with a `.legacy-*` suffix rather than overwriting.
    - Remove the empty legacy folder once emptied.
 4. **Scaffold Missing Folders (Full by default):**
-   Ensure all 21 canonical folders/subfolders exist. Create any folder that is missing.
+   Ensure all 23 canonical folders/subfolders exist. Create any folder that is missing.
 5. **Place Sentinel `.gitkeep`:**
    Add `.gitkeep` inside empty tracking/temp folders so git tracks directory structure.
    After migration, add missing `readme.md` guides to the scaffolded folders,
@@ -160,10 +165,8 @@ Every karavi workspace must have this block in the root `.gitignore`:
 
 ```gitignore
 # --- karavi ---
-karavi/karavi.temp.logs/
-karavi/karavi.temp.status/
-karavi/karavi.temp.deploy/
-karavi/karavi.temp.build/
+karavi/karavi.temp.*/*
+!karavi/karavi.temp.*/readme.md
 karavi/karavi.deploy.config/Deploy_FTP.info
 karavi/karavi.deploy.config/Deploy_TestUsers.info
 karavi/karavi.deploy.config/deploy.secrets.json
@@ -173,7 +176,7 @@ karavi/karavi.deploy.config/deploy.secrets.json
 
 ## Verification Checklist
 
-- [ ] All 21 canonical folders & subfolders exist under `karavi/`.
+- [ ] All 23 canonical folders & subfolders exist under `karavi/`.
 - [ ] `karavi/karavi.Rules` exists with exact canonical spelling (also in Core).
 - [ ] Every scaffolded folder, including the workspace root and grouping parents, has a concise guide explaining its purpose and expected file types; existing README bytes/casing are preserved.
 - [ ] `WhatIf` creates no guides or folders; cleanup preserves folder guides, including temporary build/deploy guides.
@@ -194,9 +197,9 @@ karavi/karavi.deploy.config/deploy.secrets.json
 
 ## Project-rule consolidation (mandatory agent procedure)
 
-The Full count is the 21 listed canonical paths, not a recursive directory count:
+The Full count is the 23 listed canonical paths, not a recursive directory count:
 the grouping parents `karavi.assets` and `karavi.OnlineContent` are not extra entries.
-Core contains 10 paths, including `karavi.Rules`. The PowerShell scripts handle
+Core contains 12 paths, including `karavi.Rules`. The PowerShell scripts handle
 folder creation and alias migration; they cannot decide which prose is normative.
 The invoking agent must complete the following content review before reporting success.
 

@@ -1,11 +1,11 @@
 # Section 2 — Delete temporary info (temp folders, caches, logs)
 
-Mechanics behind `/karavi-folder clean`. Loaded only when this section runs.
+Mechanics behind `/karavi-folder clean` and `/karavi-folder shots`. Loaded only when this section runs.
 
 ## Purpose
 
 Runs, builds, deploy checks, and diagnostics litter the repo with temporary
-files. In this structure all temporaries live in the four `karavi.temp.*`
+files. In this structure all temporaries live in the six `karavi.temp.*`
 folders, so cleanup is simple and focused. This section removes them safely
 while **never touching source, config, history, or READMEs**.
 
@@ -21,7 +21,7 @@ while **never touching source, config, history, or READMEs**.
   - All `README.md`, all `.gitkeep`, all committed source.
 - **Git-clean:** the `karavi.temp.*` contents are gitignored and never committed;
   after cleanup `git status` has no temporary/generated files under `karavi/`.
-- **Only the four `karavi.temp.*` folders are deletable** — everything else under
+- **Only the six `karavi.temp.*` folders are deletable** — everything else under
   `karavi/` is preserved.
 - **Travel guard:** resolve every deletion path and refuse anything that
   resolves outside the repo root, or to a preserved path, with exit code 3.
@@ -42,6 +42,13 @@ files matching:
   `http-*.json`, `*-state.json`, `*-smoke-*.json`
 - Old status HTML/JSON reports in `karavi.temp.status/`
 - Old stamp/debug files: `*-2026*.json`, `*-2026*.txt` where clearly transient
+
+## Screenshots & evidence cleanup (default)
+
+`karavi.temp.shots/` and `karavi.temp.evidence/` are emptied by the default
+`clean` and by the dedicated `shots` command: every non-preserved file is
+removed recursively and directories left empty are dropped. A nested `README.md`
+or `.gitkeep` is preserved, so its parent folder stays.
 
 **Preserve inside temp folders:** any tracked/`.gitkeep` sentinel is kept, and a
 real audit record is kept if it should last (check before deleting folders).

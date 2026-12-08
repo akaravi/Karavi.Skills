@@ -4,7 +4,7 @@
   Section 2 of the karavi-folder skill: remove temporary/interim data.
 .DESCRIPTION
   Logs/status-level (default) clears temp junk in karavi.temp.logs\ and
-  karavi.temp.status\.
+  karavi.temp.status\, and empties karavi.temp.shots\ and karavi.temp.evidence\.
   Deep (-Deep) also clears karavi.temp.deploy\, karavi.temp.build\, repo-level
   output, and per-stack caches. Never touches source, config, history, or
   READMEs. Only the karavi.temp.* folders are deletable.
@@ -73,6 +73,27 @@ function Test-Preserved {
     return $false
 }
 
+# Remove every non-preserved file under $Root, then drop directories left empty.
+# A preserved file nested inside a subfolder survives, so the folder stays.
+function Remove-UnprotectedContent {
+    param([string]$Root)
+    if (-not (Test-Path -LiteralPath $Root -PathType Container)) { return }
+    Get-ChildItem -LiteralPath $Root -Recurse -Force -ErrorAction SilentlyContinue |
+        Where-Object { -not $_.PSIsContainer -and -not (Test-Preserved $_.FullName) } |
+        ForEach-Object {
+            if ($WhatIf) { Write-Host "[WhatIf] Remove: $($_.FullName)" }
+            else { Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue; Write-Host "Removed: $($_.FullName)" }
+        }
+    Get-ChildItem -LiteralPath $Root -Recurse -Force -Directory -ErrorAction SilentlyContinue |
+        Sort-Object { $_.FullName.Length } -Descending |
+        ForEach-Object {
+            if (@(Get-ChildItem -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue).Count -eq 0) {
+                if ($WhatIf) { Write-Host "[WhatIf] Remove dir: $($_.FullName)" }
+                else { Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue; Write-Host "Removed dir: $($_.FullName)" }
+            }
+        }
+}
+
 # --- Default: temp junk in karavi.temp.logs\ and karavi.temp.status\ ----------
 $logsDir = Join-Path $k 'karavi.temp.logs'
 $statusDir = Join-Path $k 'karavi.temp.status'
@@ -98,6 +119,11 @@ foreach ($dir in @($logsDir, $statusDir)) {
             }
         }
     }
+}
+
+# --- Default: empty temporary screenshots and evidence folders ---------------
+foreach ($dir in @((Join-Path $k 'karavi.temp.shots'), (Join-Path $k 'karavi.temp.evidence'))) {
+    Remove-UnprotectedContent -Root $dir
 }
 
 # --- Deep: build/deploy temp output, repo-level output, and caches ------------

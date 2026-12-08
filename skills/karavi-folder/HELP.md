@@ -1,19 +1,20 @@
 # karavi-folder
 
 User guide for `karavi-folder`. By default it creates the full `karavi/`
-skeleton (21 folders), finds legacy names and migrates them, and safely removes
+skeleton (23 folders), finds legacy names and migrates them, and safely removes
 temporary `karavi.temp.*` files and caches.
 
 ## 1. What it does
 
 | Section | Operation | Detail |
 |---|---|---|
-| 1 | Initialize, create, and migrate (`init` / `create`) | Full structure (21 folders by default) plus rename and move of legacy folders |
+| 1 | Initialize, create, and migrate (`init` / `create`) | Full structure (23 folders by default) plus rename and move of legacy folders |
 | 2 | Clean temporary data (`clean`) | Remove logs, temporary status reports, temporary build/deploy output, and caches |
+| 3 | Screenshots and evidence (`shots`) | Provide and empty `karavi.temp.shots` and `karavi.temp.evidence` |
 
 ### Invariants
 
-- Default is Full: 21 folders.
+- Default is Full: 23 folders.
 - Migration does not delete data. Existing `karavi/` content is moved into the new names.
 - Source, `karavi.history`, `karavi.deploy.config`, prompts, and documents are never deleted by clean.
 - Only the current repository is touched. Do not import another project's `karavi/` tree.
@@ -32,7 +33,7 @@ README موجود بازنویسی نمی‌شود و پاک‌سازی هم ر�
 هنگام کپی ابزارها در پروژه، فایل `karavi-folder.guides.json` را کنار
 `karavi-folder.init.ps1` قرار دهید؛ متن دوزبانه با رمزگذاری UTF-8 از آن خوانده می‌شود.
 
-## 2. Standard folders (Full — 21)
+## 2. Standard folders (Full — 23)
 
 | # | Path | Use |
 |---|---|---|
@@ -45,18 +46,20 @@ README موجود بازنویسی نمی‌شود و پاک‌سازی هم ر�
 | 7 | `karavi/karavi.temp.status` | Temporary status reports (gitignored); removable |
 | 8 | `karavi/karavi.temp.deploy` | Temporary deploy files (gitignored); removable |
 | 9 | `karavi/karavi.temp.build` | Temporary build output (gitignored); removable |
-| 10 | `karavi/karavi.assets/brand` | Brand assets and logos |
-| 11 | `karavi/karavi.assets/icons` | Icons, SVGs, and favicons |
-| 12 | `karavi/karavi.assets/screenshots` | Screenshots |
-| 13 | `karavi/karavi.assets/templates` | Text and code templates |
-| 14 | `karavi/karavi.mockup` | Mockups and wireframes |
-| 15 | `karavi/karavi.doc` | Technical documentation |
-| 16 | `karavi/karavi.BusinessModel.Doc` | Business-model documents |
-| 17 | `karavi/karavi.Customer.doc` | Customer and persona documents |
-| 18 | `karavi/karavi.OnlineContent/SociaMediaContent` | Social content |
-| 19 | `karavi/karavi.OnlineContent/WordPressContent` | WordPress content |
-| 20 | `karavi/karavi.OnlineContent/LinkedinConetnt` | LinkedIn content |
-| 21 | `karavi/karavi.Rules` | The only canonical, versioned project-rule source |
+| 10 | `karavi/karavi.temp.shots` | Temporary screenshots and photos (gitignored); removable |
+| 11 | `karavi/karavi.temp.evidence` | Temporary evidence collected while working (gitignored); removable |
+| 12 | `karavi/karavi.assets/brand` | Brand assets and logos |
+| 13 | `karavi/karavi.assets/icons` | Icons, SVGs, and favicons |
+| 14 | `karavi/karavi.assets/screenshots` | Screenshots |
+| 15 | `karavi/karavi.assets/templates` | Text and code templates |
+| 16 | `karavi/karavi.mockup` | Mockups and wireframes |
+| 17 | `karavi/karavi.doc` | Technical documentation |
+| 18 | `karavi/karavi.BusinessModel.Doc` | Business-model documents |
+| 19 | `karavi/karavi.Customer.doc` | Customer and persona documents |
+| 20 | `karavi/karavi.OnlineContent/SociaMediaContent` | Social content |
+| 21 | `karavi/karavi.OnlineContent/WordPressContent` | WordPress content |
+| 22 | `karavi/karavi.OnlineContent/LinkedinConetnt` | LinkedIn content |
+| 23 | `karavi/karavi.Rules` | The only canonical, versioned project-rule source |
 
 ### Artifact placement
 
@@ -67,6 +70,7 @@ under the matching `karavi/` path:
 - Plan and prompt → `karavi/karavi.plans.prompt`
 - Rule and policy → `karavi/karavi.Rules`
 - Status and logs → `karavi/karavi.temp.status` and `karavi/karavi.temp.logs`
+- Temporary screenshots and evidence → `karavi/karavi.temp.shots` and `karavi/karavi.temp.evidence`
 - History → `karavi/karavi.history`
 - Scripts and tools → `karavi/karavi.scripts.command` and `karavi/karavi.scripts.tools`
 - Business, customer, online content, assets, and mockups → the matching canonical folder
@@ -88,12 +92,13 @@ mapping is in [references/folders.md](references/folders.md).
 
 | Command | Effect |
 |---|---|
-| `/karavi-folder init` | Full initialization (21 paths) plus migration |
-| `/karavi-folder init --core` | Core initialization (10 paths) plus migration |
+| `/karavi-folder init` | Full initialization (23 paths) plus migration |
+| `/karavi-folder init --core` | Core initialization (12 paths) plus migration |
 | `/karavi-folder create` | Full structure and migration, same as init |
-| `/karavi-folder clean` | Clear `karavi.temp.logs` and `karavi.temp.status` |
-| `/karavi-folder clean --deep` | Clear all four temp folders, caches, and repo-level outputs |
+| `/karavi-folder clean` | Clear `karavi.temp.logs` and `karavi.temp.status`, and empty `karavi.temp.shots` and `karavi.temp.evidence` |
+| `/karavi-folder clean --deep` | Default scope plus `karavi.temp.build` + `karavi.temp.deploy`, caches, and repo-level outputs |
 | `/karavi-folder clean --what-if` | Preview the cleanup and delete nothing |
+| `/karavi-folder shots` | Provide and empty `karavi.temp.shots` and `karavi.temp.evidence` |
 | `/karavi-folder help` | Show this guide |
 
 Standing command for every repository:
@@ -114,6 +119,9 @@ PowerShell from the repository root:
 # Ordinary cleanup
 & "karavi/karavi.scripts.command/karavi-folder.clean.ps1"
 
+# Provision and empty the screenshot and evidence temp folders
+& "karavi/karavi.scripts.command/karavi-folder.shots.ps1"
+
 # Deep cleanup preview
 & "karavi/karavi.scripts.command/karavi-folder.clean.ps1" -Deep -WhatIf
 ```
@@ -124,6 +132,7 @@ PowerShell from the repository root:
 
 Only temporary files in `karavi.temp.logs` and `karavi.temp.status`:
 `*.out.txt`, `*.err.txt`, `_tmp-*`, `_fix-*`, `*.pid`, token or state dumps, and temporary HTML or JSON.
+Also empties `karavi.temp.shots` and `karavi.temp.evidence`.
 
 ### `clean --deep`
 
@@ -147,13 +156,13 @@ Everything above, plus:
 ## 6. FAQ
 
 - Existing `karavi/` folders are not deleted. `init` moves their files into the canonical folders.
-- The default is the full 21-folder structure.
+- The default is the full 23-folder structure.
 - `init` and `create` both build the full structure and migrate. `init` is the main entry for setup and repair.
 - Running `init` again is safe. It does not damage folders that are already canonical.
 
 ## Project-rule location
 
-Every `init` and `create`, including Core with 10 paths, must create
+Every `init` and `create`, including Core with 12 paths, must create
 `karavi/karavi.Rules`. Project rules for agents, coding, architecture, workflow,
 tests, quality, security, resilience, observability, UI, i18n, and contracts
 live only there. Do not create a new rule in a scattered or temporary path.

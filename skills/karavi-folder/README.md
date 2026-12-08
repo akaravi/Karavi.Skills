@@ -3,13 +3,15 @@
 Pipeline / caretaker skill that initializes, migrates, and maintains the standard
 **`karavi/` workspace** in a repository.
 
-It performs two primary operations:
+It performs three primary operations:
 
 1. **Initialize & Create main folders** (`init` / `create`) — Scaffold the canonical
-   `karavi/` tree (**Full by default: 21 folders & subfolders**) and automatically **detect, rename,
+   `karavi/` tree (**Full by default: 23 folders & subfolders**) and automatically **detect, rename,
    and migrate** any existing or legacy folders inside `karavi/` to the new standard.
 2. **Delete temporary info** (`clean`) — Remove temporary logs, status reports, build/deploy
    output, and stack caches while strictly preserving source, history, and configs.
+3. **Screenshots & evidence** (`shots`) — Provide and empty the two temporary folders
+   `karavi.temp.shots` and `karavi.temp.evidence`.
 
 > **This is a pipeline skill, not a reference skill.** Invoke it as
 > `/karavi-folder init` when you want the assistant to initialize or migrate the `karavi/`
@@ -29,7 +31,7 @@ beside `karavi-folder.init.ps1`; the initializer reads this bilingual catalog as
 
 ---
 
-## Canonical Folders (Full Structure by Default — 21 Folders & Subfolders)
+## Canonical Folders (Full Structure by Default — 23 Folders & Subfolders)
 
 | Folder | Purpose |
 |---|---|
@@ -43,6 +45,8 @@ beside `karavi-folder.init.ps1`; the initializer reads this bilingual catalog as
 | `karavi.temp.status` | Temporary status reports (gitignored) |
 | `karavi.temp.deploy` | Temporary release staging output (gitignored) |
 | `karavi.temp.build` | Temporary build output (gitignored) |
+| `karavi.temp.shots` | Temporary screenshots and photos (gitignored) |
+| `karavi.temp.evidence` | Temporary evidence collected while working (gitignored) |
 | `karavi.assets/{brand,icons,screenshots,templates}` | Brand assets, icons, screenshots, and templates |
 | `karavi.mockup` | Mockups and design reference files |
 | `karavi.doc` | Technical, architectural, and operator docs |
@@ -60,7 +64,7 @@ All agents and tools MUST store project artifacts in their matching canonical
 logs, screenshots, mockups, scripts, tooling, deploy configuration, online content,
 and generated output MUST NOT be created at the repository root or in ad-hoc folders
 such as `docs/`, `plans/`, `reports/`, `artifacts/`, `publish/`, `temp/`, or `tmp/`.
-Temporary output uses only the four `karavi/karavi.temp.*` folders.
+Temporary output uses only the six `karavi/karavi.temp.*` folders.
 
 Permitted outside-`karavi/` files are limited to application source, dependency
 manifests/lockfiles, required runtime/build configuration, and root tool integration
@@ -108,12 +112,13 @@ scaffolding, long-term memory, or authorization to deploy or mutate Git.
 
 | Command | What it runs |
 |---|---|
-| `/karavi-folder init` | Full initialization (21 folders/subfolders) + migrate legacy folders (Default) |
-| `/karavi-folder init --core` | Core initialization (10 folders) + migrate legacy folders |
+| `/karavi-folder init` | Full initialization (23 folders/subfolders) + migrate legacy folders (Default) |
+| `/karavi-folder init --core` | Core initialization (12 folders) + migrate legacy folders |
 | `/karavi-folder create` | Full structure creation & migration (Default) |
-| `/karavi-folder clean` | Remove matching temporary junk in temp.logs + temp.status, not every file |
+| `/karavi-folder clean` | Remove matching temporary junk in temp.logs + temp.status, and empty temp.shots + temp.evidence |
 | `/karavi-folder clean --deep` | Also clear temp.deploy + temp.build + stack caches |
 | `/karavi-folder clean --what-if` | Dry-run preview, deletes nothing |
+| `/karavi-folder shots` | Provide and empty temp.shots + temp.evidence |
 
 ---
 
@@ -123,6 +128,7 @@ scaffolding, long-term memory, or authorization to deploy or mutate Git.
 - "Rename and move legacy karavi folders into the new structure" → `init`
 - "Create the main karavi folders" → `init` / `create`
 - "Remove temporary karavi logs and caches" → `clean`
+- "Prepare or clear the temporary screenshots/evidence folders" → `shots`
 - "Initialize standard karavi workspace" → `init`
 - "Migrate legacy karavi folders to new standard" → `init`
 
@@ -138,7 +144,7 @@ directories and repo-level output targets without checking every descendant
 against the preserve list. Inspect all descendants before deletion; if a target
 contains protected content, do not run the helper against that unsafe target.
 
-Cleanup under `karavi/` is limited by policy to the four temporary folders; deep
+Cleanup under `karavi/` is limited by policy to the six temporary folders; deep
 mode additionally considers generated repo-level outputs and stack caches listed
 in [cleanup.md](references/cleanup.md), never all of `node_modules/`. Resolve
 targets inside the current repository and reject preserved or out-of-root paths.
@@ -184,7 +190,7 @@ are not PowerShell argument spelling.
 - [`SKILL.md`](./SKILL.md) — entry point / decision core & AI directives
 - [`references/folders.md`](./references/folders.md) — Section 1 mechanics & migration map
 - [`references/cleanup.md`](./references/cleanup.md) — Section 2 mechanics
-- [`scripts/`](./scripts/) — PowerShell helpers (`karavi-folder.init.ps1`, `karavi-folder.create.ps1`, `karavi-folder.clean.ps1`)
+- [`scripts/`](./scripts/) — PowerShell helpers (`karavi-folder.init.ps1`, `karavi-folder.create.ps1`, `karavi-folder.clean.ps1`, `karavi-folder.shots.ps1`)
 
 ---
 
@@ -194,7 +200,7 @@ Apache-2.0
 
 ## Project rules are canonical and versioned
 
-`init` and `create` always create `karavi/karavi.Rules`, including Core (10 paths).
+`init` and `create` always create `karavi/karavi.Rules`, including Core (12 paths).
 All project rules and every new agent/development rule belong directly there:
 agent, coding, architecture, design, workflow, testing/quality/acceptance,
 security/resilience/observability, UI/UX/i18n/accessibility, contracts and constraints.

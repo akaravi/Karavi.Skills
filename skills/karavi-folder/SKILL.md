@@ -2,13 +2,13 @@
 name: karavi-folder
 description: >
   Use when initializing, creating, migrating, or cleaning the current repository's
-  karavi workspace (/karavi-folder init, create, clean). Full defaults to 21
+  karavi workspace (/karavi-folder init, create, clean, shots). Full defaults to 23
   canonical paths, including karavi/karavi.Rules as the versioned project-rule
   source. Not for general scaffolding or long-term memory.
 license: Apache-2.0
 metadata:
   author: akaravi
-  version: "0.4.0"
+  version: "0.5.0"
   category: workspace-caretaker
   tags: "karavi, folder, init, scaffold, migration, cleanup, logs, cache, workspace, maintenance"
   compatibility: Cross-tool (Cursor, Claude Code, Antigravity, OpenCode, Codex, Cline). Idempotent. Migrates legacy paths safely. Deletes only gitignored/temp paths; never source.
@@ -17,12 +17,13 @@ metadata:
 # karavi-folder
 
 Initialize, migrate, and maintain the standard `karavi/` workspace tree and keep it clean of
-temporary data. This skill runs as a role inside the working agent and does not spawn a subagent. Two primary operations:
+temporary data. This skill runs as a role inside the working agent and does not spawn a subagent. Three primary operations:
 
 | Section | Operation | Detail |
 |---|---|---|
 | 1 | **Initialize & Create main folders** (`init` / `create`) — Full by default + Migrate legacy folders | `references/folders.md` |
 | 2 | **Delete temporary info** (`clean`) — temp folders, caches, logs | `references/cleanup.md` |
+| 3 | **Screenshots & evidence** (`shots`) — provide and empty the two temp folders | `references/cleanup.md` |
 
 ---
 
@@ -30,7 +31,7 @@ temporary data. This skill runs as a role inside the working agent and does not 
 
 When the user requests `/karavi-folder init`, `/karavi-folder create`, or asks to set up/rebuild the `karavi/` workspace:
 
-1. **Default to the FULL structure (21 canonical folders/subfolders):**
+1. **Default to the FULL structure (23 canonical folders/subfolders):**
    Unless the user explicitly specifies `--core`, always scaffold all core and extended folders.
 2. **Detect & Migrate Existing/Legacy Folders:**
    Actively scan `karavi/` for any existing folders or legacy naming/locations (e.g. `doc`, `docs`, `prompts`, `plans`, `history`, `deploy`, `scripts`, `tools`, `logs`, `status`, `build`, `assets`, `mockup`, `business`, `customer`, `social`, `karavi.SociaMediaContent`, `OnlineContent`, etc.).
@@ -66,7 +67,8 @@ When the user requests `/karavi-folder init`, `/karavi-folder create`, or asks t
    after resolving the classification. Never create an ad-hoc `docs`, `plans`,
    `reports`, `artifacts`, `notes`, `temp`, `tmp`, or any other folder outside `karavi/`.
    The only temporary directories are `karavi/karavi.temp.logs`, `karavi/karavi.temp.status`,
-   `karavi/karavi.temp.build`, and `karavi/karavi.temp.deploy`.
+   `karavi/karavi.temp.build`, `karavi/karavi.temp.deploy`, `karavi/karavi.temp.shots`,
+   and `karavi/karavi.temp.evidence`.
 
 The placement contract is mandatory for **all** agents and tools, not only the agent
 running `/karavi-folder`. Read the complete ownership matrix in
@@ -100,12 +102,12 @@ cleanup. Repeating initialization must neither lose files nor duplicate rules.
 
 ## Non-negotiable invariants
 
-- **Default is Full structure:** All 21 canonical folders/subfolders are scaffolded by default.
+- **Default is Full structure:** All 23 canonical folders/subfolders are scaffolded by default.
 - **Safe migration & renaming:** Existing folders and files under `karavi/` are detected, renamed, and migrated into the canonical structure without data loss.
 - **No cross-project import:** Create/clean **inside the current repo only**; never copy `karavi/` from another repository.
 - **Preserve whitelist:** Source code, config without secrets, `karavi.history/history.*.md`, and README files are never deleted.
-- **Deletable:** Only the four `karavi.temp.*` output folders and their contents (logs, status reports, build output, deploy output), temp scripts, process junk, and caches (`bin/`, `obj/`, `.dart_tool/`, `node_modules/.cache`, `.next/`).
-- **Git-clean:** The four `karavi.temp.*` folders and local secrets are gitignored.
+- **Deletable:** Only the six `karavi.temp.*` output folders and their contents (logs, status reports, build output, deploy output, screenshots, evidence), temp scripts, process junk, and caches (`bin/`, `obj/`, `.dart_tool/`, `node_modules/.cache`, `.next/`).
+- **Git-clean:** The six `karavi.temp.*` folders and local secrets are gitignored.
 - **Idempotent:** Running twice yields the same state.
 - **Dry-run available:** Supports `--what-if` for safe previews.
 
@@ -115,7 +117,7 @@ cleanup. Repeating initialization must neither lose files nor duplicate rules.
 
 Scaffolds the canonical `karavi/` skeleton inside the repo root and migrates any existing legacy folders.
 
-### Canonical Folder Structure (Full — Default: 21 Folders & Subfolders)
+### Canonical Folder Structure (Full — Default: 23 Folders & Subfolders)
 
 | Folder | Purpose |
 |---|---|
@@ -129,6 +131,8 @@ Scaffolds the canonical `karavi/` skeleton inside the repo root and migrates any
 | `karavi.temp.status` | Temporary execution/deploy status reports (HTML/JSON) (gitignored) |
 | `karavi.temp.deploy` | Temporary release output staged, ready to deploy (gitignored) |
 | `karavi.temp.build` | Temporary build output (gitignored) |
+| `karavi.temp.shots` | Temporary screenshots and photos captured during work (gitignored) |
+| `karavi.temp.evidence` | Temporary evidence collected while working (gitignored) |
 | `karavi.assets/brand` | Brand assets and logos |
 | `karavi.assets/icons` | Icon assets |
 | `karavi.assets/screenshots` | Screenshot assets |
@@ -146,9 +150,9 @@ Complete per-folder descriptions, legacy migration mapping, and step-by-step rul
 
 ## Section 2 — Delete temporary info
 
-The four `karavi.temp.*` folders hold temporary data. Two levels:
+The six `karavi.temp.*` folders hold temporary data. Two levels:
 
-- **Logs (default)** — clear `karavi.temp.logs/` and `karavi.temp.status/` (zero or old run-stamp junk: `*.out.txt`, `*.err.txt`, `_tmp-*`, `_fix-*`, `*.pid`, token/state dumps, old HTML reports).
+- **Logs (default)** — clear `karavi.temp.logs/` and `karavi.temp.status/` (zero or old run-stamp junk: `*.out.txt`, `*.err.txt`, `_tmp-*`, `_fix-*`, `*.pid`, token/state dumps, old HTML reports), and empty `karavi.temp.shots/` and `karavi.temp.evidence/`.
 - **Deep (`--deep`)** — everything above **plus** `karavi.temp.deploy/`, `karavi.temp.build/`, misplaced root folders (`publish/`, `artifacts/`, `.run-logs/`, `temp/`, `tmp/`), and per-stack caches (`**/bin/`, `**/obj/`, `**/.dart_tool/`, `.next/`, `dist/`, `out/`). Those root folders are not recreated.
 
 The full safe/unsafe matrix is in `references/cleanup.md`.
@@ -165,6 +169,7 @@ Equivalent direct calls (PowerShell, from repo root):
 
     & "karavi/karavi.scripts.command/karavi-folder.init.ps1"
     & "karavi/karavi.scripts.command/karavi-folder.create.ps1"
+    & "karavi/karavi.scripts.command/karavi-folder.shots.ps1"
 
 Re-running is always safe, idempotent, and automatically repairs or migrates legacy structures.
 
@@ -174,12 +179,13 @@ Re-running is always safe, idempotent, and automatically repairs or migrates leg
 
 | Command | What it runs |
 |---|---|
-| `/karavi-folder init` | **Section 1 — Full initialization (21 folders/subfolders) + migrate legacy folders** (Default) |
-| `/karavi-folder init --core` | Section 1 — Core initialization (10 folders) + migrate legacy folders |
+| `/karavi-folder init` | **Section 1 — Full initialization (23 folders/subfolders) + migrate legacy folders** (Default) |
+| `/karavi-folder init --core` | Section 1 — Core initialization (12 folders) + migrate legacy folders |
 | `/karavi-folder create` | Section 1 — Full structure creation & migration (Default) |
 | `/karavi-folder create --core` | Section 1 — Core skeleton only |
-| `/karavi-folder clean` | Section 2 — Clear temp.logs + temp.status |
+| `/karavi-folder clean` | Section 2 — Clear temp.logs + temp.status + empty temp.shots + temp.evidence |
 | `/karavi-folder clean --deep` | Section 2 — Deep cleanup (temp.deploy + temp.build + caches) |
+| `/karavi-folder shots` | Provide and empty `karavi.temp.shots` + `karavi.temp.evidence` |
 | `/karavi-folder clean --what-if` | Dry-run preview (deletes nothing) |
 | `/karavi-folder` (bare) | Ask which section (init/clean), then run it |
 | `/karavi-folder help` | Show the complete user guide (`HELP.md`) |

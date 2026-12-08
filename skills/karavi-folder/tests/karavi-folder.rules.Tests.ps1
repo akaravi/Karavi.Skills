@@ -28,7 +28,7 @@ try {
                 $output = (& (Join-Path $scripts "karavi-folder.$entry.ps1") -RepoRoot $root -Core:$core 6>&1 | Out-String)
                 Assert (Test-Path -LiteralPath "$root/karavi/karavi.Rules" -PathType Container) 'Missing canonical rules'
                 $sentinels = @(Get-ChildItem -LiteralPath "$root/karavi" -Recurse -Force -Filter .gitkeep)
-                Assert ($sentinels.Count -eq $(if ($core) { 10 } else { 21 })) 'Wrong canonical path count'
+                Assert ($sentinels.Count -eq $(if ($core) { 12 } else { 23 })) 'Wrong canonical path count'
                 $folders = @((Get-Item -LiteralPath "$root/karavi")) + @(Get-ChildItem -LiteralPath "$root/karavi" -Directory -Recurse)
                 foreach ($folder in $folders) {
                     $guidePath = Join-Path $folder.FullName 'readme.md'
@@ -145,7 +145,7 @@ try {
         $ignore = [IO.File]::ReadAllText("$root/.gitignore")
         Assert ($ignore.Contains('karavi/karavi.temp.*/*')) 'Gitignore does not exclude temporary-folder contents'
         Assert ($ignore.Contains('!karavi/karavi.temp.*/readme.md')) 'Gitignore does not preserve folder guides'
-        foreach ($folder in @('karavi.temp.logs', 'karavi.temp.status', 'karavi.temp.build', 'karavi.temp.deploy', 'karavi.temp.custom')) {
+        foreach ($folder in @('karavi.temp.logs', 'karavi.temp.status', 'karavi.temp.build', 'karavi.temp.deploy', 'karavi.temp.shots', 'karavi.temp.evidence', 'karavi.temp.custom')) {
             $path = "$root/karavi/$folder/probe.txt"
             Put $path 'temporary'
             & git -C $root check-ignore -q -- $path
@@ -212,12 +212,51 @@ try {
         $before = Snapshot $root
         Put "$root/karavi/karavi.temp.logs/run.out.txt" 'temporary log'
         Put "$root/karavi/karavi.temp.status/run.json" '{}'
+        Put "$root/karavi/karavi.temp.shots/capture.png" 'temporary shot'
+        Put "$root/karavi/karavi.temp.evidence/proof.txt" 'temporary evidence'
         & "$scripts/karavi-folder.clean.ps1" -RepoRoot $root 6>&1 | Out-Null
         Assert ((Snapshot $root) -ceq $before) 'Default cleanup lost a guide or retained temporary output'
         Put "$root/karavi/karavi.temp.build/output.bin" 'temporary build'
         Put "$root/karavi/karavi.temp.deploy/release.zip" 'temporary deploy'
         & "$scripts/karavi-folder.clean.ps1" -RepoRoot $root -Deep 6>&1 | Out-Null
         Assert ((Snapshot $root) -ceq $before) 'Deep cleanup lost a guide or retained temporary output'
+    }
+    Case 'shots provisions the temp folders with guides and empties temporary content' {
+        $root = Join-Path $sandbox 'shots-provision'
+        [IO.Directory]::CreateDirectory($root) | Out-Null
+        $output = (& "$scripts/karavi-folder.shots.ps1" -RepoRoot $root 6>&1 | Out-String)
+        foreach ($folder in @('karavi.temp.shots', 'karavi.temp.evidence')) {
+            $guidePath = "$root/karavi/$folder/readme.md"
+            Assert (Test-Path -LiteralPath $guidePath -PathType Leaf) "shots did not create $folder guide"
+            $text = [IO.File]::ReadAllText($guidePath, [Text.Encoding]::UTF8)
+            Assert ($text -match '(?m)^\u06A9\u0627\u0631\u0628\u0631\u062F: [\u0600-\u06FF]') "shots guide missing Persian purpose: $guidePath"
+            Assert ($text -match '(?m)^Purpose: [A-Za-z]') "shots guide missing English purpose: $guidePath"
+        }
+        Put "$root/karavi/karavi.temp.shots/capture.png" 'temporary shot'
+        Put "$root/karavi/karavi.temp.evidence/proof.txt" 'temporary evidence'
+        & "$scripts/karavi-folder.shots.ps1" -RepoRoot $root 6>&1 | Out-Null
+        Assert (-not (Test-Path -LiteralPath "$root/karavi/karavi.temp.shots/capture.png")) 'shots kept a temporary screenshot'
+        Assert (-not (Test-Path -LiteralPath "$root/karavi/karavi.temp.evidence/proof.txt")) 'shots kept temporary evidence'
+        Assert (Test-Path -LiteralPath "$root/karavi/karavi.temp.evidence/readme.md") 'shots removed the evidence guide'
+        $before = Snapshot $root
+        & "$scripts/karavi-folder.shots.ps1" -RepoRoot $root 6>&1 | Out-Null
+        Assert ((Snapshot $root) -ceq $before) 'shots rerun changed the tree'
+    }
+    Case 'clean and shots preserve nested guides and sentinels' {
+        $root = Join-Path $sandbox 'nested-preserve'
+        [IO.Directory]::CreateDirectory($root) | Out-Null
+        & "$scripts/karavi-folder.init.ps1" -RepoRoot $root 6>&1 | Out-Null
+        Put "$root/karavi/karavi.temp.shots/nested/deep/README.md" 'preserved nested guide'
+        Put "$root/karavi/karavi.temp.shots/nested/capture.png" 'temporary shot'
+        & "$scripts/karavi-folder.clean.ps1" -RepoRoot $root 6>&1 | Out-Null
+        Assert (Test-Path -LiteralPath "$root/karavi/karavi.temp.shots/nested/deep/README.md") 'clean removed a nested guide'
+        Assert (-not (Test-Path -LiteralPath "$root/karavi/karavi.temp.shots/nested/capture.png")) 'clean kept a nested temporary shot'
+        Put "$root/karavi/karavi.temp.evidence/nested/deep/.gitkeep" ''
+        Put "$root/karavi/karavi.temp.evidence/nested/proof.txt" 'temporary evidence'
+        & "$scripts/karavi-folder.shots.ps1" -RepoRoot $root 6>&1 | Out-Null
+        Assert (Test-Path -LiteralPath "$root/karavi/karavi.temp.evidence/nested/deep/.gitkeep") 'shots removed a nested sentinel'
+        Assert (-not (Test-Path -LiteralPath "$root/karavi/karavi.temp.evidence/nested/proof.txt")) 'shots kept nested temporary evidence'
+        Assert (Test-Path -LiteralPath "$root/karavi/karavi.temp.evidence/nested/deep") 'shots dropped a folder holding a sentinel'
     }
 } finally {
     $resolved = [IO.Path]::GetFullPath($sandbox)

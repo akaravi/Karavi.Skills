@@ -6,12 +6,12 @@
   Scaffolds the canonical karavi/ workspace tree in a repo root.
   Scans and migrates existing legacy/variant folder structures inside karavi/
   by renaming and relocating them to the new standard paths without data loss.
-  Default structure is Full (21 standard folders/subfolders).
+  Default structure is Full (23 standard folders/subfolders).
 .PARAMETER RepoRoot
   Target repo root. Default: walk up from this script until a folder containing
   '.git' or 'karavi' is found.
 .PARAMETER Core
-  If specified, only scaffolds the 10 core folders instead of the default Full structure.
+  If specified, only scaffolds the 12 core folders instead of the default Full structure.
 .PARAMETER NoMigrate
   Skip legacy folder migration/renaming.
 .PARAMETER WhatIf
@@ -110,7 +110,9 @@ $coreFolders = @(
     'karavi.temp.logs',
     'karavi.temp.status',
     'karavi.temp.deploy',
-    'karavi.temp.build'
+    'karavi.temp.build',
+    'karavi.temp.shots',
+    'karavi.temp.evidence'
 )
 
 $optionalFolders = @(
@@ -186,6 +188,12 @@ $migrationMap = [ordered]@{
     'build'                      = 'karavi.temp.build'
     'temp.build'                 = 'karavi.temp.build'
     'karavi.build'               = 'karavi.temp.build'
+    'shots'                      = 'karavi.temp.shots'
+    'temp.shots'                 = 'karavi.temp.shots'
+    'karavi.shots'               = 'karavi.temp.shots'
+    'evidence'                   = 'karavi.temp.evidence'
+    'temp.evidence'              = 'karavi.temp.evidence'
+    'karavi.evidence'            = 'karavi.temp.evidence'
     'mockup'                     = 'karavi.mockup'
     'mockups'                    = 'karavi.mockup'
     'karavi.mockups'             = 'karavi.mockup'
@@ -441,6 +449,8 @@ $rootTempNames = @{
     'karavi.temp.status'  = 'karavi.temp.status'
     'karavi.temp.build'   = 'karavi.temp.build'
     'karavi.temp.deploy'  = 'karavi.temp.deploy'
+    'karavi.temp.shots'   = 'karavi.temp.shots'
+    'karavi.temp.evidence' = 'karavi.temp.evidence'
 }
 foreach ($name in $rootTempNames.Keys) {
     $src = Join-Path $repo $name
@@ -512,7 +522,7 @@ if (Test-Path -LiteralPath $gitignorePath) {
 }
 
 Write-Host "karavi-folder filesystem $(if ($WhatIf) { 'preview' } else { 'initialization' }) completed; agent rule-content verification is still required."
-Write-Host "Mode: $(if ($Core) { 'Core (10 folders)' } else { 'Full (21 folders/subfolders - Default)' })"
+Write-Host "Mode: $(if ($Core) { 'Core (12 folders)' } else { 'Full (23 folders/subfolders - Default)' })"
 Write-Host "Migrated/Relocated items: $migratedCount"
 Write-Host "Created folders: $createdCount"
 Write-Host "Collisions: $($collisions.Count)"

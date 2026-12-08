@@ -6,12 +6,12 @@
   Creates the canonical karavi/ workspace folders in a repo root.
   Scans and migrates legacy/variant folder structures inside karavi/ by renaming
   and relocating them to standard names without data loss.
-  Default structure is Full (21 standard folders/subfolders).
+  Default structure is Full (23 standard folders/subfolders).
 .PARAMETER RepoRoot
   Target repo root. Default: walk up from this script until a repo root
   (folder containing '.git' or 'karavi') is found.
 .PARAMETER Core
-  If specified, only scaffolds the 10 core folders instead of the default Full structure.
+  If specified, only scaffolds the 12 core folders instead of the default Full structure.
 .PARAMETER Full
   Explicitly enable Full structure (enabled by default).
 .PARAMETER NoMigrate
