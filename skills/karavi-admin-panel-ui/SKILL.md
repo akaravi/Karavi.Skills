@@ -44,6 +44,7 @@ Read only the reference the current surface needs.
 | prohibited implementation shortcuts and how each one is detected | [references/anti-patterns.md](references/anti-patterns.md) |
 | master-prompt section to reference mapping | [references/coverage-matrix.md](references/coverage-matrix.md) |
 | the authoritative specification text for this standard, bundled in this skill | [references/master-prompt.md](references/master-prompt.md) |
+| a ready-to-run task prompt that narrows the standard to one surface change | [references/prompts/remove-inline-create-edit-form.md](references/prompts/remove-inline-create-edit-form.md) |
 
 ## KAPU citation contract
 

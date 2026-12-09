@@ -86,7 +86,9 @@ karavi-admin-panel-ui/
     ├── quality-evidence.md       matrix, tests, visual regression, performance, DoD
     ├── delivery-roadmap.md       phases, mock API, demo data, deliverables, report
     ├── anti-patterns.md          prohibited shortcuts and their detection
-    └── coverage-matrix.md        prompt sections 00–92 to file mapping
+    ├── coverage-matrix.md        prompt sections 00–92 to file mapping
+    └── prompts/
+        └── remove-inline-create-edit-form.md  task prompt: no inline create/edit beside the list
 ```
 
 ## Verification
