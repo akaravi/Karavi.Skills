@@ -104,6 +104,11 @@ merged in this revision is gone, and the surviving identifier owns that
 invariant. Do not infer that a rule is gone merely because v4 delegates its
 workflow to another skill.
 
+The product-version invariant (`global-version-abcd`) has its implementable
+procedure in [references/version-update.md](references/version-update.md):
+one committed version parameter per project, derived artifacts, and a drop-in
+`update ver` template at [assets/update-ver.template.ps1](assets/update-ver.template.ps1).
+
 Operational overlap is intentionally removed from v4 and replaced by the
 routing contract above. `karavi-council`, `karavi-folder`, `karavi-judge`,
 `karavi-7expert`, and `karavi-prompt` are the executable owners of their

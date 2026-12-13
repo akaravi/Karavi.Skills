@@ -115,13 +115,15 @@ Keep read-only diagnosis separate from mutation; even diagnosis must contain onl
 
 Do not combine unrelated issues or provide a multi-step runbook unless the user explicitly requests a complete copy-paste block or all steps. Even then, destructive actions must be marked and approved separately. This rule does not replace plan-implementation-uninterrupted-until-complete during an active plan session; when rules conflict, safety stops and destructive-operation requirements take priority.
 
-[must] global-version-abcd: Product versions must use `A.B.C.D` and be canonically owned by `versionManifest`; dependency versions, lockfiles, and package versions must not replace the product version, and update ver changes only the product version. Read component semantics from the manifest (default: A=major, B=minor, C=release/day sequence, D=same-day build/patch sequence) and read the canonical timezone from the manifest; use UTC when it is absent.
+[must] global-version-abcd: Product versions must use `A.B.C.D` and be canonically owned by `versionManifest`; the project's own manifest file (`Directory.Build.props`, `package.json`, or `pubspec.yaml`) may be declared as that `versionManifest`. Dependency ranges, lockfile entries, and third-party package versions must never replace the product version, and update ver changes only the product version. Read component semantics from the manifest (default: A=major, B=minor, C=release/day sequence, D=same-day build/patch sequence) and read the canonical timezone from the manifest; use UTC when it is absent.
 
 **Atomic update:** before changing the version, lock the manifest, read the current version and its consumers, compute a valid unique next version, then update the manifest and derived consumers atomically; coordinate concurrent edits with a lock or conflict detection. Increment D on the same day; on a new day increment C and set D=0 unless the manifest explicitly defines another policy; never reset to a duplicate or lower version.
 
 After the update, perform diff, format, read-back, reconciliation of every version consumer (assembly/package/app/API/artifact when present), and proportionate verification. Never bump dependencies without an explicit request. If the manifest, timezone, uniqueness, or consumer mapping is ambiguous, do not guess; report the blocker and evidence.
 
 Dependency updates have a lifecycle separate from product versioning: changing NuGet/npm/Flutter/lockfile or transitive dependencies requires an explicit request and separate inventory, diff, security/vulnerability, license, compatibility, lockfile, test, and rollback checks. Detect and block automatic dependency changes caused by a build or version command; the main agent must review and validate the dependency-audit result.
+
+Implementation: one committed version parameter per project, everything else derived at build time; run `update ver` through the drop-in template and checklist in `references/version-update.md`.
 
 [must] business-model-docs: Before any product, commercial, pricing, or GTM decision, resolve and read the relevant canonical `karavi.BusinessModel.Doc`; an independent technical task reads `karavi.doc`, and marketing content reads `karavi.sociaMediaContent`, only when relevant. An unrelated technical task is exempt from business documents.
 

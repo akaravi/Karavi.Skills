@@ -27,6 +27,9 @@ Stored rule text is English and lives in
 [`references/global-rules-complete.md`](references/global-rules-complete.md).
 Ownership of the 70 active rule IDs is in
 [`references/coverage-matrix.md`](references/coverage-matrix.md).
+The product-version procedure for `global-version-abcd` is in
+[`references/version-update.md`](references/version-update.md), with a drop-in
+template in [`assets/update-ver.template.ps1`](assets/update-ver.template.ps1).
 An identifier removed by an explicit merge is gone, and the surviving identifier owns that invariant.
 
 ## Stage zero

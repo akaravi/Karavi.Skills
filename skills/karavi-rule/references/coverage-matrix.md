@@ -33,7 +33,7 @@ This matrix lists every active rule identifier. Identifiers explicitly merged in
 | ftp-deploy-command-only | karavi-rule | Remote transfer requires a standalone Deploy token. Authorized deploy runs baseline, smoke, and rollback. |
 | git-ntk-ssh-only | karavi-rule | Trigger: any Git repository connection to git.ntk.ir. MUST use SSH scp-style `git@git.ntk.ir:<namespace>/<repository>.git`; HTTP(S) Git repository URLs are prohibited; GitLab HTTPS APIs/Web UI/webhooks are unaffected. Evidence: applicable clone commands and remote/submodule/CI repository URLs; verifyMethod: inspect every applicable URL for the SSH scp-style form and confirm independent Git/Deploy authorization remains unchanged. |
 | git-safety | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
-| global-version-abcd | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
+| global-version-abcd | karavi-rule | Product version is A.B.C.D with one committed manifest per project and everything else derived; read references/version-update.md and record applicable evidence. |
 | i18n-base-locale-fa | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
 | ide-vscode-per-project-editor-chrome-color | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
 | idempotency-action-endpoints | karavi-rule | Read the canonical rule reference when its trigger matches; record applicable evidence. |
