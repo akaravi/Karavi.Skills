@@ -54,6 +54,11 @@ When given a task:
 Do not call a tool before the plan is written.
 ```
 
+The `<plan>` here is ephemeral reasoning. When the task writes or updates a
+persistent Wave plan, that artifact carries the plan tracking contract: every
+Wave, section, and detail row has `id`, `status`, `startedAt`, and
+`lastChangedAt`. An ephemeral plan does not satisfy it.
+
 ### Error handling
 
 Without this the agent hallucinates the result of a failed call:
@@ -202,10 +207,15 @@ follow-up question.
 The observable result that proves the task is done.
 ```
 
-Four rules that decide whether a delegation works:
+Five rules that decide whether a delegation works:
 
 1. **No placeholders.** Every parameter named; no "as appropriate".
 2. **Exclusive write-set.** State which files or subsystem the worker owns.
 3. **Non-goals are stated.** The most common silent failure is a subagent
    doing the adjacent work nobody asked for.
 4. **No inherited conversation.** Anything the worker needs is in the task.
+5. **Plan tracking is part of acceptance.** When the task writes or updates a
+   Wave plan, its `<Change>` requires the four tracking fields on every Wave,
+   section, and detail row and ancestor updates; `<Acceptance>` fails on
+   missing, invalid, or contradictory tracking and requires the next actionable
+   Wave/Part.

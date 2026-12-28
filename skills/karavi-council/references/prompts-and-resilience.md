@@ -2,7 +2,7 @@
 
 ## Seat prompt contract
 
-Every seat prompt includes: `councilId`, `phase`, `taskId`, exact scope, out-of-scope boundary, repository paths, input artifacts, acceptance criteria, verify method, budget, owner, and dependencies. Seat output must cite paths or commands and must not expose secrets or raw logs.
+Every seat prompt includes: `councilId`, `phase`, `taskId`, exact scope, out-of-scope boundary, repository paths, input artifacts, acceptance criteria, verify method, budget, owner, and dependencies. When a seat reads `07-plan.md`, include each Wave and detail row with its `id`, `status`, `startedAt`, and `lastChangedAt`, and require the seat to name any missing or contradictory tracking field. Seat output must cite paths or commands and must not expose secrets or raw logs.
 
 ## Blind framing prompt
 
@@ -45,11 +45,13 @@ path-specific findings. Do not rewrite the spec.”
 “You are a fresh executor with no council history. Using only this Part, its
 required spec excerpts, exact files, and verify method, state whether you can
 execute without guessing. List every missing path, interface, prerequisite,
-command, expected result, or rollback detail. Do not implement.”
+command, expected result, rollback detail, or missing/invalid `status`,
+`startedAt`, or `lastChangedAt`. Name the next executable Wave and Part and
+the statuses that allow it. Do not implement.”
 
 ## Fresh-context executor simulation
 
-Give a new executor only the brief, spec, plan Part, relevant rules, and required files. Ask whether it can execute and verify without the transcript. Any gap becomes a plan defect or a bounded assumption, not a vague question.
+Give a new executor only the brief, spec, plan Part, relevant rules, and required files. Ask whether it can execute and verify without the transcript and whether it can select the next actionable Wave/Part from the plan tracking metadata alone. Any gap, guess, or contradictory or missing tracking field becomes a plan defect or a bounded assumption, not a vague question.
 
 ## Resilience policy
 

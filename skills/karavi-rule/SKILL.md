@@ -73,19 +73,19 @@ push, Deploy, FTP, production changes, secret access, or scope expansion.
 | Situation | Required skill | Required behavior |
 |---|---|---|
 | workspace tree, `karavi/` migration, cleanup, or temporary-file removal | `karavi-folder` | when its `SKILL.md` is readable, load and follow its safety and path-boundary rules |
-| a changing command, before judge and again on the result | `karavi-7expert` | when its `SKILL.md` is readable, relevant domains complete the instruction, then show one result table |
-| plan writing for consequential, multi-part, or unclear work | `karavi-council` | when its `SKILL.md` is readable, run its seats as subagents and cycle until readiness; a recorded gap returns to council and does not start implementation |
-| pre-implementation gate and evidence acceptance of the result | `karavi-judge` | when its `SKILL.md` is readable, use it for evidence acceptance; the pre-implementation verdict stays `approve`, `reject`, or `revise-and-approve` |
-| an incoming instruction, before the work flow | `karavi-prompt` | when its `SKILL.md` is readable, correct it, show the corrected text and the guard verdict, then enter the flow with that text; a guard block stops the flow |
+| a changing command, including executing or updating a Wave plan, before judge and again on the result | `karavi-7expert` | when its `SKILL.md` is readable, relevant domains complete the instruction (including plan tracking requirements for a Wave plan), then show one result table |
+| plan writing for consequential, multi-part, or unclear work, including `07-plan.md` tracking metadata and readiness | `karavi-council` | when its `SKILL.md` is readable, run its seats as subagents and cycle until readiness with valid tracking metadata; a recorded gap returns to council and does not start implementation |
+| pre-implementation gate and evidence acceptance of the result, including plan tracking validation | `karavi-judge` | when its `SKILL.md` is readable, use it for evidence acceptance; the pre-implementation verdict stays `approve`, `reject`, or `revise-and-approve` |
+| an incoming instruction, before the work flow, including a prompt that creates, updates, reviews, or executes a Wave plan | `karavi-prompt` | when its `SKILL.md` is readable, correct it, bind the plan tracking contract for a plan prompt, show the corrected text and the guard verdict, then enter the flow with that text; a guard block stops the flow |
 | an admin UI surface: tokens, components, page anatomy, responsive, RTL/LTR, search, forms, tables, trees, states, accessibility, permission-aware screens | `karavi-admin-panel-ui` | when its `SKILL.md` is readable, load only the reference for that surface, cite the KAPU IDs with classification and traceability status, and never emit an acceptance verdict |
 
 Use the minimum relevant skill set. The system order is:
 
 1. Stage zero runs first when `karavi-prompt` is readable, except for a greeting, an approval, a rejection, a deletion decision, or selection of one result-table suggestion. A guard block stops the flow.
 2. A question, greeting, or read-only request is answered directly.
-3. Consequential, multi-part, or unclear work enters `karavi-council` when that `SKILL.md` is readable. Its seats are subagents. Readiness loops until the handoff. Implementation does not start inside that cycle.
-4. A changing command, including implementation after a ready handoff, is completed by `karavi-7expert` inside the working agent, then the pre-implementation verdict is `approve`, `reject`, or `revise-and-approve`.
-5. After the result, `karavi-7expert` shows one table. `karavi-judge` then accepts the evidence with `accept`, `block`, or `fail` and does not replace the three pre-implementation verdicts.
+3. Consequential, multi-part, or unclear work enters `karavi-council` when that `SKILL.md` is readable. Its seats are subagents. Readiness loops until the handoff and requires valid `07-plan.md` tracking metadata. Implementation does not start inside that cycle.
+4. A changing command, including implementation after a ready handoff or a Wave plan update/execution, is completed by `karavi-7expert` inside the working agent, then the pre-implementation verdict is `approve`, `reject`, or `revise-and-approve`.
+5. After the result, `karavi-7expert` shows one table. `karavi-judge` then accepts the evidence with `accept`, `block`, or `fail` (validating plan tracking metadata when the scope includes `07-plan.md`) and does not replace the three pre-implementation verdicts.
 6. `karavi-folder`, `karavi-asterisk-voip`, `karavi-admin-panel-ui`, and either deploy skill run only when their own trigger matches, as roles inside the working agent. `karavi-admin-panel-ui` is the KAPU procedure owner for an in-scope admin surface: seats 2 and 3 of `karavi-7expert` apply it, `karavi-prompt` carries its constraints and acceptance into an armed UI prompt, and it supplies evidence to `karavi-judge` without voting.
 
 The Coordinator/Agent Main remains responsible for scope, synthesis, execution,

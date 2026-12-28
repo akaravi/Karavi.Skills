@@ -12,11 +12,11 @@ Do not put that form of address in code, logs, metadata, or artifacts.
 `karavi-folder`, and `karavi-judge` are mandatory. When a skill's `SKILL.md`
 is readable, the matching rule follows that skill and does not restate its procedure:
 
-- `karavi-council` for plans, architecture, options, ADRs, and readiness, with its seats as subagents;
+- `karavi-council` for plans, architecture, options, ADRs, and readiness, with its seats as subagents and `07-plan.md` tracking metadata;
 - `karavi-folder` for workspace structure, migration, and cleanup;
-- `karavi-judge` for evidence acceptance; the pre-implementation verdict stays `approve`, `reject`, or `revise-and-approve`;
-- `karavi-7expert` for completing a changing command and the result table;
-- `karavi-prompt` as stage zero for an incoming instruction;
+- `karavi-judge` for evidence acceptance, including plan tracking validation; the pre-implementation verdict stays `approve`, `reject`, or `revise-and-approve`;
+- `karavi-7expert` for completing a changing command (including plan tracking requirements for Wave plans) and the result table;
+- `karavi-prompt` as stage zero for an incoming instruction, binding plan tracking for Wave plan prompts;
 - `karavi-admin-panel-ui` for an in-scope administration UI surface: the KAPU catalog, design tokens and themes, component and page standards, responsive and RTL/LTR behavior, states, schema-driven UI, permission-aware and multi-tenant screens, accessibility, and traceability. It is a reference role, supplies evidence, and never emits the acceptance verdict.
 
 Cross-cutting rules such as scope, secrets, Git, Deploy/FTP, encoding, security,
@@ -47,7 +47,8 @@ Commit, push, and Deploy keep their own authorization.
 
 Stage zero runs first. A question or read-only request ends at the direct
 answer. A written plan uses Council subagents and ends at the readiness
-handoff. A changing command is an in-agent 7Expert completion, then
+handoff with valid `07-plan.md` tracking metadata. A changing command,
+including executing or updating a Wave plan, is an in-agent 7Expert completion, then
 `approve`, `reject`, or `revise-and-approve`, then implementation. After the
 result, one 7Expert table is shown and `karavi-judge` returns `accept`,
 `block`, or `fail`. Folder, telephony, and deploy skills are not steps on
@@ -65,8 +66,8 @@ A small, reversible change with a known verification path skips this cycle.
 Consequential, multi-part, or unclear work enters it. When `karavi-council`
 has a readable `SKILL.md`, that skill runs the cycle and this rule does not
 copy its phases. A readiness gap returns to council and does not start
-implementation. A ready result ends at the handoff. Implementation is a new
-changing command. If the skill is missing or unreadable, write only the
+implementation. A ready result ends at the handoff with valid `07-plan.md`
+tracking metadata. Implementation or Wave execution is a new changing command. If the skill is missing or unreadable, write only the
 minimum plan the request already requires. The not-ready return is on the same
 system chart.
 

@@ -43,6 +43,9 @@ Do not: {explicit non-goals}
 - {hard boundary: what may never be done, and what is permitted instead}
 - {for an admin UI run: the KAPU IDs in scope, semantic tokens only, RTL and
   LTR, the supported viewport bands, WCAG 2.2 AA}
+- {for a plan authoring, review, or execution run: every Wave, section, and
+  detail row carries `id`, `status`, `startedAt`, and `lastChangedAt` under the
+  plan tracking contract; see template 10}
 </constraints>
 
 <inputs>
@@ -284,4 +287,68 @@ Step 3: for each claim, name its source. If confidence is below 3, prefix the
 > ```
 >
 > **MODE NOTE** — {mode note}
+```
+
+---
+
+## 10. Plan authoring or plan execution
+
+Use this template when the target creates, updates, reviews, or executes a
+Wave plan (`07-plan.md` or any plan a later agent must act on). The contract is
+owned by `karavi-council/references/artifacts.md#plan-tracking-contract`; keep
+the binding fields in the prompt so the target can comply without loading it.
+
+```text
+<mission>
+{create | update | review | execute} the Wave plan at {path} so {observable outcome}.
+</mission>
+
+<context>
+Repository: {repo}
+Plan file: {path}
+Tracking contract: karavi-council/references/artifacts.md#plan-tracking-contract
+{current state — for execution: the plan's current Wave/Part status}
+</context>
+
+<constraints>
+- Every Wave, every section inside a Wave or Part, and every detail row carries
+  four fields: `id`, `status`, `startedAt`, `lastChangedAt`.
+- `status` is exactly one of `not-started`, `in-progress`, `blocked`, `done`,
+  `skipped`, `failed`.
+- `startedAt` is the UTC ISO-8601 (`YYYY-MM-DDTHH:MM:SSZ`) time of the actual
+  first entry into `in-progress`; use `—` only while no work has started
+  (`not-started`, pre-start `blocked`, pre-start `skipped`); a started `blocked`
+  or `skipped` node keeps its original timestamp; set it once and never clear,
+  backdate, or future-date it. `lastChangedAt` is the UTC ISO-8601 time of the
+  last change and is never blank.
+- {creating: initialize every node `not-started`, `startedAt: —`, one shared
+  creation UTC `lastChangedAt` | updating: change touched nodes and every
+  ancestor's `status`/`lastChangedAt`; set an ancestor's `startedAt` only while
+  it is `—`; derive container `status` from children}
+- Prose outside tracked rows is narrative only; an instruction to a later
+  agent must be a tracked row.
+- {read-only: do not edit the plan.}
+</constraints>
+
+<output_format>
+{the plan file | a findings list with exact node IDs}; for review or execution,
+name the next actionable Wave/Part and the evidence that decides it.
+</output_format>
+
+<acceptance>
+- Every Wave, section, and detail row carries valid `id`, `status`, `startedAt`,
+  and `lastChangedAt`; no node contradicts its children or its own dates.
+- A fresh-context reader can name the next actionable Wave/Part from the
+  plan's tracking metadata alone.
+- {task-specific checkable statement}
+</acceptance>
+
+<verify>
+{command or fresh-context simulation that validates tracking fields and selects
+the next actionable Wave/Part}
+</verify>
+
+You are done when {observable condition}. Do not ask follow-up questions.
+If a tracking field is missing, invalid, or contradictory, report the exact
+node IDs and stop.
 ```

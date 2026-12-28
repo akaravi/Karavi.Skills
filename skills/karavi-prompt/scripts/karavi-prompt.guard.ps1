@@ -161,6 +161,30 @@ if (-not $hasTermination) {
     Add-KaraviPromptFinding -Findings $findings -Id 'CONTRACT' -Severity 'warn' `
         -Message 'No termination rule found. The target has no observable stop condition.' -Evidence 'CONTRACT.termination'
 }
+$faPlan = '(?:\u067E\u0644\u0646|\u0646\u0642\u0634\u0647[\s\u200C-]*\u0631\u0627\u0647|\u0628\u0631\u0646\u0627\u0645\u0647\s+(?:\u0627\u062C\u0631\u0627\u06CC\u06CC|\u067E\u06CC\u0627\u062F\u0647[\s\u200C-]*\u0633\u0627\u0632\u06CC|\u0645\u0648\u062C|\u0648\u06CC\u0648))'
+$faPlanAction = '(?:\u0622\u067E\u062F\u06CC\u062A|\u0627\u067E\u062F\u06CC\u062A|\u0627\u0635\u0644\u0627\u062D|\u0628\u0647[\s\u200C-]*\u0631\u0648\u0632(?:\u0631\u0633\u0627\u0646\u06CC)?|\u0628\u0631\u0648\u0632(?:\u0631\u0633\u0627\u0646\u06CC)?|\u0627\u06CC\u062C\u0627\u062F|\u0646\u0648\u0634\u062A\u0646|\u0628\u0646\u0648\u06CC\u0633|\u0628\u0633\u0627\u0632|\u0628\u0627\u0632\u0646\u0648\u06CC\u0633\u06CC|\u0648\u06CC\u0631\u0627\u06CC\u0634|\u062A\u06A9\u0645\u06CC\u0644|\u0627\u062C\u0631\u0627|\u0628\u0627\u0632\u0628\u06CC\u0646\u06CC|\u0628\u0631\u0631\u0633\u06CC|\u0630\u062E\u06CC\u0631\u0647|\u062B\u0628\u062A|\u067E\u06CC\u06AF\u06CC\u0631\u06CC|\u0627\u062F\u0627\u0645\u0647|\u062F\u0646\u0628\u0627\u0644)'
+$planPromptPattern = '07-plan\.md|karavi\.plans\.prompt|plan tracking|wave plan|implementation plan|plan file|' +
+    '\bwaves?\b[\s\S]{0,120}\bplan\b|\bplan\b[\s\S]{0,120}\bwaves?\b|' +
+    '\b(?:update|write|create|author|draft|revise|edit|execute|implement|follow|resume|continue|maintain|rewrite|modify|review|validate)\s+(?:the\s+|this\s+|that\s+|a\s+|an\s+|my\s+|our\s+|existing\s+){0,2}plans?\b|' +
+    '\b(?:execute|implement|run|start|continue|resume|finish|complete|update|mark|track|advance|status)\b[\s\S]{0,60}\bwaves?\b|' +
+    '\bwaves?\b[\s\S]{0,60}(?:' + $faPlanAction + '|status|plan)\b|' +
+    $faPlanAction + '[\s\S]{0,60}' + $faPlan + '|' + $faPlan + '[\s\S]{0,60}' + $faPlanAction + '|' +
+    '(?:\u0645\u0648\u062C|\u0648\u06CC\u0648\s*\d)[\s\S]{0,60}(?:\u0648\u0636\u0639\u06CC\u062A|status|\u067E\u0644\u0646|\u0628\u0631\u0646\u0627\u0645\u0647|' + $faPlanAction + ')'
+$isPlanPrompt = $armedSafe -match ('(?i)' + $planPromptPattern)
+if ($isPlanPrompt) {
+    $hasPlanFields = ($armedSafe -match '(?i)\bid\b') -and
+        ($armedSafe -match '(?i)\bstartedAt\b') -and
+        ($armedSafe -match '(?i)\blastChangedAt\b') -and
+        ($armedSafe -match '(?i)\bstatus\b')
+    $hasPlanVocabulary = ($armedSafe -match '(?i)not-started') -and
+        ($armedSafe -match '(?i)in-progress')
+    if (-not ($hasPlanFields -and $hasPlanVocabulary)) {
+        $counts.contract++
+        Add-KaraviPromptFinding -Findings $findings -Id 'CONTRACT' -Severity 'warn' `
+            -Message 'Plan prompt lacks the plan tracking binding: every Wave, section, and detail row needs id, status, startedAt, and lastChangedAt with the fixed status vocabulary. Later agents cannot decide the next action from the plan.' `
+            -Evidence 'CONTRACT.planTracking'
+    }
+}
 
 # --- 6. PLACEHOLDER ---------------------------------------------------------
 if (-not $AllowPlaceholders) {

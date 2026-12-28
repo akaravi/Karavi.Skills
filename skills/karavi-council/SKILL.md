@@ -1,6 +1,6 @@
 ---
 name: karavi-council
-description: Use when a project or major subsystem needs structured multi-agent planning, autonomous technical decisions, red-team analysis, failure-mode review, ADRs, a written specification, and an implementation-ready plan before coding.
+description: Use when a project or major subsystem needs structured multi-agent planning, autonomous technical decisions, red-team analysis, failure-mode review, ADRs, a written specification, and an implementation-ready 07-plan.md with tracked Waves, sections, and detail rows (id, status, startedAt, lastChangedAt) plus readiness validation before coding.
 ---
 
 # Karavi Council
@@ -120,6 +120,14 @@ canonical files are `_state.md`, `00-brief.md`, `01-context.md`,
 `02-assumptions.md`, `03-approaches.md`, `04-risks.md`, `05-decisions.md`,
 `06-spec.md`, `07-plan.md`, and `08-readiness.md`.
 
+Plan tracking invariant: `07-plan.md` is the coordination surface for every
+later agent. Every Wave, every section of a Wave or Part, and every detail row
+in a section carries `id`, `status` (the fixed vocabulary in the plan
+tracking contract), `startedAt`, and `lastChangedAt` in UTC ISO-8601. No
+untracked detail is an instruction to a later agent. The definition, update
+protocol, container derivation, and readiness validation live in the
+[plan tracking contract](references/artifacts.md#plan-tracking-contract).
+
 ## Eight-phase loop
 
 Run every phase. Do not load [phases.md](references/phases.md) until this cycle
@@ -134,7 +142,7 @@ than the Chair are subagents. Stop at the readiness handoff.
 ## References
 
 - [phases.md](references/phases.md) - eight phases, retries, and red flags; load only inside a plan cycle
-- [artifacts.md](references/artifacts.md) - artifact templates and Part contract
+- [artifacts.md](references/artifacts.md) - artifact templates, plan tracking contract, and Part contract
 - [prompts-and-resilience.md](references/prompts-and-resilience.md) - seat prompts and recovery
 - [cli-invocation.md](references/cli-invocation.md) - safe read-only CLI/session patterns
 - [host-adapters.md](references/host-adapters.md) - Chair capabilities and harness differences

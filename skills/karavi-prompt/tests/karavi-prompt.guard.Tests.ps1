@@ -159,6 +159,121 @@ Summarize it. <output_format>text</output_format><acceptance>done</acceptance>Yo
         } finally { Remove-Item -LiteralPath $s.Dir -Recurse -Force -ErrorAction SilentlyContinue }
     }
 
+    It 'warns when a plan prompt omits the plan tracking binding' {
+        $s = New-Spec -Armed '<mission>Update the Wave plan at 07-plan.md.</mission>
+<output_format>Return the updated plan.</output_format>
+<acceptance>The Wave is complete; verify by reading the file.</acceptance>
+You are done. Do not ask follow-up questions.'
+        try {
+            $r = Invoke-Guard -Path $s.Path
+            $r.Exit | Should Be 2
+            $r.Result.verdict | Should Be 'warn'
+            @($r.Result.findings | Where-Object { $_.evidence -eq 'CONTRACT.planTracking' }).Count | Should Be 1
+        } finally { Remove-Item -LiteralPath $s.Dir -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+
+    It 'warns on generic plan wording without the binding' {
+        foreach ($mission in @('Update this plan for the release.', 'Write a plan for the release.')) {
+            $s = New-Spec -Armed ("<mission>$mission</mission>
+<output_format>Return the updated plan.</output_format>
+<acceptance>The plan is updated; verify by reading it.</acceptance>
+You are done. Do not ask follow-up questions.")
+            try {
+                $r = Invoke-Guard -Path $s.Path
+                $r.Exit | Should Be 2
+                $r.Result.verdict | Should Be 'warn'
+                @($r.Result.findings | Where-Object { $_.evidence -eq 'CONTRACT.planTracking' }).Count | Should Be 1
+            } finally { Remove-Item -LiteralPath $s.Dir -Recurse -Force -ErrorAction SilentlyContinue }
+        }
+    }
+
+    It 'warns when a Wave execution prompt omits the plan tracking binding' {
+        $s = New-Spec -Armed '<mission>Execute Wave 1 and mark its status done.</mission>
+<output_format>Return the updated plan.</output_format>
+<acceptance>The Wave is complete; verify by reading the file.</acceptance>
+You are done. Do not ask follow-up questions.'
+        try {
+            $r = Invoke-Guard -Path $s.Path
+            $r.Exit | Should Be 2
+            $r.Result.verdict | Should Be 'warn'
+            @($r.Result.findings | Where-Object { $_.evidence -eq 'CONTRACT.planTracking' }).Count | Should Be 1
+        } finally { Remove-Item -LiteralPath $s.Dir -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+
+    It 'warns on a mixed Persian and English Wave execution prompt without the binding' {
+        $faWave = 'Wave 2 ' + [regex]::Unescape('\u0631\u0627 \u0627\u062C\u0631\u0627 \u06A9\u0646.')
+        $s = New-Spec -Armed ("<mission>$faWave</mission>
+<output_format>Return the updated plan.</output_format>
+<acceptance>The Wave is complete; verify by reading the file.</acceptance>
+You are done. Do not ask follow-up questions.")
+        try {
+            $r = Invoke-Guard -Path $s.Path
+            $r.Exit | Should Be 2
+            $r.Result.verdict | Should Be 'warn'
+            @($r.Result.findings | Where-Object { $_.evidence -eq 'CONTRACT.planTracking' }).Count | Should Be 1
+        } finally { Remove-Item -LiteralPath $s.Dir -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+
+    It 'warns on a Persian plan prompt without the tracking binding' {
+        $faPlan = [regex]::Unescape('\u0627\u06CC\u0646 \u067E\u0644\u0646 \u0631\u0627 \u0628\u0647\u200C\u0631\u0648\u0632\u0631\u0633\u0627\u0646\u06CC \u06A9\u0646.')
+        $s = New-Spec -Armed ("<mission>$faPlan</mission>
+<output_format>Return the updated plan.</output_format>
+<acceptance>The plan is updated; verify by reading it.</acceptance>
+You are done. Do not ask follow-up questions.")
+        try {
+            $r = Invoke-Guard -Path $s.Path
+            $r.Exit | Should Be 2
+            $r.Result.verdict | Should Be 'warn'
+            @($r.Result.findings | Where-Object { $_.evidence -eq 'CONTRACT.planTracking' }).Count | Should Be 1
+        } finally { Remove-Item -LiteralPath $s.Dir -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+
+    It 'passes a Persian prompt about running the application' {
+        $faRun = [regex]::Unescape('\u0628\u0631\u0646\u0627\u0645\u0647 \u0631\u0627 \u0627\u062C\u0631\u0627 \u06A9\u0646.')
+        $s = New-Spec -Armed ("<mission>$faRun</mission>
+<output_format>Return the diff.</output_format>
+<acceptance>The application runs; verify by launching it.</acceptance>
+You are done. Do not ask follow-up questions.")
+        try {
+            $r = Invoke-Guard -Path $s.Path
+            $r.Exit | Should Be 0
+            $r.Result.verdict | Should Be 'pass'
+            @($r.Result.findings | Where-Object { $_.evidence -eq 'CONTRACT.planTracking' }).Count | Should Be 0
+        } finally { Remove-Item -LiteralPath $s.Dir -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+
+    It 'passes an ordinary prompt that only mentions ephemeral planning' {
+        $s = New-Spec -Armed '<mission>Fix the broken test.</mission>
+<output_format>Return the diff.</output_format>
+<acceptance>The test passes; verify by running the test.</acceptance>
+Plan your approach before editing. You are done when the test passes. Do not ask follow-up questions.'
+        try {
+            $r = Invoke-Guard -Path $s.Path
+            $r.Exit | Should Be 0
+            $r.Result.verdict | Should Be 'pass'
+            @($r.Result.findings | Where-Object { $_.evidence -eq 'CONTRACT.planTracking' }).Count | Should Be 0
+        } finally { Remove-Item -LiteralPath $s.Dir -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+
+    It 'passes a plan prompt that carries the tracking binding' {
+        $s = New-Spec -Armed '<mission>Update the Wave plan at 07-plan.md.</mission>
+<constraints>
+- Every Wave, section, and detail row carries id, status, startedAt, and lastChangedAt.
+- status is one of not-started, in-progress, blocked, done, skipped, failed.
+- startedAt is UTC ISO-8601 of first entry into in-progress, or the dash before work starts; set once.
+- lastChangedAt is UTC ISO-8601 of the last change and never blank.
+</constraints>
+<output_format>Return the updated plan; name the next actionable Wave/Part.</output_format>
+<acceptance>Every Wave, section, and detail row has valid id, status, startedAt, and lastChangedAt.</acceptance>
+You are done when the plan is updated. Do not ask follow-up questions.'
+        try {
+            $r = Invoke-Guard -Path $s.Path
+            $r.Exit | Should Be 0
+            $r.Result.verdict | Should Be 'pass'
+            @($r.Result.findings | Where-Object { $_.evidence -eq 'CONTRACT.planTracking' }).Count | Should Be 0
+        } finally { Remove-Item -LiteralPath $s.Dir -Recurse -Force -ErrorAction SilentlyContinue }
+    }
+
     It 'reports a missing spec as an input error' {
         & $guard -Spec (Join-Path ([IO.Path]::GetTempPath()) 'kp-does-not-exist.json') 2>$null | Out-Null
         $LASTEXITCODE | Should Be 3

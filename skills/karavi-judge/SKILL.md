@@ -1,6 +1,6 @@
 ---
 name: karavi-judge
-description: Use when an implementation, plan, or integrated result needs an independent 7Expert relevance review, evidence-based acceptance verdict, failure-scenario check, or completion-gate decision.
+description: Use when an implementation, plan, or integrated result needs an independent 7Expert relevance review, evidence-based acceptance verdict, failure-scenario check, or completion-gate decision, including validation of plan tracking metadata (id, status, startedAt, lastChangedAt) on 07-plan.md Waves, sections, and detail rows.
 ---
 
 # Karavi Judge
@@ -79,6 +79,11 @@ is a decision-required finding, not an automatic project stop.
 ## Procedure on demand
 
 Do not load the procedure until evidence acceptance starts. Pre-implementation uses only `approve`, `reject`, or `revise-and-approve`. After the result, read the 7expert table and return `accept`, `block`, or `fail`.
+
+When the reviewed scope includes a plan or a Wave plan update (`07-plan.md`),
+load [evidence-contract.md](references/evidence-contract.md) and apply its
+Plan artifact evidence check; missing, invalid, backdated, future-dated, or
+contradictory tracking is a finding.
 
 Load one reference for the current check:
 

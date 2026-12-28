@@ -15,7 +15,8 @@ an ADR, and a readiness check, then stops at readiness.
 - Red team, pre-mortem, and residual risk
 - Binding architecture decisions and an ADR with evidence and an invalidation condition
 - Specification covering contract, failure path, i18n, theme, and acceptance
-- Multi-part plan with dependency, owner, file, command, test, and micro-step
+- Wave-ordered multi-part plan with dependency, owner, file, command, test, and micro-step
+- Plan tracking on every Wave, section, and detail row: `id`, `status`, `startedAt`, and `lastChangedAt` (UTC ISO-8601) so later agents can select the next action and detect stale or blocked work
 - Fresh-context executor simulation for high-risk parts
 - Readiness gate and handoff of the plan without running the implementation
 
@@ -54,7 +55,11 @@ karavi/karavi.plans.prompt/<YYYY-MM-DD>-<slug>/
 ```
 
 Each Part needs scope, prerequisite, dependency, owner, exact files, action,
-expected result, verify method, rollback, and completion criteria.
+expected result, verify method, rollback, and completion criteria. Parts are
+grouped into ordered Waves. Every Wave, every section, and every detail row
+carries `id`, a status from `not-started|in-progress|blocked|done|skipped|failed`,
+`startedAt`, and `lastChangedAt`; see the plan tracking contract in
+[references/artifacts.md](references/artifacts.md#plan-tracking-contract).
 
 ## Decisions and Block
 
@@ -76,8 +81,10 @@ off the plan and the real blockers. Code execution is a separate step.
 Run all eight stages, 0 through 7. `quick|standard|critical` changes the depth,
 not which gates exist. Match the artifacts to [the readiness checklist](references/quality-gates.md):
 every requirement reaches the specification and a Part, dependencies are
-acyclic, decisions and dissent are recorded, and a fresh simulation of a
-high-risk Part has no unresolved guess. That evidence shows the plan is ready.
+acyclic, decisions and dissent are recorded, every Wave and detail carries
+valid status and dates, and a fresh simulation of a high-risk Part has no
+unresolved guess and can identify the next actionable Wave/Part. That evidence
+shows the plan is ready.
 It is not a claim that implementation tests passed.
 
 On resume, read `_state.md` and the transcripts first. Session memory does not

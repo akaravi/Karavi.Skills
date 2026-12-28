@@ -1,6 +1,6 @@
 ---
 name: karavi-7expert
-description: Use when a changing command must be completed by the relevant expert domains before judge, or when the result needs one seven-domain review table with approve or suggest. Skip questions, greetings, and read-only requests.
+description: Use when a changing command, including executing or updating a Wave plan, must be completed by the relevant expert domains before judge, or when the result needs one seven-domain review table with approve or suggest. Skip questions, greetings, and read-only requests.
 ---
 
 # Karavi 7Expert
@@ -46,6 +46,19 @@ directions the instruction omitted, and the result table cites that evidence.
 That skill owns the KAPU detail; this skill does not restate it, and a UI
 completion never invents a KAPU ID. When `karavi-admin-panel-ui` is unreadable, record
 seat 2 and seat 3 as `degraded` for that surface instead of fabricating it.
+
+## Plan-tracked changes
+
+When the command creates, updates, or executes a Wave plan
+(`07-plan.md`), relevant domains require the completed instruction to preserve
+the plan tracking contract owned by
+`karavi-council/references/artifacts.md#plan-tracking-contract`: every Wave,
+section, and detail row carries `id`, `status`, `startedAt`, and
+`lastChangedAt`, `07-plan.md` is updated as work starts, changes, or finishes,
+touched nodes and ancestor containers stay consistent, and the next actionable
+Wave/Part can be selected from tracking metadata alone. A missing or
+contradictory tracking requirement is an in-scope instruction gap to complete
+before judge, not an optional suggestion.
 
 ## Before judge
 

@@ -68,6 +68,10 @@ empty inputs each have a defined response.
 **Output** — format explicit; an example where the format is non-trivial;
 format compatible with the content; length guidance with a number.
 
+**Plan prompts** — template 10's tracking binding is present in `<constraints>`,
+`<output_format>`, and `<acceptance>`; acceptance fails on missing, invalid, or
+contradictory tracking and names the next actionable Wave/Part.
+
 **Maintainability** — no hardcoded dates, versions, or URLs; dynamic values
 parameterized; modular sections; editable by someone who is not its author.
 

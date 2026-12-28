@@ -158,6 +158,13 @@ You are done when {observable condition}. Do not ask follow-up questions.
 If the task cannot be completed, output {failure shape} with the reason.
 ```
 
+**Plan tracking** — when the target creates or updates a Wave plan, bind the
+tracking fields from template 10 ([templates.md](templates.md)): `id`, `status`,
+`startedAt`, and `lastChangedAt` on every Wave, section, and detail row, with
+the fixed status vocabulary, immutable one-time `startedAt`, and derived
+container status. Acceptance fails on missing, invalid, or contradictory
+tracking.
+
 ---
 
 ## Constraint mistakes

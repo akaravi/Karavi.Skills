@@ -25,11 +25,26 @@ silent pass and a degraded review is disclosed.
 
 ## Plan executability
 
+- [ ] Parts are grouped into ordered Waves; every Wave, section, and detail row
+      carries `id`, `status`, `startedAt`, and `lastChangedAt`.
+- [ ] Every status is in the fixed vocabulary (`not-started`, `in-progress`,
+      `blocked`, `done`, `skipped`, `failed`).
+- [ ] `startedAt` is a UTC ISO-8601 timestamp after the first transition to
+      `in-progress` and `—` only while no work started (`not-started`, pre-start
+      `blocked`, or `skipped`); `in-progress`, `done`, and `failed` rows have a
+      timestamp; every `lastChangedAt` is valid UTC ISO-8601 and not earlier
+      than `startedAt`.
+- [ ] Every Wave and section status and `lastChangedAt` agrees with its children;
+      container `startedAt` is set once on first descendant start and never changes;
+      Wave order respects `dependsOn`; IDs are stable and never renumbered.
 - [ ] Every Part has exact paths/interfaces, prerequisites, dependencies, owner,
       action, expected result, micro-steps, tests, rollback, and completion criteria.
 - [ ] Dependencies are acyclic and no Part has an unknown prerequisite.
-- [ ] No placeholder, vague action, invented path, or guessed interface remains.
-- [ ] Fresh-context executor simulations pass for the riskiest and dependent Parts.
+- [ ] No placeholder, vague action, invented path, unattached untracked detail,
+      or guessed interface remains.
+- [ ] Fresh-context executor simulations pass for the riskiest and dependent Parts
+      and identify the next actionable Wave/Part from tracking metadata alone.
+- [ ] `08-readiness.md` records the tracking validation result and its UTC time.
 - [ ] Principal has audited coverage from specification requirements to Parts.
 
 ## Process integrity
@@ -38,6 +53,8 @@ silent pass and a degraded review is disclosed.
 - [ ] Phase 1 seats were blind and used the same brief.
 - [ ] `_state.md` matches phase, lifecycle, seat roster, session IDs, pending turn,
       blockers, and next action.
+- [ ] Plan tracking fields were not backdated, future-dated, or changed on
+      untouched nodes.
 - [ ] Substitutions, rotations, unavailable seats, and degraded gates are named.
 - [ ] Chair wrote artifacts; read-only seats did not modify the repository.
 - [ ] No unchanged evidence was repeated as new evidence.
@@ -47,5 +64,6 @@ silent pass and a degraded review is disclosed.
 
 The report states what is being built, material decisions and reasons, risky
 assumptions and invalidation signals, dissent, top risks and detection signals,
-actual seat roster, any failed/degraded gate, plan path, and the next authorized
-phase. The council stops here.
+actual seat roster, any failed/degraded gate, plan path, the next actionable
+Wave/Part from the plan tracking metadata, and the next authorized phase. The
+council stops here.

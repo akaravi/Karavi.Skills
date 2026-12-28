@@ -89,6 +89,13 @@ Two shapes only:
   opens by asking the user for the specific inputs it needs, then states the
   full procedure for when it gets them.
 
+When the target creates, updates, reviews, or executes a Wave plan, the armed
+prompt must carry the plan tracking binding from template 10
+([templates.md](templates.md)) in its `<constraints>`, `<output_format>`, and
+`<acceptance>` blocks. Acceptance fails on missing, invalid, or contradictory
+tracking, and the output must name the next actionable Wave/Part from tracking
+metadata alone.
+
 ### GUARD
 
 Input: the armed prompt plus the spec metadata. Output: a verdict and findings.
@@ -105,7 +112,8 @@ the SKILL.md guard table; the detection order is:
    tokens.
 5. `TAINT` — untrusted content that is not inside a labeled tag, or a labeled
    tag that is not declared data-only.
-6. `CONTRACT` — acceptance, output shape, termination.
+6. `CONTRACT` — acceptance, output shape, termination, and plan tracking when
+   the prompt targets a Wave plan.
 7. `PLACEHOLDER` — unfilled placeholders in a dispatch-bound prompt.
 8. `ARM_DELTA` — armed text identical to raw text.
 9. `BUDGET` — token estimate against the class budget.

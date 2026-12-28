@@ -77,29 +77,40 @@ placeholder.
 
 ### Phase 6 - Implementation plan
 
-Chair writes `07-plan.md` with independently verifiable Parts. Every Part has
-exact paths and interfaces, owner, prerequisites, dependencies, action,
-expected result, micro-steps, TDD/test commands, failure handling, rollback,
-and completion criteria. No vague instruction such as "handle errors" is
-allowed.
+Chair writes `07-plan.md` with ordered Waves and independently verifiable
+Parts. Every Part has exact paths and interfaces, owner, prerequisites,
+dependencies, action, expected result, micro-steps, TDD/test commands, failure
+handling, rollback, and completion criteria. No vague instruction such as
+"handle errors" is allowed.
+
+Apply the plan tracking contract in [artifacts.md](artifacts.md#plan-tracking-contract):
+each Wave, each section, and every detail row carries `id`, `status`,
+`startedAt`, and `lastChangedAt`. At creation all nodes are `not-started`,
+`startedAt` is `—`, and `lastChangedAt` is the creation UTC timestamp. Prose
+outside a tracked row is narrative only.
 
 Run a zero-context executor simulation for the riskiest three or four Parts and
 every Part with dependants. Each simulation uses a fresh throwaway session
-with only that Part and its required inputs. Any guess is a plan defect. Then
-Principal audits that every requirement in `06-spec.md` points to a Part.
+with only that Part and its required inputs. Any guess is a plan defect. The
+simulation must also find the next executable Wave/Part from the tracking
+metadata alone and report any missing, invalid, or contradictory `status`,
+`startedAt`, or `lastChangedAt`. Then Principal audits that every requirement
+in `06-spec.md` points to a Part.
 
 **Exit:** zero unresolved guesses, zero uncovered requirements, acyclic
-dependencies, and consistent names/types/interfaces.
+dependencies, consistent names/types/interfaces, and complete valid tracking
+metadata for every Wave, section, and detail row.
 
 ### Phase 7 - Readiness gate
 
 Write `08-readiness.md` using [quality-gates.md](references/quality-gates.md).
 Check scope, requirements, evidence, decisions, risks, failure paths,
 security, compatibility, parity, rollback, transcript integrity, seat
-substitutions, and plan executability. Stop at this gate. The final report
-states decisions, assumptions and invalidation signals, dissent, top risks,
-seat roster, degraded areas, gate failures, plan location, and the next
-authorized phase.
+substitutions, plan tracking validation, and plan executability. Stop at this
+gate. The final report states decisions, assumptions and invalidation signals,
+dissent, top risks, seat roster, degraded areas, gate failures, plan location,
+the next authorized phase, and the next actionable Wave/Part from the plan
+tracking metadata.
 
 ## Turn, retry, and resilience rules
 

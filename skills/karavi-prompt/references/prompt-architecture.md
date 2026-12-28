@@ -157,6 +157,25 @@ boundaries go in layer 3 (`<constraints>`), and the domain detail stays in layer
 
 ---
 
+## Plan surface prompts
+
+An armed prompt that creates, updates, reviews, or executes a Wave plan
+(`07-plan.md` or any plan a later agent must act on) binds the plan tracking
+contract owned by `karavi-council`
+(`references/artifacts.md#plan-tracking-contract`). The binding occupies
+existing layers, never a new one: `<constraints>` fixes the fields and rules,
+and `<output_format>` / `<acceptance>` fix the shape and the validation gate.
+
+The binding source is `SKILL.md` § *Plan surface arming* and template 10 in
+[templates.md](templates.md). Keep it inline because the target may not load
+the council skill; cite the council contract for detail instead of pasting its
+full procedure. A plan prompt that omits `startedAt`/`lastChangedAt` or leaves
+the status vocabulary open cannot be accepted: acceptance fails on missing,
+invalid, or contradictory tracking and requires the next actionable Wave/Part
+to be named from tracking metadata alone.
+
+---
+
 ## Choosing a formatting system
 
 | Situation | Use |

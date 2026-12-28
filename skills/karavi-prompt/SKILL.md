@@ -6,10 +6,11 @@ description: >
   output format, token budget — then shown to the user in an "in execution"
   panel, then dispatched to the target agent in its armed form. TRIGGER when:
   the user says "/karavi-prompt", "karavi prompt", "auto on", "auto off",
-  "before sending a prompt to the
-  agent", "arm this prompt", "optimize this prompt", "engineer this prompt",
-  "prompt panel", "show me the prompt before it runs", or wants a prompt
-  rewritten, structured, grounded, secured, or scored before execution.
+  "before sending a prompt to the agent", "arm this prompt", "optimize this
+  prompt", "engineer this prompt", "prompt panel", "show me the prompt before
+  it runs", or wants a prompt rewritten, structured, grounded, secured, or
+  scored before execution, including a prompt that creates, updates, reviews,
+  or executes a Wave plan (07-plan.md) or requires its plan tracking fields.
   DO NOT TRIGGER when: the text is only a greeting, an approval, a rejection,
   a deletion decision, or selection of one result-table suggestion, or when
   karavi-judge owns the final acceptance verdict. When karavi-rule stage zero
@@ -19,7 +20,7 @@ metadata:
   author: akaravi
   version: "1.0.0"
   category: prompt-pipeline
-  tags: "karavi, prompt, prompt-engineering, arming, panel, dispatch, guard, injection, grounding, constraints, evaluation, xml"
+  tags: "karavi, prompt, prompt-engineering, arming, panel, dispatch, guard, injection, grounding, constraints, evaluation, xml, plan, plan-tracking, wave-plan"
   compatibility: "Cross-tool (Cursor, Claude Code, Codex, Cline, OpenCode, omp). Windows-first PowerShell scripts with a shell-free fallback that emits the same panel as markdown."
 ---
 
@@ -53,6 +54,10 @@ When responding conversationally under this skill, address the user as
    the panel says so, and explicit user approval is still required before execution.
 8. **Ledger every run.** One `jsonl` record per armed prompt with its digest,
    guard verdict, and outcome. That ledger is the eval set's seed.
+9. **Plan prompts carry the plan tracking contract.** A prompt that creates,
+   updates, reviews, or executes a Wave plan binds `id`, `status`, `startedAt`,
+   and `lastChangedAt` for every Wave, section, and detail row; missing, invalid,
+   or contradictory tracking fails acceptance.
 
 ## Stage zero
 
@@ -84,6 +89,42 @@ prompt, and never invent a tag the task template does not define. A UI prompt
 with an unexplainable state, a non-functional control, or a missing RTL check is
 a defect the projection must name before dispatch, not after. When
 `karavi-admin-panel-ui` is unreadable, arm without it and record `degraded`.
+
+## Plan surface arming
+
+When an armed prompt asks a target to create, update, review, or execute a Wave
+plan (`07-plan.md`, a council plan, or any plan a later agent must act on),
+ENGINEER binds the plan tracking contract into the task template's
+`<constraints>`, `<output_format>`, and `<acceptance>` blocks.
+`karavi-council` owns the full contract
+(`references/artifacts.md#plan-tracking-contract`); the armed prompt still
+carries enough that the target can comply without opening it:
+
+- every Wave, every section inside a Wave or Part, and every detail row carries
+  `id`, `status`, `startedAt`, and `lastChangedAt`; `status` is exactly one of
+  `not-started`, `in-progress`, `blocked`, `done`, `skipped`, `failed`;
+- `startedAt` is UTC ISO-8601 (`YYYY-MM-DDTHH:MM:SSZ`) of the actual first
+  transition into `in-progress`; it is `—` only while no work has started
+  (`not-started`, pre-start `blocked`, pre-start `skipped`), while a started
+  `blocked` or `skipped` node keeps its original timestamp; set it once and
+  never clear, backdate, or future-date it; `lastChangedAt` is UTC ISO-8601 of
+  the last status, content, date, or dependency change and is never blank;
+- plan creation sets every node `not-started`, `startedAt: —`, and one shared
+  creation UTC `lastChangedAt`; any later change updates the node and every
+  ancestor container's `status` and `lastChangedAt`, setting an ancestor
+  `startedAt` only while it is `—`; containers derive `status` from children,
+  and prose outside tracked rows is narrative only;
+- `<acceptance>` requires the plan to fail validation on any missing, invalid,
+  or contradictory tracking field, and requires the target to name the next
+  actionable Wave/Part from tracking metadata alone so a fresh-context reader
+  can do the same.
+
+Never invent a scheduled or future start date for `startedAt`. For a read-only
+plan review or execution prompt, require the target to read and report tracking
+state and the next actionable Wave/Part without mutating the plan. Cite the
+council contract instead of duplicating its full procedure, and keep the
+binding fields above in the prompt. When the council contract is unreadable,
+arm with this binding and record `degraded`.
 
 ## Auto mode (auto on / auto off)
 

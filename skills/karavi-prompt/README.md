@@ -16,7 +16,7 @@ inspectable contract and shows a panel before every run.
 |---|---|
 | `INTAKE` | Intent contract: goal, scope, outOfScope, constraints, acceptance, verifyMethod, target, untrusted |
 | `ENGINEER` | Armed prompt: layer order, tags, operational definitions, grounding, output shape, token budget |
-| `GUARD` | Scan for secrets, injection, taint, contract gaps, placeholders, arm-delta, budget, portability, and mode |
+| `GUARD` | Scan for secrets, injection, taint, contract gaps (including plan tracking), placeholders, arm-delta, budget, portability, and mode |
 | `PANEL` | One panel with run, target, verdict, size, digest, and the armed prompt |
 | `DISPATCH` | Send that same armed text to exactly one target |
 | `LEDGER` | Record digest, verdict, and outcome in `karavi-prompt.jsonl` |
@@ -36,6 +36,9 @@ The panel is the contract. The script is a convenience, not the only guard imple
 6. Dispatch is exactly the armed text, not a summary and not a rewrite.
 7. The panel states the mode. The panel does not replace explicit user approval for a mutation.
 8. Every run writes one ledger line. An unclosed run does not help the eval set.
+9. A plan prompt binds the plan tracking contract: every Wave, section, and
+   detail row carries `id`, `status`, `startedAt`, and `lastChangedAt`; a plan
+   with missing, invalid, or contradictory tracking fails acceptance.
 
 ## Auto mode
 
