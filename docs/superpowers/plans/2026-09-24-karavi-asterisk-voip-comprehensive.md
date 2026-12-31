@@ -1,6 +1,6 @@
 # Comprehensive `karavi-asterisk-voip` Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** Execute this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Upgrade `karavi-asterisk-voip` into a version-aware, implementation-oriented reference covering the official Asterisk 22 LTS documentation domains, with compatibility notes for Asterisk 20 and 23.
 

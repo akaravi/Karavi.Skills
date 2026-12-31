@@ -22,6 +22,7 @@ npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-rule
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-github-plesk
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-gitlab-plesk
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-admin-panel-ui
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-qa-webui
 ```
 
 For a single skill, take only its line. Confirm the installer
@@ -42,7 +43,7 @@ provider credentials.
 Update the installed skills from the published repository in one command:
 
 ```bash
-npx -y skills update karavi-prompt karavi-folder karavi-council karavi-judge karavi-7expert karavi-rule karavi-deploy-github-plesk karavi-deploy-gitlab-plesk karavi-admin-panel-ui -g -y
+npx -y skills update karavi-prompt karavi-folder karavi-council karavi-judge karavi-7expert karavi-rule karavi-deploy-github-plesk karavi-deploy-gitlab-plesk karavi-admin-panel-ui karavi-qa-webui -g -y
 ```
 
 `-g` targets the global install and `-y` auto-confirms. After it runs, confirm
@@ -63,6 +64,7 @@ single skill, remove the other names from the command.
 | [`karavi-rule`](./karavi-rule/) | Global rule router | Activates the canonical rule source, installs the mandatory workflow skills, and routes work to the skill that owns each procedure. |
 | [`karavi-deploy-github-plesk`](./karavi-deploy-github-plesk/) | Deployment / CI-CD | Automates exact-tag GitHub Actions releases into a Plesk domain with branch, path, webhook, and smoke verification. |
 | [`karavi-deploy-gitlab-plesk`](./karavi-deploy-gitlab-plesk/) | Deployment / CI-CD | Zero-zip GitLab-to-Plesk releases from an exact `publish` tag push, with `test -> build -> health`, direct branch publishing, and Health plus Swagger UI/document checks. |
+| [`karavi-qa-webui`](./karavi-qa-webui/) | QA automation | Runs full web/panel QA through Playwright MCP: login and session, menu discovery, interactive components, CRUD with negative tests on `TEST_AI_` data, desktop/tablet/mobile responsive checks, console and network audit, and a structured Persian QA report. |
 
 ## Choosing a Skill
 
@@ -77,6 +79,7 @@ single skill, remove the other names from the command.
 - **Asterisk / FreePBX / SIP or RTP troubleshooting?** → `/karavi-asterisk-voip`
 - **GitHub Actions to Plesk deployment?** → `/karavi-deploy-github-plesk`
 - **GitLab CI/CD to Plesk deployment (no zip, webhook)?** → `/karavi-deploy-gitlab-plesk`
+- **Full web/panel QA (menus, CRUD, responsive, console/network) via Playwright MCP?** → `/karavi-qa-webui`
 
 Ordering when several apply: arm the prompt first (`karavi-prompt`), then plan
 (`karavi-council`), then accept (`karavi-judge`). A workspace mutation still

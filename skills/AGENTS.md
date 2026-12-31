@@ -21,6 +21,7 @@ so treat every file here as a public API.
 | `karavi-council/` | Runs the technical council for consequential planning: context sweep, options, red-team, ADR, specification, plan, and readiness. |
 | `karavi-judge/` | Issues the independent, evidence-based acceptance verdict against a relevance mask, failure scenario, and Completion Envelope. |
 | `karavi-rule/` | Activates the canonical global rule source, installs the mandatory workflow skills, and delegates each procedure to its owning skill. |
+| `karavi-qa-webui/` | Runs full web/panel QA through Playwright MCP: login, menu discovery, interactive components, CRUD on `TEST_AI_` data, responsive checks, console/network audit, and a Persian QA report. |
 
 ## File layout
 

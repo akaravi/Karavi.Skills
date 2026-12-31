@@ -14,6 +14,7 @@ This file tells Claude Code, and compatible assistants, how to use this reposito
 | [`karavi-7expert`](./karavi-7expert/) | `skills/karavi-7expert` | Review | Complete a changing command, then return one result table |
 | [`karavi-judge`](./karavi-judge/) | `skills/karavi-judge` | Quality gate | Evidence acceptance, failure scenario, and Completion Envelope |
 | [`karavi-rule`](./karavi-rule/) | `skills/karavi-rule` | Router | Activate global rules and route work to the skill that owns it |
+| [`karavi-qa-webui`](./karavi-qa-webui/) | `skills/karavi-qa-webui` | QA automation | Full web/panel QA via Playwright MCP: menus, CRUD, responsive, console/network, Persian report |
 
 ## Execution order
 

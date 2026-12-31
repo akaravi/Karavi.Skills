@@ -28,6 +28,7 @@ npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-rule
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-github-plesk
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-deploy-gitlab-plesk
 npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-admin-panel-ui
+npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-qa-webui
 ```
 
 برای نصب انتخابی، همان خط مربوط به مهارت موردنظر را از کادر بالا بردارید.
@@ -43,7 +44,7 @@ npx -y skills add https://github.com/akaravi/Karavi.Skills --skill karavi-admin-
 برای به‌روزرسانیِ مهارت‌های نصب‌شده روی نسخهٔ منتشرشدهٔ همین مخزن، این کادر را یک‌جا کپی و اجرا کنید:
 
 ```bash
-npx -y skills update karavi-prompt karavi-folder karavi-council karavi-judge karavi-7expert karavi-rule karavi-deploy-github-plesk karavi-deploy-gitlab-plesk karavi-admin-panel-ui -g -y
+npx -y skills update karavi-prompt karavi-folder karavi-council karavi-judge karavi-7expert karavi-rule karavi-deploy-github-plesk karavi-deploy-gitlab-plesk karavi-admin-panel-ui karavi-qa-webui -g -y
 ```
 
 `-g` نصب سراسری (global) را هدف می‌گیرد و `-y` تأیید خودکار است. پس از اجرا، نتیجه را تأیید کنید و بررسی کنید که `SKILL.md` هر مهارت `name` موردانتظار را گزارش می‌کند.
@@ -62,6 +63,7 @@ npx -y skills update karavi-prompt karavi-folder karavi-council karavi-judge kar
 | [`karavi-rule`](./skills/karavi-rule/) | Global rule router | فعال‌سازی منبع canonical قوانین، نصب اجباری `karavi-council`، `karavi-folder` و `karavi-judge` و واگذاری هم‌پوشانی‌های workflow به skill صاحب آن. |
 | [`karavi-deploy-github-plesk`](./skills/karavi-deploy-github-plesk/) | Deployment / CI-CD | مسیر انتشار GitHub Actions به Plesk با تگ دقیق `publish`، branch و path اختصاصی، webhook و بررسی smoke. |
 | [`karavi-deploy-gitlab-plesk`](./skills/karavi-deploy-gitlab-plesk/) | Deployment / CI-CD | انتشار بدون zip از GitLab به Plesk؛ push تگ دقیق `publish`، مراحل `test → build → health` و بررسی Health و Swagger. |
+| [`karavi-qa-webui`](./skills/karavi-qa-webui/) | QA automation | تست جامع وب و پنل با Playwright MCP: ورود و نشست، کشف منوها، المان‌های تعاملی، CRUD با تست منفی روی داده‌های `TEST_AI_`، ریسپانسیو دسکتاپ/تبلت/موبایل، ممیزی کنسول و شبکه و گزارش نهایی فارسی. |
 
 ## انتخاب مهارت
 
@@ -76,6 +78,7 @@ npx -y skills update karavi-prompt karavi-folder karavi-council karavi-judge kar
 - عیب‌یابی یا طراحی Asterisk/FreePBX، SIP و RTP؟ → `/karavi-asterisk-voip`
 - انتشار GitHub Actions به Plesk؟ → `/karavi-deploy-github-plesk`
 - انتشار GitLab CI/CD به Plesk با بررسی Swagger/Health؟ → `/karavi-deploy-gitlab-plesk`
+- تست کامل وب و پنل (منوها، CRUD، ریسپانسیو، کنسول/شبکه) با Playwright MCP؟ → `/karavi-qa-webui`
 
 ## گردش کار
 
