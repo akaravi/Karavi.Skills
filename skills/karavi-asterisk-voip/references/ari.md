@@ -5,6 +5,19 @@
 Canonical: Asterisk 22 LTS. Verify resource fields, WebSocket events, and
 authentication against the target version's API reference.
 
+## Interface choice
+
+- Use ARI for an application-owned call-control state machine using channels,
+  bridges, media, recordings, and Stasis. Define ownership and recovery when
+  the WebSocket disconnects.
+- Use AGI for synchronous dialplan interaction when the dialplan remains the
+  primary owner of the call; keep execution bounded and return control on every
+  error path.
+- Use FastAGI only when the network boundary and timeout/retry behavior are
+  explicit. Avoid turning a call into an unbounded dependency on a remote process.
+- Use AMI for manager-level actions and events; do not replace an ARI channel
+  state machine with loosely correlated AMI commands.
+
 ## Implementation decisions
 
 Use ARI when an application owns a channel/bridge/media state machine. Define

@@ -103,7 +103,7 @@ metadata for every Wave, section, and detail row.
 
 ### Phase 7 - Readiness gate
 
-Write `08-readiness.md` using [quality-gates.md](references/quality-gates.md).
+Write `08-readiness.md` using [quality-gates.md](quality-gates.md).
 Check scope, requirements, evidence, decisions, risks, failure paths,
 security, compatibility, parity, rollback, transcript integrity, seat
 substitutions, plan tracking validation, and plan executability. Stop at this
